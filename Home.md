@@ -1,4 +1,3 @@
-# Introduction
 Welcome to the IB Grad Students R workshop 2017!
 
 **Date:** 14 - 16th Jan 2017
@@ -7,6 +6,6 @@ Welcome to the IB Grad Students R workshop 2017!
 
 The purpose of this student-organized workshop is to introduce and familiarize graduate students with little or no prior programming to the basics of R.
 
-The schedule is <here>
+The preliminary schedule and associated material can be found [here](https://github.com/ibgradR/Rworkshop_2017/wiki/Schedule)
 
 If you are interested in attending, please let Jun Ying Lim (junyinglim.at.berkeley.edu) or Lucy Chang (luchang.at.berkeley.edu) know!
