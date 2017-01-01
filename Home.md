@@ -1,7 +1,9 @@
 Welcome to the IB Grad Students R workshop 2017!
 
 **Date:** 14 - 16th Jan 2017
+
 **Time:** 9am - 5pm
+
 **Venue:** TBD
 
 The purpose of this student-organized workshop is to introduce and familiarize graduate students with little or no prior programming to the basics of R.
