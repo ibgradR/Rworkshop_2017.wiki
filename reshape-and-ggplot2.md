@@ -10,3 +10,7 @@ Data
 Groupings
 
 ### Geometric objects or `geom_xxx()`
+
+### Theme or `theme()`
+
+### Faceting or `facet_wrap()` and `facet_grid()`
