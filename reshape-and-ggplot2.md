@@ -1,8 +1,8 @@
-# reshape
+# reshape Package
 
 
 
-# ggplot2
+# ggplot2 Package
 ## The Structure of ggplot2
 ### Layers
 
