@@ -1,19 +1,22 @@
 # reshape
 
+
+
 # ggplot2
-### The Structure of ggplot2
-Layers
+## The Structure of ggplot2
+### Layers
 
-Data
+### Data
 
-### Aesthetic mappings or `aes()`
-Groupings
+## Aesthetic mappings or `aes()`
 
-### Geometric objects or `geom_xxx()`
+### Groupings
+
+## Geometric objects or `geom_xxx()`
 
 > Exercise 1: Generate a basic plot
 > Using `ggplot()`, `geom_point()`, and `aes()` inside of `geom_point()`, plot sepal width vs sepal height for the `iris` dataset.
 
-### Theme or `theme()`
+## Theme or `theme()`
 
-### Faceting or `facet_wrap()` and `facet_grid()`
+## Faceting or `facet_wrap()` and `facet_grid()`
