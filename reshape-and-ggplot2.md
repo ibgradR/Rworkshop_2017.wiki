@@ -25,13 +25,17 @@ ggplot2 is an R package capable of generating highly customizable, publication-q
 
 ## Aesthetic mappings or `aes()`
 
+ggplot2 references your data via columns.
+
 ### Groupings
 
 ## Geometric objects or `geom_xxx()`
 
 > Exercise 1: Generate a basic plot
 
-> Using `ggplot()`, `geom_point()`, and `aes()` inside of `geom_point()`, plot a scatterplot of sepal width vs sepal height for the `iris` dataset.
+> Generate a scatterplot of sepal width vs sepal height for the `iris` dataset.
+
+> Add a trend-line to your plot.
 
 ## Theme or `theme()`
 
