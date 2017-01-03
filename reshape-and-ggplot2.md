@@ -3,7 +3,9 @@
 
 
 # ggplot2 Package
-## The Structure of ggplot2
+
+## The syntax of ggplot2
+
 ### Layers
 
 ### Data
