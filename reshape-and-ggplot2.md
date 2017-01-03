@@ -27,6 +27,8 @@ ggplot2 is an R package capable of generating highly customizable, publication-q
 
 ggplot2 references your data via columns.
 
+`ggplot(data=iris)+geom_point()` vs `ggplot()+geom_point(data=iris)`
+
 ### Groupings
 
 ## Geometric objects or `geom_xxx()`
