@@ -1,10 +1,21 @@
+For the exercises in this module, we will use the `iris` dataset, which comes with your base R installation.
+
 # reshape Package
 
+"Long" and "short" format.
+
+> Exercise 1:
+
+> Take a look at the `iris` dataset.  What format is it in?
+
+### `cast()`
+
+### `melt()`
 
 
 # ggplot2 Package
 
-ggplot2 is an R package capable of generating highly customizable, publication-quality graphics.  For ggplot2 exercises, we will use the `iris` dataset, which comes with your R installation.
+ggplot2 is an R package capable of generating highly customizable, publication-quality graphics.
 
 ## The syntax of ggplot2
 
