@@ -23,11 +23,13 @@ ggplot2 is an R package capable of generating highly customizable, publication-q
 
 ### Data
 
+`ggplot(data=iris)+geom_point()` vs `ggplot()+geom_point(data=iris)`
+
 ## Aesthetic mappings or `aes()`
 
 ggplot2 references your data via columns.
 
-`ggplot(data=iris)+geom_point()` vs `ggplot()+geom_point(data=iris)`
+`ggplot(data=iris,aes())+geom_point()` vs `ggplot(data=iris)+geom_point(aes())`
 
 ### Groupings
 
