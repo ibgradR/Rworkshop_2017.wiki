@@ -33,12 +33,17 @@ ggplot2 references your data via columns.
 
 ## Geometric objects or `geom_xxx()`
 
-> Exercise 1: Generate a basic plot
+> Exercise ?: Generate a basic plot
 
-> Generate a scatterplot of sepal width vs sepal height for the `iris` dataset.
-
-> Add a trend-line to your plot.
+> 1) Generate a scatterplot of sepal width vs sepal height for the `iris` dataset.
+> 2) Add a trend-line to your plot.
 
 ## Theme or `theme()`
 
 ## Faceting or `facet_wrap()` and `facet_grid()`
+
+> Final Homework
+
+> Recreate this plot:
+
+> [    ]
