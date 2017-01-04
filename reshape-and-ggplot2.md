@@ -27,29 +27,43 @@ Data and aesthetic mapping, statistical transformation, geometric object, positi
 
 ### Data
 
-Must be a data frame
+* Must be a data frame
 
-ggplot not concerned with data wrangling
+  * ggplot not concerned with data wrangling
+  * data should be in "long" format i.e. graphics are defined by rows not columns
+  * Can still index and create subsets of data using base R commands
 
-Can still index and create subsets of data using base R commands
+### Building a plot
 
-Graphics defined by rows not columns
+Once you have created your data frame, building a plot with ggplot involves defining and assembling different layers together using the plus sign. Below you can see some ggplot code to make a plot using iris data set. The basic grammar of a ggplot involves selecting:
+ * **Data** and a set of **aesthetic** mappings that define how these data will be visualized
+ * Geometric objects, **geoms**, are the objects you actually see on the plot: lines, points, bars, etc.
+ * **Scales** which link the data and the selected aesthetics making through legends and axes, which make the plot interpretable.
 
+
+
+ * Aesthetics: the `aes()` command inside ggplot() indicating what the x and y variables will be
+ * Geometric objects: `geom_point` creates a scatter plot
+ * Scales for the plot: 'scale_color_manual' 
+
+```R
+ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width)) + 
+  geom_point(aes(color= Species)) + 
+  scale_color_manual(name= "Iris Species", values= c("black", "red", "blue"))
+
+```
+
+
+ggplot 
 `ggplot(data=iris)+geom_point()` vs `ggplot()+geom_point(data=iris)`
 
-## Aesthetic mappings or `aes()`
 
-What data will be plotted and how the aesthetics will look
 
-Size, shape, color of geometric objects
+## Aesthetics
 
-Axes
+* Aesthetics define what data will be plotted and the aesthetic qualities of these data
+  * Size, shape, color, etc.
 
-Shapes
-
-Colors
-
-Sizes
 
 `ggplot(data=iris,aes())+geom_point()` vs `ggplot(data=iris)+geom_point(aes())`
 
