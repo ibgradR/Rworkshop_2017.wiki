@@ -2,7 +2,7 @@ For the exercises in this module, we will use the `iris` dataset, which comes wi
 
 # reshape Package
 
-"Long" and "short" format.
+"Long" and "wide" format.
 
 > Exercise 1:
 
