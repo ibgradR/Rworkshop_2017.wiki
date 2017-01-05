@@ -3,8 +3,8 @@
 * [Schedule](https://github.com/ibgradR/Rworkshop_2017/wiki/schedule)
 * Day 1
   * [Basics of R](https://github.com/ibgradR/Rworkshop_2017/wiki/basics-of-r)
-  * Variables and Functions
-  * Objects in R
+  * [Variables and Functions](https://github.com/ibgradR/Rworkshop_2017/wiki/variables-and-functions)
+  * [Objects in R](https://github.com/ibgradR/Rworkshop_2017/wiki/objects-in-r)
   * Dataframes Part 1
   * Dataframes Part 2
   * For and while loops
