@@ -118,7 +118,6 @@ Don't use underscores ( _ ) or hyphens ( - ) in identifiers. Identifiers should 
 
 **Spacing**
 Place spaces around all binary operators (=, +, -, <-, etc.). 
-Exception: Spaces around ='s are optional when passing parameters in a function call.
 Do not place a space before a comma, but always place one after a comma. 
 
 ```R
