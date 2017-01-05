@@ -12,7 +12,7 @@ For the exercises in this module, we will use the `iris` dataset, which comes wi
 
 ### `melt()`
 
-
+---
 # ggplot2 Package
 
 ggplot2 is an R package capable of generating highly customizable, publication-quality graphics.
@@ -20,10 +20,6 @@ ggplot2 is an R package capable of generating highly customizable, publication-q
 ## The syntax of ggplot2
 
 ### "The grammar of graphics"
-
-### Layers
-
-Data and aesthetic mapping, statistical transformation, geometric object, position adjustment
 
 ### Data
 
@@ -38,34 +34,88 @@ Data and aesthetic mapping, statistical transformation, geometric object, positi
 Once you have created your data frame, building a plot with ggplot involves defining and assembling different layers together using the plus sign. Below you can see some ggplot code to make a plot using iris data set. The basic grammar of a ggplot involves selecting:
  * **Data** and a set of **aesthetic** mappings that define how these data will be visualized
  * Geometric objects, **geoms**, are the objects you actually see on the plot: lines, points, bars, etc.
- * **Scales** which link the data and the selected aesthetics making through legends and axes, which make the plot interpretable.
+ * **Scales** link the data and the selected aesthetics making through legends and axes making the plot interpretable.
 
 
-
- * Aesthetics: the `aes()` command inside ggplot() indicating what the x and y variables will be
+In the code below you can see how the aesthetics, geom, and scales layers are combined.
+ * Aesthetics: the `aes()` command inside `ggplot()` defines the x and y variables and specifies that each iris species is to be plotted as a separate color 
  * Geometric objects: `geom_point` creates a scatter plot
- * Scales for the plot: 'scale_color_manual' 
+ * Scales for the plot: `scale_color_manual` creates a title for the legend and defines the colors for each iris species.
+
 
 ```R
-ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width)) + 
-  geom_point(aes(color= Species)) + 
+ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width, color= Species)) + 
+  geom_point() + 
   scale_color_manual(name= "Iris Species", values= c("black", "red", "blue"))
 
 ```
 
-
-ggplot 
-`ggplot(data=iris)+geom_point()` vs `ggplot()+geom_point(data=iris)`
-
+---
+We will now elaborate on the process of building ggplots
 
 
-## Aesthetics
+### Aesthetics and Geoms
 
-* Aesthetics define what data will be plotted and the aesthetic qualities of these data
-  * Size, shape, color, etc.
+There are different geometric objects and aesthetics that can be plotted using ggplot
+ * Geoms: geom_point, geom_line, geom_bar, geom_boxplot, etc. (see the full list at [http://docs.ggplot2.org/current/](http://docs.ggplot2.org/current/))
+ * Aesthetics: size, shape, color, fill, axes
+    * different aesthetic traits can be combined together within the `aes()` command and separated by a comma
+    * the `aes()` command can be nested inside `ggplot()` for global changes or within the specific `geom_xxx()` layer, which assigns different aesthetics to different geoms.
+
+```R
+ggplot(data= ChickWeight, aes(x= Time, y= weight, color= Chick)) +
+  geom_point() + 
+  geom_line()
+
+ggplot(data= ChickWeight, aes(x= Time, y= weight)) +
+  geom_point(aes(color= Diet)) + 
+  geom_line(aes(color= Chick))
+```
+
+ * Aesthetics can be **set** or **mapped**
+  * mapping involves assigning a values of a particular variable from the dataset to a type of aesthetic. ggplot will then automatically plot each geom with the correct aesthetic attributes
+  * setting means defining the aesthetics of a geom separate from any variables in the dataset. This is done inside the `geom_xxx` command, but omits any `aes()` command 
+
+``` R
+# Mapping
+ggplot(data= ChickWeight, aes(x= Time, y= weight)) +
+  geom_point(aes(color= Diet))
+
+# Setting
+ggplot(data= ChickWeight, aes(x= Time, y= weight)) +
+  geom_point(color= Diet)
+```
+ * The axes of a plot can also be customized
+  * ggplot will title the axes of a plot by the column names of the data frame
+  * to create new titles use the `labs()` command
+
+```R 
+ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width, color= Species)) + 
+  geom_point() + 
+  labs(x= "Sepal Length (cm)", y= "Sepal Width (cm)")
+``` 
+ * Aesthetics must be grouped correctly 
+  * If there is more than one y value for a given x value, ggplot will needs to know which y values are grouped together. This is especially relevant for with `geom_line`.
+  * Using the `group` command indicates which observations are connect to each other. This will usually be a column of categorical variables in the data frame
+ 
+``` R
+# Incorrect
+ggplot(Oxboys, aes(x= age, y= height)) +
+  geom_line()
+
+# Correct
+ggplot(Oxboys, aes(x= age, y= height, group= Subject)) +
+  geom_line()
+```
 
 
-`ggplot(data=iris,aes())+geom_point()` vs `ggplot(data=iris)+geom_point(aes())`
+> Exercise 1: Generating basic plots
+
+1. Generate a scatterplot of sepal width vs sepal height for the `iris` dataset.
+2. Use the `iris` dataset to generate a boxplot of species vs. sepal height, then make each boxplot a separate color
+3. Use the `ChickWeight` dataset to make a line graph with correct groupings
+4. Use the `Orange` dataset to vary the color, size, and shape of the aesthetics and customize the axis titles 
+
 
 ### Groupings
 
@@ -75,10 +125,7 @@ The type of geometric shape that is plotted
 
 Bar, line, scatterplot, etc.
 
-> Exercise ?: Generate a basic plot
 
-> 1) Generate a scatterplot of sepal width vs sepal height for the `iris` dataset.
-> 2) Add a trend-line to your plot.
 
 ## Scales
 
