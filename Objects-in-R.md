@@ -4,6 +4,8 @@ c(1,2,3) + c(5,6,7)
 
 1:10
 
+1:10 > 3
+
 ## Indexing ([ ])
 
 ## Loading in data
