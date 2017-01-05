@@ -6,6 +6,8 @@ c(1,2,3) + c(5,6,7)
 
 1:10 > 3
 
+trying to call strings but forgetting the quotation marks
+
 ## Indexing ([ ])
 
 ## Loading in data
