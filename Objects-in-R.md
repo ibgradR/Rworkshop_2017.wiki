@@ -1,6 +1,8 @@
 ## Vectors, lists, dataframes, matrices (class, as)
 
+c(1,2,3) + c(5,6,7)
 
+1:10
 
 ## Indexing ([ ])
 
