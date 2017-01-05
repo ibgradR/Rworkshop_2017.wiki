@@ -8,6 +8,8 @@ c(1,2,3) + c(5,6,7)
 
 trying to call strings but forgetting the quotation marks
 
+> NAMESPACE VIOLATIONS (c or anything that's already a function, T, F, NA)
+
 ## Indexing ([ ])
 
 ## Loading in data
