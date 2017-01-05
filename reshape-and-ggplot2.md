@@ -21,6 +21,9 @@ ggplot2 is an R package capable of generating highly customizable, publication-q
 
 ggplot follows a grammar, just like any language. You then combine different components to make a "sentence"
 
+Draw layers on the chalkboard
+
+
 ### Data
 
 * Must be a data frame
