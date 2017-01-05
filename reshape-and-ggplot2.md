@@ -19,7 +19,7 @@ ggplot2 is an R package capable of generating highly customizable, publication-q
 
 ## The syntax of ggplot2
 
-### "The grammar of graphics"
+ggplot follows a grammar, just like any language. You then combine different components to make a "sentence"
 
 ### Data
 
@@ -38,6 +38,7 @@ Once you have created your data frame, building a plot with ggplot involves defi
 
 
 In the code below you can see how the aesthetics, geom, and scales layers are combined.
+ * `ggplot()` is the base function in which we define all the data and variables. Anything defined in here will be global and apply to all layers.
  * Aesthetics: the `aes()` command inside `ggplot()` defines the x and y variables and specifies that each iris species is to be plotted as a separate color 
  * Geometric objects: `geom_point` creates a scatter plot
  * Scales for the plot: `scale_color_manual` creates a title for the legend and defines the colors for each iris species.
@@ -116,14 +117,50 @@ ggplot(Oxboys, aes(x= age, y= height, group= Subject)) +
 3. Use the `ChickWeight` dataset to make a line graph with correct groupings
 4. Use the `Orange` dataset to vary the color, size, and shape of the aesthetics and customize the axis titles 
 
+### Assigning ggplot objects
 
-### Groupings
+Now that you have the basic understanding of how ggplot works, lets go over a workflow to help organize your plots.
 
-## Geometric objects or `geom_xxx()`
+A common basic structure for plot is to:
 
-The type of geometric shape that is plotted
+1. Specify the data and variables in the `ggplot()` function and assign that as an object in R
+2. Then add layers (geoms, scales, etc.) to the ggplot object
 
-Bar, line, scatterplot, etc.
+```R
+# First specify ggplot function
+plot.1 <- ggplot(data= iris, aes(x= Sepal.Length, y= Petal.Length)
+
+# Then add additional layers
+plot.1 + geom_point(aes(color= Species)) + labs(x= "Sepal Length (cm)", y= "Petal Length (cm)")
+```
+
+Using this format allows you to easily create multiple plots without having to retype the data and variables each time
+```R
+plot.1 + geom_point(aes(color= Species))
+or
+plot.1 + geom_point(aes(shape= Species))
+```
+
+### Barplots and Histograms
+
+Our previous plots focused on line and scatter plots, now we will turn to bar plots. 
+`geom_bar()` and `geom_histogram()` are the two commands for bar plots in R, with `geom_histogram()` being a special case of `geom_bar`
+
+```R
+bar.1 <- ggplot(data= faithful, aes(x= waiting))
+
+bar.1 + geom_bar()
+
+# Use the stat command to turn a bar plot into a histogram
+bar.1 + geom_bar(stat= "bin", binwidth= 5)
+
+# the above is equivalent to
+bar.1 + geom_histogram(binwidth= 5)
+
+# Use `fill` instead of `color` to change colors
+bar.1 + geom_bar(aes(fill= "blue"))
+```
+
 
 
 
