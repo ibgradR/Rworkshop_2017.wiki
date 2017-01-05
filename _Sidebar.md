@@ -2,7 +2,7 @@
 * [Home](https://github.com/ibgradR/Rworkshop_2017/wiki)
 * [Schedule](https://github.com/ibgradR/Rworkshop_2017/wiki/schedule)
 * Day 1
-  * Basics of R 
+  * [Basics of R](https://github.com/ibgradR/Rworkshop_2017/wiki/basics-of-r)
   * Variables and Functions
   * Objects in R
   * Dataframes Part 1
