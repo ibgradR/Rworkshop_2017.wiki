@@ -1,9 +1,7 @@
-## The R Environment
+## Workspace and working directory
 
-Workspace and working directory
+## Scripts (using them, saving them, loading them)
 
-Scripts (using them, saving them, loading them)
+## Help files
 
-Help files
-
-Comments
+## Comments
