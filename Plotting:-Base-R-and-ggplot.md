@@ -22,8 +22,7 @@ ggplot2 is an R package capable of generating customizable publication-quality g
 ggplot works like a language, but instead of words you, string together different layers to build your plot. Just like any language ggplot has a grammar to make it interpretable. 
 
 
-![](Rworkshop_2017/ggplot_1.pdf)
-
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/ggplot_1.jpeg)
 ### Data
 
 * Must be a data frame
