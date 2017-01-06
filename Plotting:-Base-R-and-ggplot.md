@@ -15,13 +15,11 @@ For the exercises in this module, we will use the `iris` dataset, which comes wi
 ---
 # ggplot2 Package
 
-ggplot2 is an R package capable of generating highly customizable, publication-quality graphics.
+ggplot2 is an R package capable of generating customizable publication-quality graphics.
 
-## The syntax of ggplot2
+## The grammar of graphics
 
-ggplot follows a grammar, just like any language. You then combine different components to make a "sentence"
-
-Draw layers on the chalkboard
+ggplot works like a language, but instead of words you, string together different layers to build your plot. Just like any language ggplot has a grammar to make it interpretable. 
 
 
 ### Data
