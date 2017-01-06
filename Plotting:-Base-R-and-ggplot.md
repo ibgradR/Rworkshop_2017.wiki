@@ -23,6 +23,10 @@ ggplot works like a language, but instead of words you, string together differen
 
 
 ![](https://github.com/ibgradR/Rworkshop_2017/blob/master/ggplot_1.jpeg)
+
+
+
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/ggplot2.jpeg)
 ### Data
 
 * Must be a data frame
