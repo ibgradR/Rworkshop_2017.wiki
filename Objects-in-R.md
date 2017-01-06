@@ -10,6 +10,6 @@ trying to call strings but forgetting the quotation marks
 
 > NAMESPACE VIOLATIONS (c or anything that's already a function, T, F, NA)
 
-## Indexing ([ ])
+## Indexing using `[ ]`
 
 ## Loading in data
