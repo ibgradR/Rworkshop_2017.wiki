@@ -9,6 +9,7 @@ HELP FILES
 
 ## Packages
 
+Packages are thematically bundled functions.
 
 ## Loading in data
 
