@@ -4,6 +4,22 @@ R objects
 
 ## Vectors, lists, dataframes, matrices (class, as)
 
+There are a certain number of data types that R recognizes.
+* *numeric*: numbers, which R can perform arithmetic on among other things
+* *character*: words, always designated by quotation marks
+* *logical*: TRUE, FALSE, and NA, these words have special meaning to R
+* Other ways of storing data (objects) you will frequently encounter include *matrix*, *data.frame*, and *array*.
+
+Try these functions:
+
+    > is.numeric(2)
+    > is.numeric("two")
+    > class("two")
+    > class(is.numeric("two")) # a function inside of another function!
+
+The type of data you are working with affects what functions can be performed on them. `2 + 2` means something to R, but `2 + "2"` does not. You can always use `class()` to discover what type of data you are working with.
+
+
 c(1,2,3) + c(5,6,7)
 
     > c(1,2,4,5)  
