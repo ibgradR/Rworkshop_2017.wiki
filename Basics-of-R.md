@@ -4,7 +4,11 @@ R is a free open-source computer language and environment for statistics and vis
 
 ## Let's take a look
 
-![](http://wiki.awf.forst.uni-goettingen.de/wiki/images/a/ae/01-RConsole.jpg)
+### R
+![](http://www.indiana.edu/~phonlab/R/WebsiteImages/With%20scripting%20window%20open.PNG)
+
+### RStudio
+![](http://www.sthda.com/sthda/RDoc/images/rstudio.png)
 
 When you open R Studio you will see 4 panels
 * Script editor: top left, where you write out and can save commands and workflow
