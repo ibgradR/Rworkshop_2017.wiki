@@ -17,9 +17,8 @@ Packages are thematically bundled functions.
 
 There are two steps to being able to actually use these functions.
 
-1 Install the package
-
-2 Load the package
+1. Install the package
+2. Load the package
 
 ## Loading in data
 
