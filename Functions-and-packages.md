@@ -11,6 +11,10 @@ HELP FILES
 
 Packages are thematically bundled functions.
 
+* `ape`: analyses of phylogenetics and evolution
+* `vegan`: community ecology pcackage
+* `wesanderson`: a wes anderson palette generator
+
 ## Loading in data
 
 
