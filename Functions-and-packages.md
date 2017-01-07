@@ -15,6 +15,12 @@ Packages are thematically bundled functions.
 `vegan`: community ecology pcackage  
 `wesanderson`: a wes anderson palette generator
 
+There are two steps to being able to actually use these functions.
+
+1 Install the package
+
+2 Load the package
+
 ## Loading in data
 
 
