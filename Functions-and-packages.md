@@ -12,9 +12,9 @@ HELP FILES
 Packages are thematically bundled functions.
 
 Examples:  
-+ `ape`: analyses of phylogenetics and evolution  
-+ `vegan`: community ecology pcackage  
-+ `wesanderson`: a wes anderson palette generator
++ `ape`: Analyses of Phylogenetics and Evolution  
++ `vegan`: Community Ecology Package  
++ `wesanderson`: A Wes Anderson Palette Generator
 
 There are two steps to being able to actually use these functions.
 
