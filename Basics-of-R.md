@@ -1,6 +1,10 @@
 ## What is R?
 
-R is a free open-source computer language and environment for statistics and visualizations. It is a higher level language, meaning it makes assumptions and has intuitions to make the user experience simpler, however this is at the cost of computational speed. 
+R is a free open-source computer language and environment for statistics and visualizations. It is a higher level language, meaning it makes assumptions and has intuitions to make the user experience simpler, however this is at the cost of computational speed.
+
+## Let's take a look
+
+![](http://wiki.awf.forst.uni-goettingen.de/wiki/images/a/ae/01-RConsole.jpg)
 
 When you open R Studio you will see 4 panels
 * Script editor: top left, where you write out and can save commands and workflow
