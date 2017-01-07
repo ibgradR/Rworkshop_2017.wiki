@@ -11,15 +11,16 @@ HELP FILES
 
 Packages are thematically bundled functions.
 
-`ape`: analyses of phylogenetics and evolution  
-`vegan`: community ecology pcackage  
-`wesanderson`: a wes anderson palette generator
+Examples:  
++ `ape`: analyses of phylogenetics and evolution  
++ `vegan`: community ecology pcackage  
++ `wesanderson`: a wes anderson palette generator
 
 There are two steps to being able to actually use these functions.
 
 1. Install the package  
 You need to download and install the package.  Once this is done, it's on your computer and you don't have to do this step again.
-2. Load the package
+2. Load the package  
 Every time you want to use a function in a package, you have to tell R you need it.
 
 ## Loading in data
