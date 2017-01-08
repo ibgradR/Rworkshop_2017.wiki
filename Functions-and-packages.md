@@ -78,3 +78,16 @@ library(ggplot2)
 # Help files are accessed the same way as for base R commands
 ?ggplot2
 ```
+
+
+
+## Workspace and working directory
+When importing or exporting data into R, it needs to know where to find files on your computer, this is called the working directory. Any thing that you want to import/export outside your working directory needs the entire pathway specified, or you need to change the working directory first.
+
+```R
+# To print your current working directory
+getwd()
+
+# To create a new working directory
+setwd(/Users/KeithBG/R_Functions)
+```
