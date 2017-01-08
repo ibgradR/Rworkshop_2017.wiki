@@ -18,16 +18,6 @@ When you open R Studio you will see 4 panels
 * Environment and History: top right, an easy way to identify all your R objects
 * Plots and Help: bottom right, window where plots and help screens are generated
 
-## Workspace and working directory
-When importing or exporting data into R, it needs to know where to find files on your computer, this is called the working directory. Any thing that you want to import/export outside your working directory needs the entire pathway specified, or you need to change the working directory first.
-
-```R
-# To print your current working directory
-getwd()
-
-# To create a new working directory
-setwd(/Users/KeithBG/R_Functions)
-```
 
 ## Scripts (using them, saving them, loading them)
 A script is a series of commands that is executed by R to achieve author's goals.
