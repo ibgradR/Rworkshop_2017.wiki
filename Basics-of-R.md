@@ -7,9 +7,11 @@ R is a free open-source computer language and environment for statistics and vis
 ### R
 ![](http://www.indiana.edu/~phonlab/R/WebsiteImages/With%20scripting%20window%20open.PNG)
 
-* R Console: Keeps a log of what lines of script you have run and their outputs. You can’t manipulate anything in its history, only read it. Anything after the > is something you’ve run.
+* R Console: Keeps a log of what lines of script you have run and their outputs. You can't manipulate anything in its history, only read it. Anything after the `>` is something you've run.
  * you may run commands from the console, but it is not recommended for the bulk of your work
-* Script editor
+* Script editor:
+
+What you tell R to run. A set of instructions. A recipe.
 
 ### RStudio
 ![](http://www.sthda.com/sthda/RDoc/images/rstudio.png)
@@ -22,6 +24,7 @@ When you open R Studio you will see 4 panels
 * Environment and History: top right, an easy way to identify all your R objects
 * Plots and Help: bottom right, window where plots and help screens are generated
 
+There are two ways to run code in a script you've written: using the "run" button in the menu or pressing Ctrl+Enter (Cmd+Enter). If nothing is highlighted, doing either action will automatically run only the line of code your cursor is on. You can also highlight any amount of code and it will run only what is highlighted.
 
 ## Scripts (using them, saving them, loading them)
 A script is a series of commands that is executed by R to achieve author's goals.
