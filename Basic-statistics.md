@@ -1,1 +1,162 @@
-TBD
+## Introduction
+* We are going to doing the basics of statistics
+* We won’t be going too deeply into the math but just the following
+  * t-tests
+  * Analysis of variance
+  * Linear regression model
+  * How to check the model assumptions
+  * How to interpret / extract summary results of model
+  * How to do non-parametric tests / bootstrapping
+  * How to do ordination
+    * How to create distance matrices
+    * How to then plot them onto multivariate space
+
+### Model variables
+Variables are the things that you measure. There are two types of variables in any statistical model. The variable whose variation we are interested is what we call the **response** or **dependent variable** (usually denoted by _y_). The variable that we hope explain (or not explain) the variation in the response / dependent variable is called the **explanatory**  or **independent** variable (usually denoted with _x_)
+
+The variables themselves can come in two main flavours.
+* Continuous (e.g., height, growth rate etc)
+* Discrete / categorical (e.g., gender, experimental treatment etc)
+
+### Model types
+Generalized linear models
+
+Model types (draw a Venn Diagram)
+In this class, we are going to concern ourselves with general linear models. They are so called because their underlying structure is essentially an equation of linear form (y = a + bx), and/or they assume normality in errors. However, these are not the same as **generalized linear models** which are a broader class of models that deal with non-. It is easier to understand that general linear models are just a special subset of this larger class of models
+
+
+
+
+General Linear Model (“errors” are normally distributed, equality of variance)
+Analysis of Variance
+Linear regression
+Non-linear models (i.e., “errors” are not normally distributed (e.g., binomial))
+E.g., count data, proportion data, 
+Today, as an introduction, we are only going to go through the implementation of  General Linear Models in R, but hopefully this gives you an idea of 
+The type of model you use is needless to say, dependent on your question
+Is there a difference between two means?
+Is there a relationship between one variable and another?
+When you run a statistical test in R, you create a model object which stores all the results. We can assign a name to this model object so we can retrieve it later.
+Analysis of variance, t.test
+Here we are concerned with whether there is a difference between two or more sample means.
+The null hypothesis would be that the means of two (or more) samples are the same (i.e., they are drawn from the same distribution)
+The simplest test is that of two means, and is known as the t-test
+Response variable is continuous, but explanatory variable is discrete
+t.test()
+Remember that p-values are meaningless without reference to the null hypothesis (that the means are the same)
+The p-value in the case of a t-test, can then be interpreted as the probability of obtaining such a difference in means (given the sample size) if the null hypothesis is true
+If you have multiple levels, you will have to do an Analysis of Variance (ANOVA) which is a more general method for 2 or more “populations”
+Similarly, the null hypothesis is that means are equal
+Assumes equal variance across populations, normality in errors, independence in variance etc
+Uses an F statistic, which summarizes the degree to which the variance in sample can be explained by the treatment
+You can use either the lm() or aov()
+Go through the summary page
+The p-value tells you whether the means are different, but not whether any two particular populations are equal to another. To do that, you’ll need other tests.
+Chi square test
+
+Linear regression
+Before you fit a model, one should visualize the data that you would like to analyze (this is to get a first impression of the structure of your data)
+Anscombe’s quartet 
+
+Correlation coefficient, variance in x, variance in y, mean in x, mean in y, linear regression line are basically equal across all 4 plots
+
+One variable model
+Step 1: To fit a basic linear model, the syntax is simple
+~ : as a function of
+mod <- lm(length ~ width, data = data), or equivalently mod2 <- lm(data$length ~ data$width)
+This will fit a linear regression model of the form y = a + b1x + ei
+Where a is the intercept, b1 is the slope of the relationship, e is the error
+Draw some point on the board, and the line of best fit
+Step 2: Next, here is how to check the model assumptions
+Errors are normally distributed
+Using a base R plotting function hist(), we can get a histogram of the residuals (hist(residuals(mod)))
+Variance is constant (i.e., no heteroscedasticity)
+plot(residuals(mod) ~ fitted(mod))
+No excessively influential observations (e.g., outliers or extreme data points may be skewing the data)
+One can use the associated plot method for the model object. THis will produce 4 panels
+plot(mod)
+Step 3: Once you are happy that your model is adequate, you can then get a detailed overview of the model using the function summary
+Overall significance level (p-values, test statistics)
+Adjusted R2 (proportion of variance in the response variable explained by the model)
+Adjusted for number of variables
+AIC (a measure of the”efficiency” of the model; good for comparing between rival models, the smaller the better; absolute value doesn’t necessarily mean anything)
+Additive effects (draw equation and graph)
+If you have multiple explanatory variables that you want to add to the model, you can use the + function
+lm(y ~ x + z) → y = a + beta1*x + beta2*z + ei
+Interaction terms (draw equation and graph)
+lm(y ~ x:z) → y = a + beta1*x + beta2z + beta3xz + ei
+Which model is best?
+There is a lot of literature on this! I personally “grew up” on stepwise deletion of terms from a maximal model informed by AIC or likelihood ratio tests, whereas others might have learnt a model building protocol that includes the stepwise addition of terms. Others swear by a model averaging approach which averages across a set of candidate models that have varying combinations of variables.
+I don’t believe there is an empirically-derived best answer. I think it depends on what the model is for?
+Test for significance and effect size of a relationship?
+Prediction?
+But as long as you have explored your data, tested that the model is adequate (i.e., it’s not a bad model, and the model assumptions are not violated), and make sure you are not p-hacking / dredging, I think you’re fine.
+
+Exercise 1 (10 minutes)
+
+Performing your planned analysis on some simulated data (where you know the answer) is a great way to make sure your analysis is doing what you think it is. We’ll use that strategy to explore the statistical syntax in R further.
+Generate two vectors, `x` and `y` of numeric values 1 to 20.
+Add some normally distributed noise to each of those values with mean = 0 and standard deviation = 1 (Hint: you will need the function `rnorm`)
+Add 5 to all values in the vector `y`
+Plot y against x, and fit a linear model of y as a linear function of x. Does the model produce coefficients values as expected? (i.e., slope = 1, intercept = 5)
+
+y <- 1:20 + rnorm(20) + 5
+x <- 1:20 + rnorm(20)
+plot(y ~ x)
+mod <- lm(y ~ x)
+summary(mod)
+
+Now use the `update` function to remove the intercept term in your first model, or fit a new model without the intercept term
+
+mod2 <- update(mod, ~.-1) # the . means keep all the previous terms (i.e., the slope term)
+mod3 <- lm(y ~ x -1)
+summary(mod2)
+Exercise 2 (15 minutes)
+A multiple regression fitting exercise with interpretation of coefficients. Maybe some model testing using anova()?
+
+Ordination
+Most important thing is to organize your data into a matrix, calculate a distance matrix, and then perform ordination on it
+
+Exercise 3
+Import a dataframe, then convert into matrix, and then let them try out different ordination techniques and plot it in ggplot2
+
+Bootstrapping
+Disclaimer
+Two applications of bootstrapping - to fill ‘missing’ data, and to undertake statistical comparison. Same concept, but different applications. Seeing ‘bootstrapping’ in a paper doesn’t necessarily mean stats.
+
+Concept
+Show how a box-plot - style set of data relates to the distribution we assume it follows for e.g. t-tests
+Explain how data may not fit specific distributions well
+Of particular note in this example: when one sample fits a distribution whilst another does not
+Unequal variances in two samples
+If our sampling is thorough enough, we can instead approximate the real distributions from our data, using a summary statistic of choice (means, medians).
+We can then compare these constructed distributions to decide if two or more sample sets differ
+Compare to e.g. t-tests throughout.
+Confidence Intervals (standard: 95%)
+
+Executing this in R
+Sampling your data sets
+Sampling with replacement
+for() loops
+Deciding how many samples are necessary
+Constructing your vectors or matrices of bootstrap samples
+Calculating confidence intervals from your bootstrap distributions
+Choosing the correct interval.
+Do your confidence intervals overlap?
+
+Caveats
+ Adequately thorough data sets
+If your data sets don’t overlap originally, don’t even think about bootstrapping.
+
+Exercise 4 (10 minutes? Maybe 15)
+Import two-population-sample dataset. Compare with boxplots, histograms, and t-tests. Sample each for a mean 10,000 times using a for-loop and store sampled means as vectors or in a matrix. Calculate 95% confidence intervals for each bootstrap distribution. Compare result to t-test
+(will create datasets which show significant only with bootstrapping, not with t-tests). 
+Summary
+Open the floor to questions / other analyses people are interested in
+
+http://www.ats.ucla.edu/stat/mult_pkg/whatstat/
+
+
+Other basic topics we have no time to cover
+Contingency tables (chisq??)
+
