@@ -7,6 +7,10 @@ R is a free open-source computer language and environment for statistics and vis
 ### R
 ![](http://www.indiana.edu/~phonlab/R/WebsiteImages/With%20scripting%20window%20open.PNG)
 
+* R Console: keeps a log of what lines of script you have run and their outputs
+ * you may run commands from the console, but it is not recommended for the bulk of your work
+* Script editor
+
 ### RStudio
 ![](http://www.sthda.com/sthda/RDoc/images/rstudio.png)
 
