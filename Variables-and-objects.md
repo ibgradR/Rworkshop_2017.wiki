@@ -52,7 +52,9 @@ You can manipulate variables.
 [1] 10
 ```
 
-## Vectors, lists, dataframes, matrices (class, as)
+## Organizing objects
+
+Vectors, lists, dataframes, matrices (class, as)
 
 ### Vectors
 
