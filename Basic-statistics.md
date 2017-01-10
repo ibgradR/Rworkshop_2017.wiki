@@ -22,20 +22,16 @@ The variables themselves can come in two main flavours.
 Generalized linear models
 
 Model types (draw a Venn Diagram)
-In this class, we are going to concern ourselves with general linear models. They are so called because their underlying structure is essentially an equation of linear form (y = a + bx), and/or they assume normality in errors. However, these are not the same as **generalized linear models** which are a broader class of models that deal with non-. It is easier to understand that general linear models are just a special subset of this larger class of models
+In this class, we are going to concern ourselves with general linear models. They are so called because their underlying structure is essentially an equation of linear form (y = a + bx), and they assume errors are normally distributed. However, these are not the same as **generalized linear models** which are a broader class of models that can deal even with non-normal errors (e.g., Poisson, Binomial etc). It is easier to understand that general linear models are just a special subset of this larger class of models.
 
+For this workshop, we will only be delving into the implementation of general linear models such as the classic t-test, analysis of variance (ANOVA), and linear regression.
 
+### What model should I use?
+* The type of model you use is needless to say, dependent on your question
+  * Is there a difference between two means?
+  * Is there a relationship between one variable and another?
+* The type of model you 
 
-
-General Linear Model (“errors” are normally distributed, equality of variance)
-Analysis of Variance
-Linear regression
-Non-linear models (i.e., “errors” are not normally distributed (e.g., binomial))
-E.g., count data, proportion data, 
-Today, as an introduction, we are only going to go through the implementation of  General Linear Models in R, but hopefully this gives you an idea of 
-The type of model you use is needless to say, dependent on your question
-Is there a difference between two means?
-Is there a relationship between one variable and another?
 When you run a statistical test in R, you create a model object which stores all the results. We can assign a name to this model object so we can retrieve it later.
 Analysis of variance, t.test
 Here we are concerned with whether there is a difference between two or more sample means.
