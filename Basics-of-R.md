@@ -14,7 +14,7 @@ R is a free open-source computer language and environment for statistics and vis
 ### RStudio
 ![](http://rprogramming.net/wp-content/uploads/2012/10/RStudio-Screenshot.png)
 
-When you open R Studio you will see 4 panels.  These include a script editor and an R console.  The other two are:
+When you open R Studio you will see 4 panels.  These include a script editor (here, top left) and an R console (bottom left).  The other two are:
 * Environment and History: top right, an easy way to identify all your R objects
 * Plots and Help: bottom right, where you can view plots and help screens that are generated
 
