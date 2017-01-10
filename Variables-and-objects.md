@@ -54,7 +54,7 @@ You can manipulate variables.
 
 ## Vectors, lists, dataframes, matrices (class, as)
 
-
+### Vectors
 
 c(1,2,3) + c(5,6,7)
 
@@ -73,17 +73,21 @@ c(1,2,3) + c(5,6,7)
 
 trying to call strings but forgetting the quotation marks
 
+### Lists
+
+Lists are collections of objects.  These objects can be anything.  The point of a list is that it can store together a bunch of different kinds of objects - strings, data frames, more lists, weird specialized objects like model outputs.  If variables are the named baskets you use to find your objects, lists are the garages that store your variables.
+
 > NAMESPACE VIOLATIONS (c or anything that's already a function, T, F, NA)
 
 ## Indexing
 
 ### `[ ]`
 
-Vectors are 1-dimensional.
+Vectors are 1-dimensional - you need one piece of information (index) to locate an element
 
 ### `[ , ]` and beyond
 
-
+Tables are 2-dimensional - you need two piece of information (what row and what column) to locate an element.  Every row is a vector.  Every column is a vector.
 
 ### `[[ ]]`
 
