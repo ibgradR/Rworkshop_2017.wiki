@@ -6,12 +6,12 @@ _Functions_ perform actions. Function names can be recognized by the parentheses
 
 Packages are thematically bundled functions.  The functions are often written to perform very specialized actions.  These packages are a result of R's open-source, and usually if you need to do something, someone has written a package for it.
 
-Examples:  
+Examples of thematic packages:  
 + `ape`: Analyses of Phylogenetics and Evolution  
 + `vegan`: Community Ecology Package  
 + `wesanderson`: A Wes Anderson Palette Generator
 
-There are two steps to being able to actually use these functions.
+There are two steps to being able to actually use any function that is bundled in a package.
 
 ### 1. *Install* the package
 
