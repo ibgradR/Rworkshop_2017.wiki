@@ -30,6 +30,15 @@ A script is a series of commands that is executed by R to achieve author's goals
 * You can access other scripts within a script by using the `source()` command
 * You can add comments, text in your script that R will not run, using a #
 
+### ANNOTATE, ANNOTATE, ANNOTATE
+
+> Your biggest collaborator is you six months ago, and you no longer answer emails.
+
+You will learn the hard way that you can never annotate your code enough.  You can add comments using the `#` symbol.  R does not run anything in a line that comes after at least one pound symbol.
+
+
+
+
 ```
 # By starting a line with a, #, R treats it as a comment and will ignore the text
 # This is the method for making notes to yourself or other users of the script
