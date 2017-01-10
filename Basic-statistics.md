@@ -73,8 +73,8 @@ Like the t-test, this model assumes equal variance across populations, normality
 The null hypothesis when performing an ANOVA is that the means are equal. This also means that an ANOVA can only tell you whether means are statistically different from each other, but **not* which specific categories are significantly different from each other.
 
 Let's first create a simulated dataset of three populations (each of 10 values) that have been randomly sampled from different normal distributions.
-   y <- c(rnorm(n = 10, mean = 3, ), rnorm(n = 10, mean = 0), rnorm(n = 10, mean = -3))
-   x <- rep(c("high", "med", "low"), each = 10)
+    y <- c(rnorm(n = 10, mean = 3, ), rnorm(n = 10, mean = 0), rnorm(n = 10, mean = -3))
+    x <- rep(c("high", "med", "low"), each = 10)
 
 When you run a statistical test in R, you create a model object which stores all the results. We can assign this model object to a variable so we can retrieve it later. To perform an ANOVA, we can either use the linear model function `lm()` or the anova model function `aov()`.
 
@@ -86,15 +86,16 @@ To specify the variable relationship, we use the `~` sign. y ~ x basically means
 
 The underlying model structure is the same regardless of which function you use, but the way the results are presented is different. We can summarize the model results by using the `summary()` function on the model object.
 
-    summary(anova1)
+    > summary(anova1)
                     Df Sum Sq Mean Sq F value   Pr(>F)    
     x            2 173.38   86.69   91.53 9.37e-13 ***
     Residuals   27  25.57    0.95                     
     ---
     Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
- 
-    summary(anova2)
+Both model objects contain the same information, but here you can see that a linear model object is pre-programmed to give you more information, rather than an anova model object.
+
+    > summary(anova2)
     Call:
     lm(formula = y ~ x)
     
@@ -114,11 +115,9 @@ The underlying model structure is the same regardless of which function you use,
     Multiple R-squared:  0.8715,	Adjusted R-squared:  0.862 
     F-statistic: 91.53 on 2 and 27 DF,  p-value: 9.365e-13
 
-Both model objects contain the same information, but here you can see that a linear model object is pre-programmed to give you more information, rather than an anova model object.
+We can see from the first output that the means are significantly different from each other. The probability of obtaining an F-statistic as high as the one calculated in our data, given the sample size, and given the null hypothesis were true, is 1.63e-10 (an incredibly small number).
 
-We can see from both model summaries that the means are significantly different from each other. The probability of obtaining an F-statistic as high as the one calculated in our data, given the sample size, and given the null hypothesis were true, is 1.63e-10 (an incredibly small number).
-
-You can also see that the estimated means in the summary output. Under our simulation, we should expect means (-3, 0, 3) from three categories (high, med, low) respectively.
+From the second output, we can also see that the estimated means in the summary output. Under our simulation, we should expect means (-3, 0, 3) from three categories (high, med, low) respectively. But here, we see that the means are now relative to each other (except). The reason is that R returns the alphabetically
 
 ## Linear regression
 Linear regressions are 
