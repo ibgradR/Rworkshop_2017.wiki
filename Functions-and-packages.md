@@ -1,4 +1,3 @@
-
 ## Anatomy of a function
 
 function
@@ -8,12 +7,15 @@ argument, specifying and order
 ## Help files or `?`*function* or `help(`*function*`)`
 
 If you need to find out more about a function (what arguments it takes, what value it returns) you can run:
-
-    > ?log
+```R
+> ?log
+```
 
 or
 
-    > help(log)
+```R
+> help(log)
+```
 
 Documentation in R is really quite good once you know how to read it.
 
@@ -32,7 +34,8 @@ There are two steps to being able to actually use these functions.
 
 You need to download and install the package.  Once this is done, it's on your computer and you don't have to do this step again.  We'll need a package called `ggplot2` later on in this workshop.  You can install it
 
-    > install.packages("ggplot2")
+```R
+> install.packages("ggplot2")
 
 Notice we're searching all of R's hosted packages for a package whose name that match a *string* ("ggplot2").  What happens if you run
 
@@ -49,6 +52,16 @@ We'll actually need a few packages for the rest of this workshop: `plyr` and `re
 
 To save memory, R doesn't keep around every function you've ever downloaded in package.  Every time you want to use a function in a package, you have to tell R you need it.
 
+## When you're lost
+
+People who have coded for years still Google everything all the time.  Even little simple things.  Community-driven resources, like StackOverflow, are your friends.
+
+
+> Exercise:
+> Make a variable `everyOther` such that when I run
+>    > everyOther
+> it returns:
+>    "1.1" "1.6" "2.1" "2.6" "3.1" "3.6" "4.1" "4.6" "apple"
 
 
 
