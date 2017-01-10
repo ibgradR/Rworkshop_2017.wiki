@@ -54,7 +54,7 @@ You can manipulate variables.
 
 ## Organizing objects
 
-Vectors, lists, dataframes, matrices (class, as)
+![](http://image.slidesharecdn.com/3-r-tutorial-data-structure-151030161143-lva1-app6892/95/3-r-tutorial-data-structure-2-638.jpg?cb=1446222296)
 
 ### Vectors
 
@@ -75,6 +75,18 @@ c(1,2,3) + c(5,6,7)
 
 trying to call strings but forgetting the quotation marks
 
+### Matrices
+
+Matrices are 2-dimensional vectors.
+
+### Arrays
+
+Arrays are matrices in more than 2 dimensions.
+
+### Data Frames
+
+Data frames are 
+
 ### Lists
 
 Lists are collections of objects.  These objects can be anything.  The point of a list is that it can store together a bunch of different kinds of objects - strings, data frames, more lists, weird specialized objects like model outputs.  If variables are the named baskets you use to find your objects, lists are the garages that store your variables.
@@ -85,11 +97,13 @@ Lists are collections of objects.  These objects can be anything.  The point of 
 
 ### `[ ]`
 
-Vectors are 1-dimensional - you need one piece of information (index) to locate an element
+Vectors are 1-dimensional - you need one piece of information (index) to locate an element.
 
-### `[ , ]` and beyond
+### `[ , ]`, `[ , , ]` and beyond
 
-Tables are 2-dimensional - you need two piece of information (what row and what column) to locate an element.  Every row is a vector.  Every column is a vector.
+Matrices are 2-dimensional - you need two piece of information (what row and what column) to locate an element.  Every row is a vector.  Every column is a vector.
+
+Arrays can have more than 2 dimensions.  All this means
 
 ### `[[ ]]`
 
