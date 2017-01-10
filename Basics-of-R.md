@@ -7,22 +7,16 @@ R is a free open-source computer language and environment for statistics and vis
 ### R
 ![](http://www.indiana.edu/~phonlab/R/WebsiteImages/With%20scripting%20window%20open.PNG)
 
-* R Console: Keeps a log of what lines of script you have run and their outputs. You can't manipulate anything in its history, only read it. Anything after the `>` is something you've run.
- * you may run commands from the console, but it is not recommended for the bulk of your work
-* Script editor:
-
-What you tell R to run. A set of instructions. A recipe.
+* R Console: Keeps a log of what lines of script you have run and their outputs. You can't manipulate anything in its history, only read it. Anything after the `>` is a line of code you've run.
+ * You may run commands from the console, but it is not recommended for the bulk of your work. That is what scripts are for.
+* Script editor: Allows you to edit scripts (".R" files).  Scripts are a set of instructions - a recipe - that you give R to execute.
 
 ### RStudio
-![](http://www.sthda.com/sthda/RDoc/images/rstudio.png)
+![](http://rprogramming.net/wp-content/uploads/2012/10/RStudio-Screenshot.png)
 
-When you open R Studio you will see 4 panels
-* Script editor: top left, where you write out and can save commands and workflow
- * to run commands from the script editor press <command-r> for Macs or <control-enter> for windows
-* R Console: bottom left, the actual R inputs and outputs, text in here cannot be saved
- * to run commands from the R console, simply press enter
+When you open R Studio you will see 4 panels.  These include a script editor and an R console.  The other two are:
 * Environment and History: top right, an easy way to identify all your R objects
-* Plots and Help: bottom right, window where plots and help screens are generated
+* Plots and Help: bottom right, where you can view plots and help screens that are generated
 
 There are two ways to run code in a script you've written: using the "run" button in the menu or pressing Ctrl+Enter (Cmd+Enter). If nothing is highlighted, doing either action will automatically run only the line of code your cursor is on. You can also highlight any amount of code and it will run only what is highlighted.
 
