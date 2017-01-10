@@ -1,8 +1,6 @@
 ## Anatomy of a function
 
-function
-
-argument, specifying and order
+_Functions_ perform actions. Function names can be recognized by the parentheses that follow them. Functions take _arguments_, which you write inside the parentheses. Arguments designate what information to perform the function's action on and any other settings the function has.  The final product - what the function spits back out after it's taken all its actions - is its _value_.
 
 ## Help files or `?`*function* or `help(`*function*`)`
 
@@ -17,7 +15,24 @@ or
 > help(log)
 ```
 
-Documentation in R is really quite good once you know how to read it.
+Documentation in R is really quite good once you know how to read it.  Let's start at the top:
+
+### "log{base}"
+
+### Description
+
+### Usage
+Notice there are more functions there than just the one we looked up (`log()`).
+
+### Arguments
+specifying and order
+
+### Details
+It could be the publication the function is based off of.
+
+### Value
+
+### Examples
 
 ## Packages
 
