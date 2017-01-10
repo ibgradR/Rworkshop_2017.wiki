@@ -9,6 +9,9 @@ R is a free open-source computer language and environment for statistics and vis
 
 * R Console: Keeps a log of what lines of script you have run and their outputs. You can't manipulate anything in its history, only read it. Anything after the `>` is a line of code you've run.
  * You may run commands from the console, but it is not recommended for the bulk of your work. That is what scripts are for.
+
+Choosing "File > New Document" opens up the script editor.
+
 * Script editor: Allows you to edit scripts (".R" files).  Scripts are a set of instructions - a recipe - that you give R to execute.
 
 ### RStudio
