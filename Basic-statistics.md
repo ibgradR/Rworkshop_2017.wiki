@@ -159,10 +159,14 @@ Using the base R plotting function hist(), we can get a histogram of the residua
 
     hist(residuals(mod1))
 
-No excessively influential observations (e.g., outliers or extreme data points may be skewing the data). One can use the associated plot method for the model object. 
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/linearRegressionResiduals.jpeg)
 
-    par(mfrow = c(2,2))
+One can use the associated plot method for the model object. This produces four different plots. They basically show if there is any violation of constant variance, or excessively influential observations that may be skewing the model (typically outliers or extreme data points, but not always).
+
+    par(mfrow = c(2,2)) # Create a panel with 2 rows and 2 columns
     plot(mod1)
+
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/linearRegressionDiagnostic.jpeg)
 
 *** Step 4: Reading the summary output
 Once you are happy that your model is adequate, you can then get a detailed overview of the model
