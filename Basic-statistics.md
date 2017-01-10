@@ -197,7 +197,7 @@ Once you are happy that your model adequately fits your data, you can then get a
 
 The `(Intercept)` coefficient provides the best-fit intercept for our simulated data (which is close to 0), whereas the `x` coefficient provides the best-fit slope for our simulated data (which is close to 1).
 
-The summary print out also provides the significance for the relationship (p <2.2e-16), test statistics (F-statistic), two types of R-squared, and various other measures of variance.
+The `summary` print out also provides the significance for the relationship (p <2.2e-16), test statistics (F-statistic), two types of R-squared, and various other measures of variance.
 
 ## Multiple regression
 Sometimes, we might be interested in the influence of more than 1 explanatory variable or interactions between explanatory variables on the response variable.
@@ -239,25 +239,115 @@ In this case, the model in its entirety appears quite significant, and the indiv
 ### Interactions
 We use the `*` of `:` notation to specify interactions between two variables. However, the `*` notation also fits the additive effects of variables themselves. For example, the two model specifications below are IDENTICAL.
 
+```R
     mod1 <- lm(y ~ x*z)
     mod2 <- lm(y ~ x + z + x:z)
+    summary(mod1)
+```
 
 This fits a model of the form y = a + beta<sub>1</sub>x + beta<sub>2</sub>z + beta<sub>3</sub>xz + e
 
+## Analysis of covariance (ANCOVA)
+An analysis of covariance is a combination of both an ANOVA and a linear regression. It is used when you want a model with a continuous response variable, and continuous AND categorical explanatory variables.
 
-Additive effects (draw equation and graph)
-If you have multiple explanatory variables that you want to add to the model, you can use the + function
-lm(y ~ x + z) → y = a + beta1*x + beta2*z + ei
-Interaction terms (draw equation and graph)
-lm(y ~ x:z) → y = a + beta1*x + beta2z + beta3xz + ei
+For example, let's suppose we would like to know the relationship between Sepal.Width and Sepal.Length among iris flowers. However, one may hypothesize that this relationship might vary depending the three species sampled!
+
+The simplest model (top left) would be to assume all three species share the same slope and intercept. In this case, a simple one-variable linear regression of Sepal.Width and Sepal.Length would suffice. This is not an ANCOVA as it doesn't have a categorical explanatory variable.
+
+```R
+> data(iris) # Load the iris dataset
+> notancova <- lm(Sepal.Width ~ Sepal.Length)
+```
+
+However, one can also fit models that relax those assumptions, like allowing the three species to have different intercepts but the same slope (top right), or different slopes but the same intercept (bottom left), or even different intercepts and slopes the three species (bottom right; the most sophisticated model).
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/ancova.jpeg)
+
+To fit a model where there are species-specific intercepts but the same slope. One just has to specify an additive effect of `Species`.
+
+### ANCOVA model 1: Different intercepts, same slope
+```R
+> ancova1 <- lm(Sepal.Width ~ Sepal.Length + species, data = iris)
+> summary(ancova1)
+
+Call:
+lm(formula = Sepal.Width ~ Sepal.Length + Species, data = iris)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.95096 -0.16522  0.00171  0.18416  0.72918 
+
+Coefficients:
+                  Estimate Std. Error t value Pr(>|t|)    
+(Intercept)        1.67650    0.23536   7.123 4.46e-11 ***
+Sepal.Length       0.34988    0.04630   7.557 4.19e-12 ***
+Speciesversicolor -0.98339    0.07207 -13.644  < 2e-16 ***
+Speciesvirginica  -1.00751    0.09331 -10.798  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.289 on 146 degrees of freedom
+Multiple R-squared:  0.5693,	Adjusted R-squared:  0.5604 
+F-statistic: 64.32 on 3 and 146 DF,  p-value: < 2.2e-16
+```
+Let's try to break down the coefficient estimates.
+* The `(Intercept)` coefficient gives the intercept for the species setosa (this is the default because `setosa` is the first category / factor level alphabetically).
+* The `Sepal.Length` coefficient gives the estimated slope for all three species.
+* The `Speciesversicolor` gives the **difference** in intercept for the species versicolor (i.e., relative to the `(Intercept)` term)
+* The `Speciesvirginica` gives the **difference** in intercept for the species virginica (i.e., relative to the `(Intercept)` term)
+
+### ANCOVA model 2: Different slopes, same intercept
+To fit a model where there are species-specific slopes but not intercepts, we can use the interaction syntax `:`. One way to remember how this works is that there is an **interaction** between the relationship of `Sepal.Width` and `Sepal.Length` with `Species` 
+
+```R
+> ancova2 <- lm(Sepal.Width ~ Sepal.Length + Sepal.Length:Species)
+> summary(ancova2)
+
+Call:
+lm(formula = Sepal.Width ~ Sepal.Length + Sepal.Length:Species, 
+    data = iris)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.86711 -0.15751  0.00376  0.17614  0.60926 
+
+Coefficients:
+                               Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                     0.78852    0.27026   2.918  0.00408 ** 
+Sepal.Length                    0.52857    0.05430   9.735  < 2e-16 ***
+Sepal.Length:Speciesversicolor -0.19487    0.01335 -14.602  < 2e-16 ***
+Sepal.Length:Speciesvirginica  -0.19774    0.01637 -12.080  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.2785 on 146 degrees of freedom
+Multiple R-squared:    0.6,	Adjusted R-squared:  0.5917 
+F-statistic: 72.99 on 3 and 146 DF,  p-value: < 2.2e-16
+```
+Unlike the first model
+* The `(Intercept)` coefficient gives the intercept for all three species.
+* The `Sepal.Length` coefficient now gives the estimated slope for the species setosa (again, this is the default because `setosa` the first category / factor level alphabetically).
+* The `Sepal.Length:Speciesversicolor` gives the **difference** in slope for the species versicolor (i.e., relative to the `Sepal.Length` term)
+* The `Sepal.Length:Speciesvirginica` gives the **difference** in intercept for the species virginica (i.e., relative to the `Sepal.Length` term)
+
+### ANCOVA model 3: Different slopes, different intercepts
+Now, time for the big finale. If we think that the relationship between Sepal.Width and Sepal.Length are going to vary in both slope and intercept across species, we can just include all the terms that were included before.
+
+```R
+> ancova3.1 <- lm(Sepal.Width ~ Sepal.Length + Species + Sepal.Length:Species, data = iris)
+> ancova3.2 <- lm(Sepal.Width ~ Sepal.Length * species, data = iris)
+```
+
+## Exercise 2:
+In the final model, what are the slopes and intercepts for each species for the relationship between `Sepal.Width` and `Sepal.Length`?
+
 
 ## Model selection
 
-So if I have multiple models, how do I decide which model is best? There is a lot of literature on this! I personally “grew up” on stepwise deletion of terms from a maximal model informed by AIC or likelihood ratio tests, whereas others might have learnt a model building protocol that includes the stepwise addition of terms. Others swear by a model averaging approach which averages across a set of candidate models that have varying combinations of variables.
+So if I have multiple models, how do I decide which model is best? There is a lot of literature on this! I personally “grew up” on stepwise deletion of terms from a maximal model (which includes all explanatory variables and their interactions) informed by AIC or likelihood ratio tests, whereas others might have learnt a model building protocol that includes the stepwise addition of terms. Others swear by a model averaging approach which averages across a set of candidate models that have varying combinations of variables.
 
 **I don’t believe there is an empirically-derived best answer.**
 
-But as long as you have explored your data, tested that the model is adequate (i.e., it’s not a bad model, and the model assumptions are not violated), and make sure you are not p-hacking / dredging, I think you’re fine.
+But as long as you have explored your data, tested that the model is adequate (i.e., it’s not a bad model, and the model assumptions are not violated) and its performance against other candidates, I think you’ll be fine.
 
 Exercise 1 (10 minutes)
 
