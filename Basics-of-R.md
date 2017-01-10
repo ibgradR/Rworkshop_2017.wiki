@@ -7,17 +7,17 @@ R is a free open-source computer language and environment for statistics and vis
 ### R
 ![](http://www.indiana.edu/~phonlab/R/WebsiteImages/With%20scripting%20window%20open.PNG)
 
-* R Console: Keeps a log of what lines of script you have run and their outputs. You can't manipulate anything in its history, only read it. Anything after the `>` is a line of code you've run.
+* R Console: left, keeps a log of what lines of script you have run and their outputs. You can't manipulate anything in its history, only read it. Anything after the `>` is a line of code you've run.
  * You may run commands from the console, but it is not recommended for the bulk of your work. That is what scripts are for.
 
 Choosing "File > New Document" opens up the script editor.
 
-* Script editor: Allows you to edit scripts (".R" files).  Scripts are a set of instructions - a recipe - that you give R to execute.
+* Script editor: right, allows you to edit scripts (".R" files).  Scripts are a set of instructions - a recipe - that you give R to execute.
 
 ### RStudio
 ![](http://rprogramming.net/wp-content/uploads/2012/10/RStudio-Screenshot.png)
 
-When you open R Studio you will see 4 panels.  These include a script editor (here, top left) and an R console (bottom left).  The other two are:
+R Studio is a user interface for R that provides more graphical features.  When you open R Studio you will see 4 panels.  These include a script editor (here, top left) and an R console (bottom left) like in base R.  The other two are:
 * Environment and History: top right, an easy way to identify all your R objects
 * Plots and Help: bottom right, where you can view plots and help screens that are generated
 
