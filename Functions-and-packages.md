@@ -28,13 +28,31 @@ Examples:
 
 There are two steps to being able to actually use these functions.
 
-### 1. Install the package
+### 1. *Install* the package
 
-You need to download and install the package.  Once this is done, it's on your computer and you don't have to do this step again.
+You need to download and install the package.  Once this is done, it's on your computer and you don't have to do this step again.  We'll need a package called `ggplot2` later on in this workshop.  You can install it
 
-### 2. Load the package
+    > install.packages("ggplot2")
 
-Every time you want to use a function in a package, you have to tell R you need it.
+Notice we're searching all of R's hosted packages for a package whose name that match a *string* ("ggplot2").  What happens if you run
+
+     > install.packages(ggplot2)
+
+
+We'll actually need a few packages for the rest of this workshop: `plyr` and `reshape2`.
+
+    > install.packages(c("plyr","reshape2"))
+
+
+
+### 2. *Load* the package
+
+To save memory, R doesn't keep around every function you've ever downloaded in package.  Every time you want to use a function in a package, you have to tell R you need it.
+
+
+
+
+
 
 ## Introduction to R environment
 When you begin R your environment is empty, as you create variables and objects they are saved by R into the environment.
