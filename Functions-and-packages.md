@@ -52,7 +52,7 @@ We'll actually need a few packages for the rest of this workshop: `plyr` and `re
 
 ### 2. *Load* the package
 
-To save memory, R doesn't keep around every function you've ever downloaded in package.  Every time you want to use a function in a package, you have to tell R you need it.
+To save on memory, R doesn't keep around every function from every package you've ever downloaded ready for you to use.  Every time you want to use a function in a package, you have to tell R you need it.
 
 ## When you're lost
 
