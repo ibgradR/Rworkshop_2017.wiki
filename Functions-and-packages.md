@@ -37,7 +37,7 @@ We'll actually need a few packages for the rest of this workshop: `plyr` and `re
 To save on memory, R doesn't keep around every function from every package you've ever downloaded ready for you to use.  Every time you want to use a function in a package, you have to tell R you need it.
 
 ```R
-> install.packages("ggplot2")
+> library(ggplot2)
 ```
 
 Since you only need to do this once, it's best to put it at the very top of your script, run it once, and move on.
