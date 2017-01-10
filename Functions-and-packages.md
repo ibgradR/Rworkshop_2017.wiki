@@ -79,8 +79,15 @@ To save on memory, R doesn't keep around every function from every package you'v
 > library(ggplot2)
 ```
 
-Since you only need to do this once, it's best to put it at the very top of your script, run it once, and move on.
+Since you only need to do this once, it's best to put it at the very top of your script, run it once at the start of your session, and move on.
 
+```R
+# Here's an R script that I'm writing that I need a few packages for
+# install.packages(c("ggplot2","plyr","reshape2"))
+library(ggplot2)
+library(plyr)
+library(reshape2)
+```
 
 ## Help files or `?`*function* or `help(`*function*`)`
 
