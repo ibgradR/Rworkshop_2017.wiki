@@ -74,8 +74,8 @@ The null hypothesis when performing an ANOVA is that the means are equal. This a
 
 Let's first create a simulated dataset of three populations (each of 10 values) that have been randomly sampled from different normal distributions.
 
-    y <- c(rnorm(n = 10, mean = 3, ), rnorm(n = 10, mean = 0), rnorm(n = 10, mean = -3))
-    x <- rep(c("high", "med", "low"), each = 10)
+    > y <- c(rnorm(n = 10, mean = 3, ), rnorm(n = 10, mean = 0), rnorm(n = 10, mean = -3))
+    > x <- rep(c("high", "med", "low"), each = 10)
 
 When you run a statistical test in R, you create a model object which stores all the results. We can assign this model object to a variable so we can retrieve it later. To perform an ANOVA, we can either use the linear model function `lm()` or the anova model function `aov()`.
 
@@ -133,10 +133,10 @@ All 4 plots have the exact same correlation coefficient, variance in x, variance
 
 Let's create some simulated data where we know the relationship and introduce some normally distributed error so it looks nice and realistic. This should mimic a y = x linear relationship with a slope of 1 and an intercept of 0.
 
-    x <- 1:20 + rnorm(n = 20, mean = 0, sd = 1)
-    y <- 1:20 + rnorm(n = 20, mean = 0, sd = 1)
-    yourdata <- data.frame(y, x) # Create a dataframe with x and y as columns
-    plot(y~x, data = yourdata)
+    > x <- 1:20 + rnorm(n = 20, mean = 0, sd = 1)
+    > y <- 1:20 + rnorm(n = 20, mean = 0, sd = 1)
+    > yourdata <- data.frame(y, x) # Create a dataframe with x and y as columns
+    > plot(y~x, data = yourdata)
 
 ![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/linearRegressionSim.jpeg)
 
@@ -146,36 +146,36 @@ To fit a one variable model, the syntax is simple and is the same as the ANOVA e
 
 If you have a data frame, you can specify the columns in the data frame that you would like to use.
 
-    mod1 <- lm(yourdata$y ~ yourdata$x)
+    > mod1 <- lm(yourdata$y ~ yourdata$x)
 
 But if you specify a "data" argument, things are much simpler and clearer
 
-    mod2 <- lm(y ~ x, data = yourdata)
+    > mod2 <- lm(y ~ x, data = yourdata)
 
 This will fit a linear regression model of the form y = a + b<sub>1</sub>x + e, where a is the intercept, b<sub>1</sub> is the slope of the relationship, e is the error
 
-*** Step 3: Checking if your model is adequate
+### Step 3: Checking if your model is adequate
 
 Linear models assume constant variance (i.e., no heteroscedasticity) and that the residuals (error) is normally distributed. We can check for that
 
 Using the base R plotting function hist(), we can get a histogram of the residuals
 
-    hist(residuals(mod1))
+    > hist(residuals(mod1))
 
 ![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/linearRegressionResid.jpeg)
 
 One can use the associated plot method for the model object. This produces four different plots. They basically show if there is any violation of constant variance, or excessively influential observations that may be skewing the model (typically outliers or extreme data points, but not always).
 
-    par(mfrow = c(2,2)) # Create a panel with 2 rows and 2 columns
-    plot(mod1)
+    > par(mfrow = c(2,2)) # Create a panel with 2 rows and 2 columns
+    > plot(mod1)
 
 ![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/linearRegressionDiagnostic.jpeg)
 
-*** Step 4: Reading the summary output
+### Step 4: Reading the summary output
 
 Once you are happy that your model adequately fits your data, you can then get a detailed overview of the model using `summary()`
 
-    summary(mod1)
+    > summary(mod1)
 
     Call:
     lm(formula = y ~ x)
@@ -200,20 +200,49 @@ The `(Intercept)` coefficient provides the best-fit intercept for our simulated 
 The summary print out also provides the significance for the relationship (p <2.2e-16), test statistics (F-statistic), two types of R-squared, and various other measures of variance.
 
 ## Multiple regression
-Sometimes, we might be interested in the influence of more than 1 explanatory variable on the response variable. These are what we call additive effects.
+Sometimes, we might be interested in the influence of more than 1 explanatory variable or interactions between explanatory variables on the response variable.
 
 ### Additive effects
 To include multiple continuous explanatory variables to your model, we can use the `+` notation when specifying our model.
 
 For example, if you would like to fit a model where explanatory variables `x` and `z` both influence the response variable `y`:
-    mod1 <- lm(y ~ x + z)
+    > mod1 <- lm(y ~ x + z)
 
-This effectively fits a model of the form y = a + beta<sub>1</sub>x + beta<sub>2</sub>z + e
+This effectively fits a model of the form y = a + beta<sub>1</sub>x + beta<sub>2</sub>z + e. The output is now slightly more complicated, and will now include the estimated slope for the relationship of y against z
 
-The output is slightly more complicated
+Let's try this with some data.
+
+    > data(iris)
+    > mod1 <- lm(Sepal.Length ~ Sepal.Width + Petal.Length, data = iris)
+    > summary(mod1)
+    Call:
+    lm(formula = Sepal.Length ~ Sepal.Width + Petal.Length, data = iris)
+
+    Residuals:
+         Min       1Q   Median       3Q      Max 
+    -0.96159 -0.23489  0.00077  0.21453  0.78557 
+
+    Coefficients:
+                 Estimate Std. Error t value Pr(>|t|)    
+    (Intercept)   2.24914    0.24797    9.07 7.04e-16 ***
+    Sepal.Width   0.59552    0.06933    8.59 1.16e-14 ***
+    Petal.Length  0.47192    0.01712   27.57  < 2e-16 ***
+    ---
+    Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+    Residual standard error: 0.3333 on 147 degrees of freedom
+    Multiple R-squared:  0.8402,	Adjusted R-squared:  0.838 
+    F-statistic: 386.4 on 2 and 147 DF,  p-value: < 2.2e-16
+
+In this case, the model in its entirety appears quite significant, and the individual slopes for each variable appear significant. However, before you publish this Nature paper, make sure you also check that the model is an adequate one (see Step 3 above).
 
 ### Interactions
+We use the `*` of `:` notation to specify interactions between two variables. However, the `*` notation also fits the additive effects of variables themselves. For example, the two model specifications below are IDENTICAL.
 
+    mod1 <- lm(y ~ x*z)
+    mod2 <- lm(y ~ x + z + x:z)
+
+This fits a model of the form y = a + beta<sub>1</sub>x + beta<sub>2</sub>z + beta<sub>3</sub>xz + e
 
 
 Additive effects (draw equation and graph)
@@ -221,11 +250,13 @@ If you have multiple explanatory variables that you want to add to the model, yo
 lm(y ~ x + z) → y = a + beta1*x + beta2*z + ei
 Interaction terms (draw equation and graph)
 lm(y ~ x:z) → y = a + beta1*x + beta2z + beta3xz + ei
-Which model is best?
-There is a lot of literature on this! I personally “grew up” on stepwise deletion of terms from a maximal model informed by AIC or likelihood ratio tests, whereas others might have learnt a model building protocol that includes the stepwise addition of terms. Others swear by a model averaging approach which averages across a set of candidate models that have varying combinations of variables.
-I don’t believe there is an empirically-derived best answer. I think it depends on what the model is for?
-Test for significance and effect size of a relationship?
-Prediction?
+
+## Model selection
+
+So if I have multiple models, how do I decide which model is best? There is a lot of literature on this! I personally “grew up” on stepwise deletion of terms from a maximal model informed by AIC or likelihood ratio tests, whereas others might have learnt a model building protocol that includes the stepwise addition of terms. Others swear by a model averaging approach which averages across a set of candidate models that have varying combinations of variables.
+
+**I don’t believe there is an empirically-derived best answer.**
+
 But as long as you have explored your data, tested that the model is adequate (i.e., it’s not a bad model, and the model assumptions are not violated), and make sure you are not p-hacking / dredging, I think you’re fine.
 
 Exercise 1 (10 minutes)
@@ -250,13 +281,13 @@ summary(mod2)
 Exercise 2 (15 minutes)
 A multiple regression fitting exercise with interpretation of coefficients. Maybe some model testing using anova()?
 
-Ordination
+## Ordination
 Most important thing is to organize your data into a matrix, calculate a distance matrix, and then perform ordination on it
 
 Exercise 3
 Import a dataframe, then convert into matrix, and then let them try out different ordination techniques and plot it in ggplot2
 
-Bootstrapping
+## Bootstrapping
 Disclaimer
 Two applications of bootstrapping - to fill ‘missing’ data, and to undertake statistical comparison. Same concept, but different applications. Seeing ‘bootstrapping’ in a paper doesn’t necessarily mean stats.
 
