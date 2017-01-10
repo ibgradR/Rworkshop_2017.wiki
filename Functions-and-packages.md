@@ -1,6 +1,26 @@
 ## Anatomy of a function
 
-_Functions_ perform actions. Function names can be recognized by the parentheses that follow them. Functions take _arguments_, which you write inside the parentheses. Arguments designate what information to perform the function's action on and any other settings the function has.  The final product - what the function spits back out after it's taken all its actions - is its _value_.
+_Functions_ perform actions. Function names can be recognized by the parentheses that follow them. The final product - what the function spits back out after it's taken all its actions - is its _value_.
+
+You can view the function by typing the function name
+
+```R
+> round
+```
+
+You run the function using parentheses
+
+```R
+> round()
+```
+
+### Arguments
+
+Functions take _arguments_, which you write inside the parentheses. Arguments designate what information to perform the function's action on and any other settings the function has.
+
+* Ordering. R picks up the arguments in order.
+
+* Defaults.  Notice that some arguments are set ("=") in the definition of the function.  If you do not set it otherwise, R uses that value.
 
 ## Packages
 
@@ -67,9 +87,6 @@ So if you're Googling around and come across the help file for a function you re
 
 ### Usage
 Notice there are more functions there than just the one we looked up (`log()`).
-
-### Arguments
-specifying and order
 
 ### Details
 It could be the publication the function is based off of.
