@@ -4,7 +4,7 @@ _Functions_ perform actions. Function names can be recognized by the parentheses
 
 ## Packages
 
-Packages are thematically bundled functions.
+Packages are thematically bundled functions.  The functions are often written to perform very specialized actions.  These packages are a result of R's open-source, and usually if you need to do something, someone has written a package for it.
 
 Examples:  
 + `ape`: Analyses of Phylogenetics and Evolution  
@@ -123,25 +123,6 @@ seq(from= 0, to= 55, by= 5)
 # See help documentation for seq command
 ?seq
 ```
-
-Lastly, there are R packages which are complex functions and commands that people have written for different tasks. These packages are a result of R's open-source, and usually if you need to do something, someone has written a package for it.
-
-We will be using a common plotting package called `ggplot2` later in this workshop. In order to obtain a package and use a package the `install.packages()` and `library()` commands
-
-```R
-# First install the package
-install.packages("ggplot2")
-
-# ggplot2 is now installed on my computer, but sits dormant in the background until we tell R to access it
-# and activate it in the current R environment
-
-# to access a package you use the library() command and must be done each time
-library(ggplot2)
-
-# Help files are accessed the same way as for base R commands
-?ggplot2
-```
-
 
 
 ## Workspace and working directory
