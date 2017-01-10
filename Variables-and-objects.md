@@ -6,8 +6,34 @@
 
 Variables are objects that hold information - just like variables in formulas (ex: the `x` and `y` in `x = 2*y`), they are nicknames for some to-be-determined value. In R, variable names have no meaning until you assign a value to them and can be recognized as words with no quotation marks around them.
 
+For example, running:
+```R
+> grape
+```
+confuses R, because it has never seen that name before. However, you can run
 ```R
 > grape <- "red"
+```
+If you then ask R what grape is by entering it in the console like before,
+it will tell you that grape is a string of characters called "red".
+```R
+> grape
+[1] "red"
+```
+You can overwrite variables with new values.
+```R
+> grape <- "green"
+> grape
+[1] "green"
+```
+You can manipulate variables.
+```R
+> grape <- 2 # grape is equivalent to the number 2
+> grape*grape
+[1] 4
+> ten.grapes <- 5*grape
+> ten.grapes
+[1] 10
 ```
 
 ## Vectors, lists, dataframes, matrices (class, as)
