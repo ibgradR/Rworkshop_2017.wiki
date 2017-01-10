@@ -14,8 +14,8 @@ confuses R, because it has never seen that name before. However, you can run
 ```R
 > grape <- "red"
 ```
-If you then ask R what grape is by entering it in the console like before,
-it will tell you that grape is a string of characters called "red".
+If you then ask R what `grape` is by printing it like before,
+it will tell you that `grape` is a string of characters called `"red"`.
 ```R
 > grape
 [1] "red"
