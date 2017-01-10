@@ -38,10 +38,11 @@ You need to download and install the package.  Once this is done, it's on your c
 > install.packages("ggplot2")
 ```
 
-Notice we're searching all of R's hosted packages for a package whose name that match a *string* ("ggplot2").  What happens if you run
+Notice our use of quotation marks.  What's the difference between running this and
 
-     > install.packages(ggplot2)
-
+```R
+> install.packages(ggplot2)
+```
 
 We'll actually need a few packages for the rest of this workshop: `plyr` and `reshape2`.
 
