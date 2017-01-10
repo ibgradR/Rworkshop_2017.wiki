@@ -19,9 +19,6 @@ The variables themselves can come in two main flavours.
 * Discrete / categorical (e.g., gender, experimental treatment etc)
 
 ### Model types
-Generalized linear models
-
-Model types (draw a Venn Diagram)
 In this class, we are going to concern ourselves with general linear models. They are so called because their underlying structure is essentially an equation of linear form (y = a + bx), and they assume errors are normally distributed. However, these are not the same as **generalized linear models** which are a broader class of models that can deal even with non-normal errors (e.g., Poisson, Binomial etc). It is easier to understand that general linear models are just a special subset of this larger class of models.
 
 For this workshop, we will only be delving into the implementation of general linear models such as the classic t-test, analysis of variance (ANOVA), and linear regression.
@@ -30,10 +27,20 @@ For this workshop, we will only be delving into the implementation of general li
 * The type of model you use is needless to say, dependent on your question
   * Is there a difference between two means?
   * Is there a relationship between one variable and another?
-* The type of model you 
+* The type of model you use will also be dependent on the structure of your data
 
-When you run a statistical test in R, you create a model object which stores all the results. We can assign a name to this model object so we can retrieve it later.
-Analysis of variance, t.test
+The following table is a simplified summary:
+
+| Question | Model | Response variable (RV) | Explanatory variable (EV) |
+| --- | --- | --- | --- |
+| Do two categories have different means? | t-test | Continuous | Categorical (2 categories)
+| Do more than two categories have different means? | Analysis of variance (ANOVA) | Continuous | Categorical (>2 categories)
+| What is the relationship between RV and EV? | Linear regression | Continuous | At least 1 continuous RV
+| What is the relationship between RV and EV across different categories? | Analysis of covariance | Continuous | At least 1 continuous and 1 categorical EV
+
+** When you run a statistical test in R, you create a model object which stores all the results. We can assign a name to this model object so we can retrieve it later. ** 
+
+## Analysis of variance, t.test
 Here we are concerned with whether there is a difference between two or more sample means.
 The null hypothesis would be that the means of two (or more) samples are the same (i.e., they are drawn from the same distribution)
 The simplest test is that of two means, and is known as the t-test
