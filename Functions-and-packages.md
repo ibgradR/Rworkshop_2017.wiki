@@ -1,6 +1,6 @@
 ## Anatomy of a function
 
-_Functions_ perform actions. Function names can be recognized by the parentheses that follow them. The final product - what the function spits back out after it's taken all its actions - is its _value_.
+_Functions_ perform actions. You can recognize a function because they are followed by parentheses.
 
 You can view the function by typing the function name
 
@@ -21,6 +21,10 @@ Functions take _arguments_, which you write inside the parentheses. Arguments de
 * Ordering. R picks up the arguments in order.
 
 * Defaults.  Notice that some arguments are set ("=") in the definition of the function.  If you do not set it otherwise, R uses that value.
+
+### Value
+
+The output of a function is its _value_.
 
 ## Packages
 
