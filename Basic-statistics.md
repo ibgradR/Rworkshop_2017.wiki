@@ -130,31 +130,45 @@ Before you fit a model, one should visualize the data that you would like to ana
 
 All 4 plots have the exact same correlation coefficient, variance in x, variance in y, mean in x, mean in y, and best fit linear regression relationship. If there are any clear non-linearities in your relationship, you should reconsider the use of a linear model.
 
+Let's create some simulated data where we know the relationship and introduce some normally distributed error so it looks nice and realistic.
+
+    x <- 1:20 + rnorm(n = 20, mean = 0, sd = 1)
+    y <- 1:20 + rnorm(n = 20, mean = 0, sd = 1)
+    yourdata <- data.frame(y, x) # Create a dataframe with x and y as columns
+    plot(y~x, data = yourdata)
+
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/linearRegressionSim.jpeg)
+
 ### Step 2: Fitting the model to your data
 To fit a one variable model, the syntax is simple and is the same as the ANOVA example (above), except this time your explanatory variable is continuous. 
 
 If you have a data frame, you can specify the columns in the data frame that you would like to use.
 
-    mod1 <- lm(yourdata$length ~ yourdata$width)
+    mod1 <- lm(yourdata$y ~ yourdata$x)
 
 But if you specify a "data" argument, things are much simpler and clearer
 
-    mod2 <- lm(length ~ width, data = yourdata)
+    mod2 <- lm(y ~ x, data = yourdata)
 
-This will fit a linear regression model of the form y = a + b1x + e
-Where a is the intercept, b1 is the slope of the relationship, e is the error
+This will fit a linear regression model of the form y = a + b<sub>1</sub>x + e, where a is the intercept, b<sub>1</sub> is the slope of the relationship, e is the error
 
 *** Step 3: Checking if your model is adequate
-Linear models assume constant variance (homo 
-Next, here is how to check the model assumptions
-Errors are normally distributed
-Using a base R plotting function hist(), we can get a histogram of the residuals (hist(residuals(mod)))
-Variance is constant (i.e., no heteroscedasticity)
-plot(residuals(mod) ~ fitted(mod))
-No excessively influential observations (e.g., outliers or extreme data points may be skewing the data)
-One can use the associated plot method for the model object. THis will produce 4 panels
-plot(mod)
-Step 3: Once you are happy that your model is adequate, you can then get a detailed overview of the model using the function summary
+Linear models assume constant variance (i.e., no heteroscedasticity) and that the residuals (error) is normally distributed. We can check for that
+
+Using the base R plotting function hist(), we can get a histogram of the residuals
+
+    hist(residuals(mod1))
+
+No excessively influential observations (e.g., outliers or extreme data points may be skewing the data). One can use the associated plot method for the model object. 
+
+    par(mfrow = c(2,2))
+    plot(mod1)
+
+*** Step 4: Reading the summary output
+Once you are happy that your model is adequate, you can then get a detailed overview of the model
+
+    summary(mod1)
+
 Overall significance level (p-values, test statistics)
 Adjusted R2 (proportion of variance in the response variable explained by the model)
 Adjusted for number of variables
