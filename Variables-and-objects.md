@@ -1,3 +1,5 @@
+To continue with the basics, you need to know that _functions_ perform actions. Function names can be recognized by the parentheses that follow them.  We will revisit this in the next section, but for now we will make use of a function called `class()`.
+
 ## What is a variable?
 
 R objects
