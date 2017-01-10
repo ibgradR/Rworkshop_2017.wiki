@@ -2,38 +2,6 @@
 
 _Functions_ perform actions. Function names can be recognized by the parentheses that follow them. Functions take _arguments_, which you write inside the parentheses. Arguments designate what information to perform the function's action on and any other settings the function has.  The final product - what the function spits back out after it's taken all its actions - is its _value_.
 
-## Help files or `?`*function* or `help(`*function*`)`
-
-If you need to find out more about a function (what arguments it takes, what value it returns) you can run:
-```R
-> ?log
-```
-
-or
-
-```R
-> help(log)
-```
-
-Documentation in R is really quite good once you know how to read it.  Let's start at the top:
-
-### "log{base}"
-
-### Description
-
-### Usage
-Notice there are more functions there than just the one we looked up (`log()`).
-
-### Arguments
-specifying and order
-
-### Details
-It could be the publication the function is based off of.
-
-### Value
-
-### Examples
-
 ## Packages
 
 Packages are thematically bundled functions.
@@ -68,6 +36,43 @@ We'll actually need a few packages for the rest of this workshop: `plyr` and `re
 ### 2. *Load* the package
 
 To save on memory, R doesn't keep around every function from every package you've ever downloaded ready for you to use.  Every time you want to use a function in a package, you have to tell R you need it.
+
+
+## Help files or `?`*function* or `help(`*function*`)`
+
+If you need to find out more about a function (what arguments it takes, what value it returns) you can run:
+```R
+> ?log
+```
+
+or
+
+```R
+> help(log)
+```
+
+Documentation in R is really quite good once you know how to read it.  Let's start at the top:
+
+### "log{base}"
+In the upper-left hand corner, you see a function name followed by a word in squiggly brackets.
+
+So if you're Googling around and come across the help file for a function you really want to use, you know what package to find it in.
+
+### Description
+
+### Usage
+Notice there are more functions there than just the one we looked up (`log()`).
+
+### Arguments
+specifying and order
+
+### Details
+It could be the publication the function is based off of.
+
+### Value
+
+### Examples
+
 
 ## When you're lost
 
