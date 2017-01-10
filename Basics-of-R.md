@@ -58,8 +58,6 @@ b <- 8
 my.math <- (a + b)^(b / a)  # I can also add short comments at the end of a line
 my.math.rounded <- round(my.math)
 
-# Write CSV file to my hard drive
-write.csv(my.math.rounded)
 ```
 
 
