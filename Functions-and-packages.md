@@ -36,6 +36,7 @@ You need to download and install the package.  Once this is done, it's on your c
 
 ```R
 > install.packages("ggplot2")
+```
 
 Notice we're searching all of R's hosted packages for a package whose name that match a *string* ("ggplot2").  What happens if you run
 
