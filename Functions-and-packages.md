@@ -19,12 +19,25 @@ You run the function using parentheses
 Functions take _arguments_, which you write inside the parentheses. Arguments designate what information to perform the function's action on and any other settings the function has.
 
 ```R
-> log(x=10)
+> log(x=3) # has one argument x
+[1] 1.098612
+> log(x=3, base=10) # has two arguments x and base
+[1] 0.4771213
 ```
 
 ### Value
 
 The output of a function is its _value_.
+
+```R
+> log(x=3, base=10)
+[1] 1.098612
+> a <- log(x=3, base=10) # assigning this function’s value to a variable
+> a
+[1] 1.098612
+```
+
+
 
 ## Packages
 
