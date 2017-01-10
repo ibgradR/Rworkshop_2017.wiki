@@ -124,13 +124,14 @@ From the second output, we can also see that the estimated means in the summary 
 Linear regressions are useful if you are looking for a linear relationship between two continuous variables. Here, we outline the steps (from fitting a model to evaluating it) and how to do it in R.
 
 ### Step 1: Visualize your data
+
 Before you fit a model, one should visualize the data that you would like to analyze (this is to get a first impression of the structure of your data). The Anscombe's quartet below is a perfect example of why this is important.
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Anscombe's_quartet_2.svg/789px-Anscombe's_quartet_2.svg.png)
 
 All 4 plots have the exact same correlation coefficient, variance in x, variance in y, mean in x, mean in y, and best fit linear regression relationship. If there are any clear non-linearities in your relationship, you should reconsider the use of a linear model.
 
-Let's create some simulated data where we know the relationship and introduce some normally distributed error so it looks nice and realistic.
+Let's create some simulated data where we know the relationship and introduce some normally distributed error so it looks nice and realistic. This should mimic a y = x linear relationship with a slope of 1 and an intercept of 0.
 
     x <- 1:20 + rnorm(n = 20, mean = 0, sd = 1)
     y <- 1:20 + rnorm(n = 20, mean = 0, sd = 1)
@@ -140,6 +141,7 @@ Let's create some simulated data where we know the relationship and introduce so
 ![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/linearRegressionSim.jpeg)
 
 ### Step 2: Fitting the model to your data
+
 To fit a one variable model, the syntax is simple and is the same as the ANOVA example (above), except this time your explanatory variable is continuous. 
 
 If you have a data frame, you can specify the columns in the data frame that you would like to use.
@@ -153,13 +155,14 @@ But if you specify a "data" argument, things are much simpler and clearer
 This will fit a linear regression model of the form y = a + b<sub>1</sub>x + e, where a is the intercept, b<sub>1</sub> is the slope of the relationship, e is the error
 
 *** Step 3: Checking if your model is adequate
+
 Linear models assume constant variance (i.e., no heteroscedasticity) and that the residuals (error) is normally distributed. We can check for that
 
 Using the base R plotting function hist(), we can get a histogram of the residuals
 
     hist(residuals(mod1))
 
-![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/linearRegressionResiduals.jpeg)
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/linearRegressionResid.jpeg)
 
 One can use the associated plot method for the model object. This produces four different plots. They basically show if there is any violation of constant variance, or excessively influential observations that may be skewing the model (typically outliers or extreme data points, but not always).
 
@@ -169,14 +172,50 @@ One can use the associated plot method for the model object. This produces four 
 ![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/linearRegressionDiagnostic.jpeg)
 
 *** Step 4: Reading the summary output
-Once you are happy that your model is adequate, you can then get a detailed overview of the model
+
+Once you are happy that your model adequately fits your data, you can then get a detailed overview of the model using `summary()`
 
     summary(mod1)
 
-Overall significance level (p-values, test statistics)
-Adjusted R2 (proportion of variance in the response variable explained by the model)
-Adjusted for number of variables
-AIC (a measure of the”efficiency” of the model; good for comparing between rival models, the smaller the better; absolute value doesn’t necessarily mean anything)
+    Call:
+    lm(formula = y ~ x)
+
+    Residuals:
+        Min      1Q  Median      3Q     Max 
+    -2.8730 -0.6536 -0.2612  0.7951  2.7013 
+
+    Coefficients:
+                Estimate Std. Error t value Pr(>|t|)    
+    (Intercept)  0.34135    0.49229   0.693    0.494    
+    x            0.96076    0.02727  35.231   <2e-16 ***
+    ---
+    Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+    Residual standard error: 1.332 on 28 degrees of freedom
+    Multiple R-squared:  0.9779,	Adjusted R-squared:  0.9772 
+    F-statistic:  1241 on 1 and 28 DF,  p-value: < 2.2e-16
+
+The `(Intercept)` coefficient provides the best-fit intercept for our simulated data (which is close to 0), whereas the `x` coefficient provides the best-fit slope for our simulated data (which is close to 1).
+
+The summary print out also provides the significance for the relationship (p <2.2e-16), test statistics (F-statistic), two types of R-squared, and various other measures of variance.
+
+## Multiple regression
+Sometimes, we might be interested in the influence of more than 1 explanatory variable on the response variable. These are what we call additive effects.
+
+### Additive effects
+To include multiple continuous explanatory variables to your model, we can use the `+` notation when specifying our model.
+
+For example, if you would like to fit a model where explanatory variables `x` and `z` both influence the response variable `y`:
+    mod1 <- lm(y ~ x + z)
+
+This effectively fits a model of the form y = a + beta<sub>1</sub>x + beta<sub>2</sub>z + e
+
+The output is slightly more complicated
+
+### Interactions
+
+
+
 Additive effects (draw equation and graph)
 If you have multiple explanatory variables that you want to add to the model, you can use the + function
 lm(y ~ x + z) → y = a + beta1*x + beta2*z + ei
