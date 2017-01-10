@@ -10,7 +10,7 @@
   * For and while loops
 * Day 2
   * Writing your own functions
-  * Apply
+  * [Apply](https://github.com/ibgradR/Rworkshop_2017/wiki/Apply)
   * Plyr
   * [Reshape and ggplot2](https://github.com/ibgradR/Rworkshop_2017/wiki/reshape-and-ggplot2)
   * Vanilla plots
