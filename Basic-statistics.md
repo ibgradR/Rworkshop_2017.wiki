@@ -120,6 +120,15 @@ We can see from the first output that the means are significantly different from
 
 From the second output, we can also see that the estimated means in the summary output. Under our simulation, we should expect means (-3, 0, 3) from three categories (high, med, low) respectively. But here, we see that the means are now relative to each other. The reason is that R automatically returns the intercept term as the first alphabetical category (in this case "high"), and all other coefficients will be relative to that (the mean for the "med" category will be 3.0588  -2.97).
 
+## Exercise 1: ANOVA Practice
+Using the iris dataset, answer the following questions:
+(Hint: to load the iris dataset, type `> data(iris)`. You will have to inspect the dataset before applying your model.)
+1. Do species of iris statistically significantly differ in their petal length? 
+
+2. By only interpreting the model object, what are the estimated mean petal lengths for each species?
+
+3. What is the p-value, and describe what this p-value means in the context of the F-statistic and the null hypothesis of this analysis.
+
 ## Linear regression
 Linear regressions are useful if you are looking for a linear relationship between two continuous variables. Here, we outline the steps (from fitting a model to evaluating it) and how to do it in R.
 
@@ -199,6 +208,16 @@ The `(Intercept)` coefficient provides the best-fit intercept for our simulated 
 
 The `summary` print out also provides the significance for the relationship (p <2.2e-16), test statistics (F-statistic), two types of R-squared, and various other measures of variance.
 
+## Exercise 2: Linear regression
+Using the iris dataset, perform a linear regression of `Petal.Length` and `Sepal.Width`
+1. Plot `Petal.Length` against `Sepal.Width` (bonus: do it in ggplot, and colour values from each species a different colour)
+
+2. Perform model diagnostics on this linear regression. Are any model assumptions violated?
+
+3. Is there a significant linear relationship between `Petal.Length` and `Sepal.Width`?
+
+4. What is the R-squared value, slope and intercept of this linear regression? 
+
 ## Multiple regression
 Sometimes, we might be interested in the influence of more than 1 explanatory variable or interactions between explanatory variables on the response variable.
 
@@ -240,12 +259,17 @@ In this case, the model in its entirety appears quite significant, and the indiv
 We use the `*` of `:` notation to specify interactions between two variables. However, the `*` notation also fits the additive effects of variables themselves. For example, the two model specifications below are IDENTICAL.
 
 ```R
-    mod1 <- lm(y ~ x*z)
-    mod2 <- lm(y ~ x + z + x:z)
-    summary(mod1)
+    > mod1 <- lm(y ~ x*z)
+    > mod2 <- lm(y ~ x + z + x:z)
 ```
-
 This fits a model of the form y = a + beta<sub>1</sub>x + beta<sub>2</sub>z + beta<sub>3</sub>xz + e
+
+## Exercise 3: Interaction terms
+Using the iris dataset, perform a linear regression of `Petal.Length` against `Sepal.Width`, `Sepal.Length` and an interaction between `Sepal.Width` and `Sepal.Length`
+1. Perform model diagnostics on this linear regression model. Are any model assumptions violated?
+
+2. Is the interaction term significant?
+
 
 ## Analysis of covariance (ANCOVA)
 An analysis of covariance is a combination of both an ANOVA and a linear regression. It is used when you want a model with a continuous response variable, and continuous AND categorical explanatory variables.
@@ -337,9 +361,31 @@ Now, time for the big finale. If we think that the relationship between Sepal.Wi
 > ancova3.2 <- lm(Sepal.Width ~ Sepal.Length * species, data = iris)
 ```
 
-## Exercise 2:
-In the final model, what are the slopes and intercepts for each species for the relationship between `Sepal.Width` and `Sepal.Length`?
+## Exercise 3: ANCOVA Practice
+Analyze the final model `ancova3.1`:
+1. What are the slopes and intercepts for each species for the relationship between `Sepal.Width` and `Sepal.Length`?
 
+2. Which terms are significant?
+
+## Extracting values from a model object
+You may need to extract values from a model object. Model objects are essentially lists, and so we can peer into their internal workings using the `str` function
+
+```R
+str(ancova3.1)
+```
+
+One can also control how deep the `str` goes. For example, if I am only interested in the first nested layer, I can use the `max.level` argument
+
+```R
+str(ancova3.1, max.level = 1)
+```
+
+Notice how each of the individual components of the model object have a `$` index? We can use this to pull out certain parts of the model object
+
+```R
+ancova3.1$coefficients
+ancova3.1$residuals
+```
 
 ## Model selection
 
@@ -349,30 +395,10 @@ So if I have multiple models, how do I decide which model is best? There is a lo
 
 But as long as you have explored your data, tested that the model is adequate (i.e., it’s not a bad model, and the model assumptions are not violated) and its performance against other candidates, I think you’ll be fine.
 
-Exercise 1 (10 minutes)
+## Principal component analysis
+TBD
 
-Performing your planned analysis on some simulated data (where you know the answer) is a great way to make sure your analysis is doing what you think it is. We’ll use that strategy to explore the statistical syntax in R further.
-Generate two vectors, `x` and `y` of numeric values 1 to 20.
-Add some normally distributed noise to each of those values with mean = 0 and standard deviation = 1 (Hint: you will need the function `rnorm`)
-Add 5 to all values in the vector `y`
-Plot y against x, and fit a linear model of y as a linear function of x. Does the model produce coefficients values as expected? (i.e., slope = 1, intercept = 5)
 
-y <- 1:20 + rnorm(20) + 5
-x <- 1:20 + rnorm(20)
-plot(y ~ x)
-mod <- lm(y ~ x)
-summary(mod)
-
-Now use the `update` function to remove the intercept term in your first model, or fit a new model without the intercept term
-
-mod2 <- update(mod, ~.-1) # the . means keep all the previous terms (i.e., the slope term)
-mod3 <- lm(y ~ x -1)
-summary(mod2)
-Exercise 2 (15 minutes)
-A multiple regression fitting exercise with interpretation of coefficients. Maybe some model testing using anova()?
-
-## Ordination
-Most important thing is to organize your data into a matrix, calculate a distance matrix, and then perform ordination on it
 
 Exercise 3
 Import a dataframe, then convert into matrix, and then let them try out different ordination techniques and plot it in ggplot2
@@ -413,9 +439,6 @@ Open the floor to questions / other analyses people are interested in
 
 http://www.ats.ucla.edu/stat/mult_pkg/whatstat/
 
-
-Other basic topics we have no time to cover
-Contingency tables (chisq??)
 
 
 ***
