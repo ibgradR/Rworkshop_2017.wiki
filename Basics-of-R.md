@@ -23,9 +23,8 @@ When you open R Studio you will see 4 panels.  These include a script editor (he
 
 There are two ways to run code in a script you've written: using the "run" button in the menu or pressing Ctrl+Enter (Cmd+Enter). If nothing is highlighted, doing either action will automatically run only the line of code your cursor is on. You can also highlight any amount of code and it will run only what is highlighted.
 
-## The Code
+## The Script
 
-## (using them, saving them, loading them)
 A script is a series of commands that is executed by R to achieve author's goals.
 * In R, scripts are saved as .R files
 * You can open and save them like any other file on your computer
@@ -38,7 +37,10 @@ A script is a series of commands that is executed by R to achieve author's goals
 
 You will learn the hard way that you can never annotate your code enough.  You can add comments using the `#` symbol.  R does not run anything in a line that comes after at least one pound symbol.
 
-
+```R
+> 2 + 2 ### will all this text mess up R’s arithmetic?
+[1] 4
+```
 
 
 ```
