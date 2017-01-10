@@ -73,6 +73,7 @@ Like the t-test, this model assumes equal variance across populations, normality
 The null hypothesis when performing an ANOVA is that the means are equal. This also means that an ANOVA can only tell you whether means are statistically different from each other, but **not* which specific categories are significantly different from each other.
 
 Let's first create a simulated dataset of three populations (each of 10 values) that have been randomly sampled from different normal distributions.
+
     y <- c(rnorm(n = 10, mean = 3, ), rnorm(n = 10, mean = 0), rnorm(n = 10, mean = -3))
     x <- rep(c("high", "med", "low"), each = 10)
 
@@ -93,7 +94,7 @@ The underlying model structure is the same regardless of which function you use,
     ---
     Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-Both model objects contain the same information, but here you can see that a linear model object is pre-programmed to give you more information, rather than an anova model object.
+Both model objects contain the same information, but here you can see that a linear model object is pre-programmed to give you a different set of information, rather than an anova model object.
 
     > summary(anova2)
     Call:
@@ -117,29 +118,35 @@ Both model objects contain the same information, but here you can see that a lin
 
 We can see from the first output that the means are significantly different from each other. The probability of obtaining an F-statistic as high as the one calculated in our data, given the sample size, and given the null hypothesis were true, is 1.63e-10 (an incredibly small number).
 
-From the second output, we can also see that the estimated means in the summary output. Under our simulation, we should expect means (-3, 0, 3) from three categories (high, med, low) respectively. But here, we see that the means are now relative to each other (except). The reason is that R returns the alphabetically
+From the second output, we can also see that the estimated means in the summary output. Under our simulation, we should expect means (-3, 0, 3) from three categories (high, med, low) respectively. But here, we see that the means are now relative to each other. The reason is that R automatically returns the intercept term as the first alphabetical category (in this case "high"), and all other coefficients will be relative to that (the mean for the "med" category will be 3.0588  -2.97).
 
 ## Linear regression
-Linear regressions are 
+Linear regressions are useful if you are looking for a linear relationship between two continuous variables. Here, we outline the steps (from fitting a model to evaluating it) and how to do it in R.
 
 ### Step 1: Visualize your data
-Before you fit a model, one should visualize the data that you would like to analyze (this is to get a first impression of the structure of your data). 
-Anscombe’s quartet 
+Before you fit a model, one should visualize the data that you would like to analyze (this is to get a first impression of the structure of your data). The Anscombe's quartet below is a perfect example of why this is important.
 
-Correlation coefficient, variance in x, variance in y, mean in x, mean in y, linear regression line are basically equal across all 4 plots
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Anscombe's_quartet_2.svg/789px-Anscombe's_quartet_2.svg.png)
 
+All 4 plots have the exact same correlation coefficient, variance in x, variance in y, mean in x, mean in y, and best fit linear regression relationship. If there are any clear non-linearities in your relationship, you should reconsider the use of a linear model.
 
+### Step 2: Fitting the model to your data
+To fit a one variable model, the syntax is simple and is the same as the ANOVA example (above), except this time your explanatory variable is continuous. 
 
+If you have a data frame, you can specify the columns in the data frame that you would like to use.
 
+    mod1 <- lm(yourdata$length ~ yourdata$width)
 
-One variable model
-Step 1: To fit a basic linear model, the syntax is simple
-~ : as a function of
-mod <- lm(length ~ width, data = data), or equivalently mod2 <- lm(data$length ~ data$width)
-This will fit a linear regression model of the form y = a + b1x + ei
+But if you specify a "data" argument, things are much simpler and clearer
+
+    mod2 <- lm(length ~ width, data = yourdata)
+
+This will fit a linear regression model of the form y = a + b1x + e
 Where a is the intercept, b1 is the slope of the relationship, e is the error
-Draw some point on the board, and the line of best fit
-Step 2: Next, here is how to check the model assumptions
+
+*** Step 3: Checking if your model is adequate
+Linear models assume constant variance (homo 
+Next, here is how to check the model assumptions
 Errors are normally distributed
 Using a base R plotting function hist(), we can get a histogram of the residuals (hist(residuals(mod)))
 Variance is constant (i.e., no heteroscedasticity)
@@ -232,3 +239,5 @@ http://www.ats.ucla.edu/stat/mult_pkg/whatstat/
 Other basic topics we have no time to cover
 Contingency tables (chisq??)
 
+
+***
