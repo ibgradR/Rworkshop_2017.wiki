@@ -38,7 +38,8 @@ The following table is a simplified summary:
 | What is the relationship between RV and EV? | Linear regression | Continuous | At least 1 continuous RV
 | What is the relationship between RV and EV across different categories? | Analysis of covariance | Continuous | At least 1 continuous and 1 categorical EV
 
-** When you run a statistical test in R, you create a model object which stores all the results. We can assign a name to this model object so we can retrieve it later. ** 
+## Chi-square test
+TBD
 
 ## T.test
 Say we are concerned with whether there is a difference between two or more sample means. For example, one can measure the heights of students in Berkeley, and ask if there is a significant difference in heights between males and females. In this case, the response variable (height) would be continuous, while the explanatory variable (gender) would be categorical.
@@ -69,20 +70,68 @@ If you have more than two categories in your categorical variable, you will have
 
 Like the t-test, this model assumes equal variance across populations, normality in errors and independence in variance etc. But unlike the t-test (which uses the t-statistic), an ANOVA uses the F-statistic, which summarizes the degree to which the variance in a sample can be explained by having different categories (each with their own mean).
 
-The null hypothesis when performing an ANOVA is that the means are equal. This also means that an ANOVA **cannot** tell you which specific categories are significantly different from each other, just whether or not the variance can be explained by having multiple category-specific means.
+The null hypothesis when performing an ANOVA is that the means are equal. This also means that an ANOVA can only tell you whether means are statistically different from each other, but **not* which specific categories are significantly different from each other.
 
+Let's first create a simulated dataset of three populations (each of 10 values) that have been randomly sampled from different normal distributions.
+   y <- c(rnorm(n = 10, mean = 3, ), rnorm(n = 10, mean = 0), rnorm(n = 10, mean = -3))
+   x <- rep(c("high", "med", "low"), each = 10)
 
-You can use either the lm() or aov()
-Go through the summary page
-The p-value tells you whether the means are different, but not whether any two particular populations are equal to another. To do that, you’ll need other tests.
-Chi square test
+When you run a statistical test in R, you create a model object which stores all the results. We can assign this model object to a variable so we can retrieve it later. To perform an ANOVA, we can either use the linear model function `lm()` or the anova model function `aov()`.
+
+To specify the variable relationship, we use the `~` sign. y ~ x basically means that y is a function of x (i.e., y = f(x))
+
+    > anova1 <- aov(y~x)
+
+    > anova2 <- lm(y~x)
+
+The underlying model structure is the same regardless of which function you use, but the way the results are presented is different. We can summarize the model results by using the `summary()` function on the model object.
+
+    summary(anova1)
+                    Df Sum Sq Mean Sq F value   Pr(>F)    
+    x            2 173.38   86.69   91.53 9.37e-13 ***
+    Residuals   27  25.57    0.95                     
+    ---
+    Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+ 
+    summary(anova2)
+    Call:
+    lm(formula = y ~ x)
+    
+    Residuals:
+        Min      1Q  Median      3Q     Max 
+    -1.8525 -0.5998 -0.1558  0.7649  1.6237 
+    
+    Coefficients:
+                Estimate Std. Error t value Pr(>|t|)    
+    (Intercept)   3.0580     0.3077   9.937 1.63e-10 ***
+    xlow         -5.8886     0.4352 -13.530 1.52e-13 ***
+    xmed         -2.9714     0.4352  -6.827 2.47e-07 ***
+    ---
+    Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+    Residual standard error: 0.9732 on 27 degrees of freedom
+    Multiple R-squared:  0.8715,	Adjusted R-squared:  0.862 
+    F-statistic: 91.53 on 2 and 27 DF,  p-value: 9.365e-13
+
+Both model objects contain the same information, but here you can see that a linear model object is pre-programmed to give you more information, rather than an anova model object.
+
+We can see from both model summaries that the means are significantly different from each other. The probability of obtaining an F-statistic as high as the one calculated in our data, given the sample size, and given the null hypothesis were true, is 1.63e-10 (an incredibly small number).
+
+You can also see that the estimated means in the summary output. Under our simulation, we should expect means (-3, 0, 3) from three categories (high, med, low) respectively.
 
 ## Linear regression
+Linear regressions are 
 
-Before you fit a model, one should visualize the data that you would like to analyze (this is to get a first impression of the structure of your data)
+### Step 1: Visualize your data
+Before you fit a model, one should visualize the data that you would like to analyze (this is to get a first impression of the structure of your data). 
 Anscombe’s quartet 
 
 Correlation coefficient, variance in x, variance in y, mean in x, mean in y, linear regression line are basically equal across all 4 plots
+
+
+
+
 
 One variable model
 Step 1: To fit a basic linear model, the syntax is simple
