@@ -5,22 +5,22 @@ _Functions_ perform actions. You can recognize a function because they are follo
 You can view the function by typing the function name
 
 ```R
-> round
+> log
 ```
 
 You run the function using parentheses
 
 ```R
-> round()
+> log()
 ```
 
 ### Arguments
 
 Functions take _arguments_, which you write inside the parentheses. Arguments designate what information to perform the function's action on and any other settings the function has.
 
-* Ordering. R picks up the arguments in order.
-
-* Defaults.  Notice that some arguments are set ("=") in the definition of the function.  If you do not set it otherwise, R uses that value.
+```R
+> log(x=10)
+```
 
 ### Value
 
@@ -28,7 +28,7 @@ The output of a function is its _value_.
 
 ## Packages
 
-Packages are thematically bundled functions.  The functions are often written to perform very specialized actions.  These packages are a result of R's open-source, and usually if you need to do something, someone has written a package for it.
+Packages are thematically bundled functions.  The functions in a package are often written to perform very specialized actions.  These packages are a result of R's open-source, and usually if you need to do something, someone has written a package for it.
 
 Examples of thematic packages:  
 + `ape`: Analyses of Phylogenetics and Evolution  
@@ -39,13 +39,13 @@ There are two steps to being able to actually use any function that is bundled i
 
 ### 1. *Install* the package
 
-You need to download and install the package.  Once this is done, it's on your computer and you don't have to do this step again.  We'll need a package called `ggplot2` later on in this workshop.  You can install it
+You need to download and install the package.  Once this is done, it's on your computer and you don't have to do this step again.  We'll need a package called `ggplot2` later on in this workshop.  You can install it using:
 
 ```R
 > install.packages("ggplot2")
 ```
 
-Notice our use of quotation marks.  What's the difference between running this and
+Notice our use of quotation marks.  What's the difference between running this and:
 
 ```R
 > install.packages(ggplot2)
@@ -91,6 +91,11 @@ So if you're Googling around and come across the help file for a function you re
 
 ### Usage
 Notice there are more functions there than just the one we looked up (`log()`).
+
+### Arguments
+* Ordering. R picks up the arguments in order.
+
+* Defaults.  Notice that some arguments are set ("=") in the definition of the function.  If you do not set it otherwise, R uses that value.
 
 ### Details
 It could be the publication the function is based off of.
