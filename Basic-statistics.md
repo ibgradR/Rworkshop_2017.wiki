@@ -40,24 +40,45 @@ The following table is a simplified summary:
 
 ** When you run a statistical test in R, you create a model object which stores all the results. We can assign a name to this model object so we can retrieve it later. ** 
 
-## Analysis of variance, t.test
-Here we are concerned with whether there is a difference between two or more sample means.
-The null hypothesis would be that the means of two (or more) samples are the same (i.e., they are drawn from the same distribution)
-The simplest test is that of two means, and is known as the t-test
-Response variable is continuous, but explanatory variable is discrete
-t.test()
-Remember that p-values are meaningless without reference to the null hypothesis (that the means are the same)
-The p-value in the case of a t-test, can then be interpreted as the probability of obtaining such a difference in means (given the sample size) if the null hypothesis is true
-If you have multiple levels, you will have to do an Analysis of Variance (ANOVA) which is a more general method for 2 or more “populations”
-Similarly, the null hypothesis is that means are equal
-Assumes equal variance across populations, normality in errors, independence in variance etc
-Uses an F statistic, which summarizes the degree to which the variance in sample can be explained by the treatment
+## T.test
+Say we are concerned with whether there is a difference between two or more sample means. For example, one can measure the heights of students in Berkeley, and ask if there is a significant difference in heights between males and females. In this case, the response variable (height) would be continuous, while the explanatory variable (gender) would be categorical.
+
+The null hypothesis (H0) would be that the means of two (or more) samples are the same (i.e., they are drawn from the same distribution).
+
+Such a test is called a two-sample t-test and can be as follows:
+
+    > males <- c(176, 179, 177, 175, 180, 172, 178, 177)
+    > females <- c(175, 174, 178, 171, 172, 173, 175, 174)
+    > t.test(males, females)
+    
+    	Welch Two Sample t-test
+    
+    data:  males and females
+    t = 2.3684, df = 13.683, p-value = 0.03317
+    alternative hypothesis: true difference in means is not equal to 0
+    95 percent confidence interval:
+     0.2542003 5.2457997
+    sample estimates:
+    mean of x mean of y 
+       176.75    174.00 
+
+We can see that the p-value is 0.033, suggesting that males and females have significantly different mean heights under a confidence level of 0.95. However, remember that p-values are meaningless without reference to the null hypothesis (that the means are the same). A more complete interpretation of this p-value is that the probability of obtaining such a difference in means, given the sample size, AND given ** the null hypothesis is true** is 0.033.
+
+## Analysis of variance (ANOVA)
+If you have more than two categories in your categorical variable, you will have to do an Analysis of Variance (ANOVA), which is a more general method for 2 or more “populations”.
+
+Like the t-test, this model assumes equal variance across populations, normality in errors and independence in variance etc. But unlike the t-test (which uses the t-statistic), an ANOVA uses the F-statistic, which summarizes the degree to which the variance in a sample can be explained by having different categories (each with their own mean).
+
+The null hypothesis when performing an ANOVA is that the means are equal. This also means that an ANOVA **cannot** tell you which specific categories are significantly different from each other, just whether or not the variance can be explained by having multiple category-specific means.
+
+
 You can use either the lm() or aov()
 Go through the summary page
 The p-value tells you whether the means are different, but not whether any two particular populations are equal to another. To do that, you’ll need other tests.
 Chi square test
 
-Linear regression
+## Linear regression
+
 Before you fit a model, one should visualize the data that you would like to analyze (this is to get a first impression of the structure of your data)
 Anscombe’s quartet 
 
