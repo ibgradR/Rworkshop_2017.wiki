@@ -2,7 +2,7 @@
 
 R is a free open-source computer language and environment for statistics and visualizations. It is a higher level language, meaning it makes assumptions and has intuitions to make the user experience simpler, however this is at the cost of computational speed.
 
-## Let's take a look
+## The Program
 
 ### R
 ![](http://www.indiana.edu/~phonlab/R/WebsiteImages/With%20scripting%20window%20open.PNG)
@@ -23,7 +23,9 @@ When you open R Studio you will see 4 panels.  These include a script editor (he
 
 There are two ways to run code in a script you've written: using the "run" button in the menu or pressing Ctrl+Enter (Cmd+Enter). If nothing is highlighted, doing either action will automatically run only the line of code your cursor is on. You can also highlight any amount of code and it will run only what is highlighted.
 
-## Scripts (using them, saving them, loading them)
+## The Code
+
+## (using them, saving them, loading them)
 A script is a series of commands that is executed by R to achieve author's goals.
 * In R, scripts are saved as .R files
 * You can open and save them like any other file on your computer
