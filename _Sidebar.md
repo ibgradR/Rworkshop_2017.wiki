@@ -9,7 +9,7 @@
   * Dataframes Part 2
   * For and while loops
 * Day 2
-  * Writing you own functions
+  * Writing your own functions
   * Apply
   * Plyr
   * [Reshape and ggplot2](https://github.com/ibgradR/Rworkshop_2017/wiki/reshape-and-ggplot2)
