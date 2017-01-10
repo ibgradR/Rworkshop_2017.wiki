@@ -1,7 +1,5 @@
 [To continue with the basics, you need to know that _functions_ perform actions. Function names can be recognized by the parentheses that follow them.  We will revisit this in the next section, but for now we will make use of a function called `class()`.]
 
-## What is an object?
-
 ## What is a variable?
 
 Variables are objects that hold information - just like variables in formulas (ex: the `x` and `y` in `x = 2*y`), they are nicknames for some to-be-determined value. In R, variable names have no meaning until you assign a value to them and can be recognized as words with no quotation marks around them.
