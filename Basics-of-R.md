@@ -7,19 +7,19 @@ R is a free open-source computer language and environment for statistics and vis
 ### R
 ![](http://www.indiana.edu/~phonlab/R/WebsiteImages/With%20scripting%20window%20open.PNG)
 
-* R Console: left, keeps a log of what lines of script you have run and their outputs. You can't manipulate anything in its history, only read it. Anything after the `>` is a line of code you've run.
+* R Console (left): keeps a log of what lines of script you have run and their outputs. You can't manipulate anything in its history, only read it. Anything after the `>` is a line of code you've run.
  * You may run commands from the console, but it is not recommended for the bulk of your work. That is what scripts are for.
 
 Choosing "File > New Document" opens up the script editor.
 
-* Script editor: right, allows you to edit scripts (".R" files).  Scripts are a set of instructions - a recipe - that you give R to execute.
+* Script editor (right): allows you to edit scripts (".R" files).  Scripts are a set of instructions - a recipe - that you give R to execute.
 
 ### RStudio
 ![](http://rprogramming.net/wp-content/uploads/2012/10/RStudio-Screenshot.png)
 
 R Studio is a user interface for R that provides more graphical features.  When you open R Studio you will see 4 panels.  These include a script editor (here, top left) and an R console (bottom left) like in base R.  The other two are:
-* Environment and History: top right, an easy way to identify all your R objects
-* Plots and Help: bottom right, where you can view plots and help screens that are generated
+* Environment and History (top right): an easy way to see all the R objects you've created and stored
+* Plots and Help (bottom right): where you can view plots and help screens that you generate
 
 There are two ways to run code in a script you've written: using the "run" button in the menu or pressing Ctrl+Enter (Cmd+Enter). If nothing is highlighted, doing either action will automatically run only the line of code your cursor is on. You can also highlight any amount of code and it will run only what is highlighted.
 
