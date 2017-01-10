@@ -5,7 +5,17 @@ function
 
 argument, specifying and order
 
-HELP FILES
+## Help files or `?`*function* or `help(`*function*`)`
+
+If you need to find out more about a function (what arguments it takes, what value it returns) you can run:
+
+    > ?log
+
+or
+
+    > help(log)
+
+Documentation in R is really quite good once you know how to read it.
 
 ## Packages
 
