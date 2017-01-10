@@ -1,5 +1,7 @@
 ## Anatomy of a function
 
+### Function
+
 _Functions_ perform actions. You can recognize a function because they are followed by parentheses.
 
 You can view the function by typing the function name
