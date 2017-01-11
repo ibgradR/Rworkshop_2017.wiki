@@ -70,7 +70,7 @@ NewMean <- function(data){
 
 ```
 
-We've created a new function which expects a vector of numbers. The function finds out how many rows there are (sample size), add ups the value in each row (total) and then calculates the arithmetic mean from these pieces of information (meanvalue).
+We've created a new function which expects a vector of numbers. The function finds out how many rows there are (sample size), adds up the value in each row (total), and then calculates the arithmetic mean from these pieces of information (meanvalue).
 
 We have included two checks at the start of the function to make sure that the object given to the function is in the form expected (a vector of numerical values). If the object isn't a vector, or isn't numeric, the function presents an error and no mean is calculated.
 
