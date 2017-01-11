@@ -32,7 +32,7 @@ MyFunction <- function(Input1, Input2, ...){
 Where you would then use this function in the style ``` Value1 <- MyFunction(Input1 = MyData1, Input2 = MyData2) ``` with Value1 now equal to TempValue3 in the above.
 
 There are some important things to note about this generic example:
-* Whilst it is always best practice to specify '''(Input1 = MyData1, ...)''' you could also simply supply the inputs in the order the function expects them, with R assuming that you have matched the orders correctly. I would guard against this.
+* Whilst it is always best practice to specify ```(Input1 = MyData1, ...)``` you could also simply supply the inputs in the order the function expects them, with R assuming that you have matched the orders correctly. I would guard against this.
 * The values inside the braces ```{}``` are not stored - that is you can't call up what 'TempValue2' was. It doesn't exist in the environment
 * The ```return()``` argument is how you get things back out of the function. In **almost all cases** you should have your final line as ```return(...)```
 * It is optional to put an error clause - or more than one - in your function, but is best practice to do so. I use the ```stop(...)``` function including an error message specifying the problem
