@@ -140,10 +140,13 @@ People who have coded for years still Google everything all the time.  Even litt
 
 
 > Exercise:
-> Make a variable `everyOther` such that when I run
->    > everyOther
+> Make a variable `every.other` such that when I run
+
+    > every.other
+
 > it returns:
->    "1.1" "1.6" "2.1" "2.6" "3.1" "3.6" "4.1" "4.6" "apple"
+
+    "1.1" "1.6" "2.1" "2.6" "3.1" "3.6" "4.1" "4.6" "apple"
 
 
 ## Workspace and working directory
