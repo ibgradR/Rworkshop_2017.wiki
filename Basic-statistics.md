@@ -419,7 +419,7 @@ data("iris")
 boxplot(iris$Sepal.Length ~ iris$Species, ylab='Sepal Length', xlab='Species', main='Iris sepal length by species')
 ```
 Showing you the following
-<image here>
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/Bootstrapping/Iris Boxplots1.png)
 
 If we were to test for differences between these sampled species using our parametric approaches above, we are making assumptions about our data. We check some of these assumptions above.
 
@@ -436,7 +436,7 @@ Let's add the data points to our box plot using the follow line:
 stripchart(iris$Sepal.Length ~ iris$Species, vertical = TRUE, method = "jitter",jitter=0.02, add = TRUE, pch = 20, col = 'red1')
 ```
 Which should show the following
-<image here>
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/Bootstrapping/Iris Boxplots2.png)
 
 Adding the sample data points makes it a little easier to relate boxplots to histograms. We can plot three histograms with distributions drawn over them describing the same data points
 ```R
@@ -469,7 +469,7 @@ lines(xfit, yfit, col="black", lwd=2)
 par(mfrow=c(1,1))
 ```
 Showing the following three-panel graph
-<image here>.
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/Bootstrapping/Iris Histograms.png)
 
 
 In this case, our distributions are all of the same generic shape. Great! Specifically, they all also have similar variance, and given the similarity of the distributions, will all have similar distributions of errors
@@ -522,18 +522,15 @@ mean of x mean of y
 Our p-value is above the typically accepted significance threshold, yet our means look starkly different and our sample sizes are reasonable. This seems a bit odd.
 
 Let's compare the samples with boxplots:
-<image>
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/Bootstrapping/RawData Boxplots.png)
 
 
 We can see that the samples have very different variances.
 
 Let's also have a look at the histograms of the two samples.
 
-Population 1 looks as we might expect:
-<image>
-
-But Population 2 shows a very different distribution:
-<image>
+Population 1 looks as we might expect, but Population 2 shows a very different distribution:
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/Bootstrapping/RawData Histograms.png)
 
 
 We're going to put to use our bootstrapping approach to get around the obvious problems this data presents.
@@ -560,7 +557,7 @@ Bootstrapping is powerful, and many scientists have embraced it with a fervor wh
 We would like to reiterate that while bootstrapping seems like an easy way to avoid worrying about many of the assumptions classical statistics makes, it relies heavily what calculation your distribution is made from (mean, median, intercept, beta values from a linear model etc). Additionally, it requires thorough sampling to genuinely approximate the real population distributions. **Small samples sizes should strongly discourage you from considering this approach**
 
 **If your data sets don’t overlap originally, don’t even think about bootstrapping.**
-__(If you can't think why we say this, ask!)__
+(If you can't think why we say this, ask!)
 
 
 
