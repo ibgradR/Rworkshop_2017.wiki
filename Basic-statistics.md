@@ -537,6 +537,7 @@ We're going to put to use our bootstrapping approach to get around the obvious p
 
 
 **Try and use the knowledge you have acquired over this course to follow these steps**
+
 1. Create either two vectors, a 2-column matrix or data frame, with 10,000 rows to store the means which will make up your distributions
 
 2. Use a for() loop to fill these columns with your 10,000 means for each of the 2 samples.
