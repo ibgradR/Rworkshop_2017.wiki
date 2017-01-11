@@ -22,5 +22,14 @@ To see all available dataframes (from base and installed packages):
 
 
 ### Loading a dataframe from a file
+read.table
+read.csv
 
 ### Creating a dataframe from scratch
+
+## Checking out your dataframe
+Once you've loaded or created a dataframe, you'll want to take a look at it.  You can print it and look at the whole thing, of course, but often you might be working with datasets that are too large to make this convenient.  
+
+## Referring to dataframes and portions of dataframes
+Dataframes are objects and should be assigned names according to the naming conventions we previously dicussed
+
