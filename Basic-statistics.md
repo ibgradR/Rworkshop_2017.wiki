@@ -6,7 +6,7 @@
   * Linear regression model
   * How to check the model assumptions
   * How to interpret / extract summary results of model
-  * How to do non-parametric tests / bootstrapping
+  * How and when to use bootstrapping
   * How to do ordination
     * How to create distance matrices
     * How to then plot them onto multivariate space
@@ -404,37 +404,172 @@ Exercise 3
 Import a dataframe, then convert into matrix, and then let them try out different ordination techniques and plot it in ggplot2
 
 ## Bootstrapping
-Disclaimer
-Two applications of bootstrapping - to fill ‘missing’ data, and to undertake statistical comparison. Same concept, but different applications. Seeing ‘bootstrapping’ in a paper doesn’t necessarily mean stats.
+###Disclaimer
+There are **two applications of bootstrapping** - to fill ‘missing’ data, and to undertake statistical comparison. 
+They use the same concept, but different applications. Seeing ‘bootstrapping’ in a paper doesn’t necessarily mean stats.
+Here, we are going to demonstrate the bootstrapping concept in its application to statistics.
 
-Concept
-Show how a box-plot - style set of data relates to the distribution we assume it follows for e.g. t-tests
-Explain how data may not fit specific distributions well
-Of particular note in this example: when one sample fits a distribution whilst another does not
-Unequal variances in two samples
-If our sampling is thorough enough, we can instead approximate the real distributions from our data, using a summary statistic of choice (means, medians).
-We can then compare these constructed distributions to decide if two or more sample sets differ
-Compare to e.g. t-tests throughout.
-Confidence Intervals (standard: 95%)
+###Context
+For the statistical tests we have covered to far we make assumptions about the true distribution our data sample represents.
 
-Executing this in R
-Sampling your data sets
-Sampling with replacement
-for() loops
-Deciding how many samples are necessary
-Constructing your vectors or matrices of bootstrap samples
-Calculating confidence intervals from your bootstrap distributions
-Choosing the correct interval.
-Do your confidence intervals overlap?
+For example, let's look at the 'iris' data set we introduced earlier, and compare the sepal lengths of the three species using box-plots.
+'''R
+data("iris")
 
-Caveats
- Adequately thorough data sets
-If your data sets don’t overlap originally, don’t even think about bootstrapping.
+boxplot(iris$Sepal.Length ~ iris$Species, ylab='Sepal Length', xlab='Species', main='Iris sepal length by species')
+'''
+Showing you the following
+<image here>
 
-Exercise 4 (10 minutes? Maybe 15)
-Import two-population-sample dataset. Compare with boxplots, histograms, and t-tests. Sample each for a mean 10,000 times using a for-loop and store sampled means as vectors or in a matrix. Calculate 95% confidence intervals for each bootstrap distribution. Compare result to t-test
-(will create datasets which show significant only with bootstrapping, not with t-tests). 
-Summary
+If we were to test for differences between these sampled species using our parametric approaches above, we are making assumptions about our data. We check some of these assumptions above.
+
+Our samples are taken from distributions of real values which describe each population (species). In this case, we might expect the sepal lengths for each of our three species to be normally distributed around a mean. Our statistics are all about saying whether or not we think these distributions (one for each species) have different means.
+
+One core assumption here is that **even if the means of each distribution are different, the generic shape of those distributions is the same**. 
+
+This remains true whether we are using tests assuming a normal, binomial, poisson distribution etc. The underlying assumption is that the generic shape of the distribution is the same for each population.
+
+We can visualise this in the Iris data set.
+
+Let's add the data points to our box plot using the follow line:
+'''R
+stripchart(iris$Sepal.Length ~ iris$Species, vertical = TRUE, method = "jitter",jitter=0.02, add = TRUE, pch = 20, col = 'red1')
+'''
+Which should show the following
+<image here>
+
+Adding the sample data points makes it a little easier to relate boxplots to histograms. We can plot three histograms with distributions drawn over them describing the same data points
+'''R
+par(mfrow=c(3,1))
+
+SL1 <- iris$Sepal.Length[which(iris$Species=='setosa')]
+ 
+h <- hist(SL1, xlab='Sepal Length', main='Distribution for species: setosa')
+xfit<-seq(min(SL1),max(SL1),length=40) 
+yfit<-dnorm(xfit,mean=mean(SL1),sd=sd(SL1)) 
+yfit <- yfit*diff(h$mids[1:2])*length(SL1) 
+lines(xfit, yfit, col="black", lwd=2)
+
+SL2 <- iris$Sepal.Length[which(iris$Species=='versicolor')]
+
+h2 <- hist(SL2, xlab='Sepal Length', main='Distribution for species: versicolor')
+xfit<-seq(min(SL2),max(SL2),length=40) 
+yfit<-dnorm(xfit,mean=mean(SL2),sd=sd(SL2)) 
+yfit <- yfit*diff(h$mids[1:2])*length(SL2) 
+lines(xfit, yfit, col="black", lwd=2)
+
+SL3 <- iris$Sepal.Length[which(iris$Species=='virginica')]
+
+h3 <- hist(SL3, xlab='Sepal Length', main='Distribution for species: virginica')
+xfit<-seq(min(SL3),max(SL3),length=40) 
+yfit<-dnorm(xfit,mean=mean(SL3),sd=sd(SL3)) 
+yfit <- yfit*diff(h$mids[1:2])*length(SL3) 
+lines(xfit, yfit, col="black", lwd=2)
+
+par(mfrow=c(1,1))
+'''
+Showing the following three-panel graph
+<image here>.
+
+
+In this case, our distributions are all of the same generic shape. Great! Specifically, they all also have similar variance, and given the similarity of the distributions, will all have similar distributions of errors
+
+But what happens when populations have notably different shaped distributions? For example, very different variances?
+This is one of the applications of bootstrapping in place of parametric statistics, and will be the scenario underpinning the following example.
+
+###Concept
+
+Let's say we have sampled some populations. Each sample is fairly large, and there is a lot of overlap in our data. We want to say if the mean values of these populations differ.
+
+Rather than assuming our populations have similar variances, or similar distributions of errors, we can instead create likelihood distributions for the mean of each population.
+
+**We construct a distribution which describes the likelihood of the mean value for each population**
+
+We do this by **sampling our sample** (with replacement), to create 1000s of iterations of that sample, which capture the variation of the data. From these 1000s of samples, we calculate a mean from each one. These 1000s of means (10,000 is a common standard) represent the likelihood distribution of the true mean of the population.
+
+The constructed distributions may differ considerably, or may appear quite similar. **Crucially, we make no assumptions about their shape**
+
+We can then compare these constructed distributions to decide if two or more populations differ, by specifying a maximum threshold of overlap. Commonly, we may specify that for two distributions the maximum threshold of overlap is the top 2.5% of one distribution with the bottom 2.5% of the other, corresponding to  p < 0.05
+**Altering this threshold is the conceptual equivalent of specifying different p-value thresholds for significance in classical statistics**
+
+### Exercise 4: Executing this in R
+
+We're going to introduce a dataset with samples from two populations.
+Each population has had 80 individuals sampled for some quantitative trait.
+We want to know if the means for this trait differ between the two populations.
+
+(Download this dataset from the course page if you haven't done so already)
+
+'''R
+load(<dataset>)
+'''
+
+**From now on, we're hoping you can produce outputs without example code - so have a go at applying what you have learned so far**
+
+
+Let's start by trying a quick t-test to see if our quantitative trait differs across populations.
+
+You should get the following output:
+'''R
+	Welch Two Sample t-test
+
+data:  Data$Population1 and Data$Population2
+t = -1.938, df = 60.392, p-value = 0.0573
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -16.6946493   0.2628418
+sample estimates:
+mean of x mean of y 
+ 32.93483  41.15073 
+'''
+
+Our p-value is above the typically accepted significance threshold, yet our means look starkly different and our sample sizes are reasonable. This seems a bit odd.
+
+Let's compare the samples with boxplots:
+<image>
+
+
+We can see that the samples have very different variances.
+
+Let's also have a look at the histograms of the two samples.
+
+Population 1 looks as we might expect:
+<image>
+
+But Population 2 shows a very different distribution:
+<image>
+
+
+We're going to put to use our bootstrapping approach to get around the obvious problems this data presents.
+
+
+**Try and use the knowledge you have acquired over this course to follow these steps**
+1. Create either two vectors, a 2-column matrix or data frame, with 10,000 rows to store the means which will make up your distributions
+
+2. Use a for() loop to fill these columns with your 10,000 means for each of the 2 samples.
+ * Each mean will be taken from a new sample the same size as the original (80 measurements(
+ * Try looking up the '''R sample() ''' function for help with this
+
+3. Plot a histogram of each constructed distribution
+
+4. Calculate the lower and upper limits which tell us whether or not our distributions overlap
+ * Use the equivalent to a p <0.05, two-tailed test.
+ * the '''R quantile() ''' function should be used.
+
+5. What can we say about whether the mean value for this trait is different between the two populations?
+
+###Caveats
+Bootstrapping is powerful, and many scientists have embraced it with a fervor which treats bootstrapping as a statistical panacea. 
+
+We would like to reiterate that while bootstrapping seems like an easy way to avoid worrying about many of the assumptions classical statistics makes, it relies heavily what calculation your distribution is made from (mean, median, intercept, beta values from a linear model etc). Additionally, it requires thorough sampling to genuinely approximate the real population distributions. **Small samples sizes should strogly discourage you from considering this approach**
+
+**If your data sets don’t overlap originally, don’t even think about bootstrapping.**
+__(If you can't think why we say this, ask!)__
+
+
+
+
+##Summary
 Open the floor to questions / other analyses people are interested in
 
 http://www.ats.ucla.edu/stat/mult_pkg/whatstat/
