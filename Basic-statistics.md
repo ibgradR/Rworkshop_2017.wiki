@@ -501,7 +501,7 @@ We want to know if the means for this trait differ between the two populations.
 **From now on, we're hoping you can produce outputs without example code - so have a go at applying what you have learned so far**
 
 Load the [dataset](https://github.com/ibgradR/Rworkshop_2017/blob/master/Bootstrapping%20Exercise%20Data.RData) and check it as you expect from the above description.
-(Try the ```R head() ``` function here).
+(Try the ``` head() ``` function here).
 
 Let's start by trying a quick t-test to see if our quantitative trait differs across populations.
 
@@ -540,14 +540,14 @@ We're going to put to use our bootstrapping approach to get around the obvious p
 1. Create either two vectors, a 2-column matrix or data frame, with 10,000 rows to store the means which will make up your distributions
 
 2. Use a for() loop to fill these columns with your 10,000 means for each of the 2 samples.
- * Each mean will be taken from a new sample the same size as the original (80 measurements(
- * Try looking up the ```R sample() ``` function for help with this
+ * Each mean will be taken from a new sample the same size as the original (80 measurements)
+ * Try looking up the ``` sample() ``` function for help with this
 
 3. Plot a histogram of each constructed distribution
 
 4. Calculate the lower and upper limits which tell us whether or not our distributions overlap
  * Use the equivalent to a p <0.05, two-tailed test.
- * the ```R quantile() ``` function should be used.
+ * the ``` quantile() ``` function should be used.
 
 5. What can we say about whether the mean value for this trait is different between the two populations?
 
