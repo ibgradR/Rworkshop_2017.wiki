@@ -109,7 +109,7 @@ Arrays can have more than 2 dimensions.  All this means
 
 Double brackets grab that number object in the list.
 
-
+## Scripting best practices
 
 **Naming variables**
 Don't use underscores ( _ ) or hyphens ( - ) in identifiers. Identifiers should be named according to the following conventions. The preferred form for variable names is all lower case letters and words separated with dots
