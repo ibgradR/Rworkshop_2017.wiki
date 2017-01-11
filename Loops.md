@@ -101,3 +101,33 @@ For example:
 [1] "I made it to 50"
 
 ```
+
+#Building a dataframe from a loop
+When necessary you can use a loop to populate a data frame.
+```R
+> a = round(runif(100000,1,75),0) #object with random numbers
+> b = runif(10000,1,1000) #object with random numbers
+> dd = data.frame(a,b)
+```
+We have now set up our source data as a two-column data frame with random numbers. 
+```R
+> df = data.frame() #set up an empty dataframe
+```
+Now we can execute a loop to calculate the mean value of column 2 for each value of column 1.
+> for(i in 1:100){
++ dat = subset(dd,dd[,1]==i) #take a subset of original data where column 1 is equal to i
++ L = length(dat[,1]) #find the length (number of rows) of our subset data
++ if(L > 0){    #if there is actually data for our subset, then we can calculate various things (below)
++ avg = mean(dat[,2])
++ stdev = sd(dat[,2])
++ rang = max(dat[,2])-min(dat[,2])
++ df = rbind(df,c(i,avg,stdev,rang)) #in each iteration of the loop, we add a new row with the values of avg, stdev, rang that were calculated for this value of i.
++ }
++ else{next} #if there are no data where column 1 is equal to i, then we skip ("next") to the next value of i in the loop
++ }
+```
+You can plot your new dataframe
+```R
+> plot(df[,1:2],xlab="a",ylab="Mean")
+
+```
