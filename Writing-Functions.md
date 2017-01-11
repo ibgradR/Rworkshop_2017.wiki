@@ -74,7 +74,7 @@ We've created a new function which expects a vector of numbers. The function fin
 
 We have included two checks at the start of the function to make sure that the object given to the function is in the form expected (a vector of numerical values). If the object isn't a vector, or isn't numeric, the function presents an error and no mean is calculated.
 
-We can test out the function we have created using some toy objects. We'll create a test vector of numbers, a test vector of character strings, and a test list of numbers to see how our function handles each.
+We can test out the function we have created using some toy objects. We'll create a test vector of numbers, a test vector of character strings, and a test matrix of numbers to see how our function handles each.
 
 ```R
 testv1 <- c(2,3,4,5,7,7,8,9)
