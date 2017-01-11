@@ -472,7 +472,7 @@ Showing the following three-panel graph
 ![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/Bootstrapping/Iris Histograms.png)
 
 
-In this case, our distributions are all of the same generic shape. Great! Specifically, they all also have similar variance, and given the similarity of the distributions, will all have similar distributions of errors
+In this case, whilst not perfect, our distributions are all of the same generic shape. Specifically, they all also have similar variance, and given the similarity of the distributions, are likely to have similar distributions of errors.
 
 But what happens when populations have notably different shaped distributions? For example, very different variances?
 This is one of the applications of bootstrapping in place of parametric statistics, and will be the scenario underpinning the following example.
