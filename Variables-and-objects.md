@@ -56,6 +56,8 @@ You can manipulate variables.
 
 ### Vectors
 
+Vectors store data in a row.  
+
 c(1,2,3) + c(5,6,7)
 
     > c(1,2,4,5)  
