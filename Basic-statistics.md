@@ -413,11 +413,11 @@ Here, we are going to demonstrate the bootstrapping concept in its application t
 For the statistical tests we have covered to far we make assumptions about the true distribution our data sample represents.
 
 For example, let's look at the 'iris' data set we introduced earlier, and compare the sepal lengths of the three species using box-plots.
-'''R
+```R
 data("iris")
 
 boxplot(iris$Sepal.Length ~ iris$Species, ylab='Sepal Length', xlab='Species', main='Iris sepal length by species')
-'''
+```
 Showing you the following
 <image here>
 
@@ -432,14 +432,14 @@ This remains true whether we are using tests assuming a normal, binomial, poisso
 We can visualise this in the Iris data set.
 
 Let's add the data points to our box plot using the follow line:
-'''R
+```R
 stripchart(iris$Sepal.Length ~ iris$Species, vertical = TRUE, method = "jitter",jitter=0.02, add = TRUE, pch = 20, col = 'red1')
-'''
+```
 Which should show the following
 <image here>
 
 Adding the sample data points makes it a little easier to relate boxplots to histograms. We can plot three histograms with distributions drawn over them describing the same data points
-'''R
+```R
 par(mfrow=c(3,1))
 
 SL1 <- iris$Sepal.Length[which(iris$Species=='setosa')]
@@ -467,7 +467,7 @@ yfit <- yfit*diff(h$mids[1:2])*length(SL3)
 lines(xfit, yfit, col="black", lwd=2)
 
 par(mfrow=c(1,1))
-'''
+```
 Showing the following three-panel graph
 <image here>.
 
@@ -498,19 +498,15 @@ We're going to introduce a dataset with samples from two populations.
 Each population has had 80 individuals sampled for some quantitative trait.
 We want to know if the means for this trait differ between the two populations.
 
-(Download this dataset from the course page if you haven't done so already)
-
-'''R
-load(<dataset>)
-'''
-
 **From now on, we're hoping you can produce outputs without example code - so have a go at applying what you have learned so far**
 
+Load the dataset and check it as you expect from the above description.
+(Try the ```R head() ``` function here).
 
 Let's start by trying a quick t-test to see if our quantitative trait differs across populations.
 
 You should get the following output:
-'''R
+```R
 	Welch Two Sample t-test
 
 data:  Data$Population1 and Data$Population2
@@ -521,7 +517,7 @@ alternative hypothesis: true difference in means is not equal to 0
 sample estimates:
 mean of x mean of y 
  32.93483  41.15073 
-'''
+```
 
 Our p-value is above the typically accepted significance threshold, yet our means look starkly different and our sample sizes are reasonable. This seems a bit odd.
 
@@ -548,20 +544,20 @@ We're going to put to use our bootstrapping approach to get around the obvious p
 
 2. Use a for() loop to fill these columns with your 10,000 means for each of the 2 samples.
  * Each mean will be taken from a new sample the same size as the original (80 measurements(
- * Try looking up the '''R sample() ''' function for help with this
+ * Try looking up the ```R sample() ``` function for help with this
 
 3. Plot a histogram of each constructed distribution
 
 4. Calculate the lower and upper limits which tell us whether or not our distributions overlap
  * Use the equivalent to a p <0.05, two-tailed test.
- * the '''R quantile() ''' function should be used.
+ * the ```R quantile() ``` function should be used.
 
 5. What can we say about whether the mean value for this trait is different between the two populations?
 
 ###Caveats
 Bootstrapping is powerful, and many scientists have embraced it with a fervor which treats bootstrapping as a statistical panacea. 
 
-We would like to reiterate that while bootstrapping seems like an easy way to avoid worrying about many of the assumptions classical statistics makes, it relies heavily what calculation your distribution is made from (mean, median, intercept, beta values from a linear model etc). Additionally, it requires thorough sampling to genuinely approximate the real population distributions. **Small samples sizes should strogly discourage you from considering this approach**
+We would like to reiterate that while bootstrapping seems like an easy way to avoid worrying about many of the assumptions classical statistics makes, it relies heavily what calculation your distribution is made from (mean, median, intercept, beta values from a linear model etc). Additionally, it requires thorough sampling to genuinely approximate the real population distributions. **Small samples sizes should strongly discourage you from considering this approach**
 
 **If your data sets don’t overlap originally, don’t even think about bootstrapping.**
 __(If you can't think why we say this, ask!)__
