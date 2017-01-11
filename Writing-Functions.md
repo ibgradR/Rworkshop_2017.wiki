@@ -92,9 +92,6 @@ What are the differences? Have a think about which of these you might find more 
 
 
 ### Mini-Exercise
-To prove a point:
-* Try calling the objects ```samplesize``` or ```total``` after running the function
-
 Modify the original function in the following ways to see how the outcomes differ:
 * Remove only the vector error check
 * Remove only the numeric error check
