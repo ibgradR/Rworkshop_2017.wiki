@@ -48,7 +48,7 @@ The first column is a sequence of 1 through 10 that is repeated. We can set up a
 + db = subset(da,da[,1]==i) #we take a subset of data frame da based on the criteria that column 1 = i
 + print(paste("Stats for loop",i)) #print which iteration of the initial loop we are on
 + 
-+ for(j in 2:4){
++ for(j in 2:4){ #our nested for loop
 + avg = mean(db[,j])
 + print(paste("Average of column",j,"=",avg)) #average of column j
 + 
@@ -90,7 +90,6 @@ For example:
 > repeat{
 + print(paste("I'm only",age,"years old.",50-age,"to go!"))
 + age = age+5 #we advance the age by 5 for the next iteration
-+ 
 + if(age >= 50){print(paste("I made it to",50))
 + break} #once the if() condition evaluates to TRUE then the loop will stop ("break")
 + }
@@ -113,7 +112,7 @@ We have now set up our source data as a two-column data frame with random number
 ```R
 > df = data.frame() #set up an empty dataframe
 ```
-Now we can execute a loop to calculate the mean value of column 2 for each value of column 1.
+Now we can execute a loop to calculate the mean value of dd's column 2 for each value of column 1.
 ```R
 > for(i in 1:100){
 + dat = subset(dd,dd[,1]==i) #take a subset of original data where column 1 is equal to i
