@@ -108,3 +108,27 @@ Arrays can have more than 2 dimensions.  All this means
 ### `[[ ]]`
 
 Double brackets grab that number object in the list.
+
+
+
+**Naming variables**
+Don't use underscores ( _ ) or hyphens ( - ) in identifiers. Identifiers should be named according to the following conventions. The preferred form for variable names is all lower case letters and words separated with dots
+ * GOOD: avg.clicks 
+ * OK: avgClicks 
+ * BAD: avg_Clicks
+
+**Spacing**
+Place spaces around all binary operators (=, +, -, <-, etc.). 
+Do not place a space before a comma, but always place one after a comma. 
+
+```R
+# GOOD
+tab.prior <- table(df[df$days.from.opt < 0, "campaign.id"])
+total <- sum(x[, 1])
+total <- sum(x[1, ])
+```
+
+**Indentation**
+When indenting your code, use two spaces. Never use tabs or mix tabs and spaces. 
+
+**Lastly** be consistent. Pick a style for a script and stick with it. The earlier you incorporate consistently and style into your scripting, the better.
