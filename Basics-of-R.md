@@ -42,11 +42,6 @@ You will learn the hard way that you can never annotate your code enough.  No ma
 You can add comments using the `#` symbol.  R does not run anything in a line that comes after at least one pound symbol.
 
 ```R
-> 2 + 2 ### will all this text mess up R’s arithmetic?
-```
-
-
-```
 # By starting a line with a, #, R treats it as a comment and will ignore the text
 # This is the method for making notes to yourself or other users of the script
 
@@ -61,30 +56,7 @@ Scripts are the foundation of R, and you want them to be interpretable to yourse
 Google's R style guide is a good place to start, but there are also other blogs and websites to give you tips.
 [https://google.github.io/styleguide/Rguide.xml](https://google.github.io/styleguide/Rguide.xml)
 
-
-**Naming variables**
-Don't use underscores ( _ ) or hyphens ( - ) in identifiers. Identifiers should be named according to the following conventions. The preferred form for variable names is all lower case letters and words separated with dots
- * GOOD: avg.clicks 
- * OK: avgClicks 
- * BAD: avg_Clicks
-
-**Spacing**
-Place spaces around all binary operators (=, +, -, <-, etc.). 
-Do not place a space before a comma, but always place one after a comma. 
-
-```R
-# GOOD
-tab.prior <- table(df[df$days.from.opt < 0, "campaign.id"])
-total <- sum(x[, 1])
-total <- sum(x[1, ])
-```
-
-**Indentation**
-When indenting your code, use two spaces. Never use tabs or mix tabs and spaces. 
-
 **Commenting Guidelines**
 Comment your code. Entire commented lines should begin with # and one space.
 Short comments can be placed after code preceded by two spaces, #, and then one space.
 Again, comment your code. This is essential to remember what a script does, especially when you have not used it in a year and to make your scripts interpretable to other people.
-
-**Lastly** be consistent. Pick a style for a script and stick with it. The earlier you incorporate consistently and style into your scripting, the better.
