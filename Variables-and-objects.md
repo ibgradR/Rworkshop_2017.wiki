@@ -2,13 +2,12 @@
 
 ## What is an object?
 
-There are a certain number of data types that R recognizes.
+There are a certain number of _objects_ that R recognizes.  Objects are bits of information with certain properties, you can think of them like data types.
 * *numeric*: numbers, which R can perform arithmetic on among other things
 * *character*: words, always designated by quotation marks
 * *logical*: TRUE, FALSE, and NA, these words have special meaning to R
-* Other ways of storing data (objects) you will frequently encounter include *matrix*, *data.frame*, and *array*.
 
-The type of data you are working with affects what functions can be performed on them. `2 + 2` means something to R, but `2 + "2"` does not. You can always use `class()` to discover what type of data you are working with.
+The type of object you are working with affects what functions can be performed on them. `2 + 2` means something to R, but `2 + "2"` does not. You can always use `class()` to discover what type of data you are working with.
 
 Try these functions:
 ```R
