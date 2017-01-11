@@ -47,6 +47,7 @@ We'll start with working through the example function, and then remove parts of 
 
 Take a look at the following chunk of code, try and figure out the parts, and then run it in R. (Nothing will happen just yet! Just check for no error messages).
 ```R
+
 NewMean <- function(data){
   
   if(is.vector(data)==F){
@@ -57,7 +58,7 @@ NewMean <- function(data){
     stop('Data is not numeric')
   }
   
-  samplesize <- length(data)
+  samplesize <- nrow(data)
   
   total <- sum(data)
   
