@@ -114,6 +114,7 @@ We have now set up our source data as a two-column data frame with random number
 > df = data.frame() #set up an empty dataframe
 ```
 Now we can execute a loop to calculate the mean value of column 2 for each value of column 1.
+```R
 > for(i in 1:100){
 + dat = subset(dd,dd[,1]==i) #take a subset of original data where column 1 is equal to i
 + L = length(dat[,1]) #find the length (number of rows) of our subset data
@@ -129,5 +130,4 @@ Now we can execute a loop to calculate the mean value of column 2 for each value
 You can plot your new dataframe
 ```R
 > plot(df[,1:2],xlab="a",ylab="Mean")
-
 ```
