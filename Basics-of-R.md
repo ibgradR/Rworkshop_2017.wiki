@@ -50,16 +50,8 @@ You can add comments using the `#` symbol.  R does not run anything in a line th
 # By starting a line with a, #, R treats it as a comment and will ignore the text
 # This is the method for making notes to yourself or other users of the script
 
-# Set my working directory
-setwd(Users/MyComputer/RWorkshop)
-
-# Define my variables
-a <- 4
-b <- 8
-
-# Do some math
-my.math <- (a + b)^(b / a)  # I can also add short comments at the end of a line
-my.math.rounded <- round(my.math)
+# run me:
+2 + 2 # will all this text mess up R's arithmetic?
 
 ```
 
