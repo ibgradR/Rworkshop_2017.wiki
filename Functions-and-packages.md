@@ -146,45 +146,6 @@ People who have coded for years still Google everything all the time.  Even litt
 >    "1.1" "1.6" "2.1" "2.6" "3.1" "3.6" "4.1" "4.6" "apple"
 
 
-
-
-
-## Introduction to R environment
-When you begin R your environment is empty, as you create variables and objects they are saved by R into the environment.
-
-To assign an R object use `<-` 
-
-```R 
-# Create a variable, a, with the value of 12
-a <- 12
-new.variable <- 48
-
-# To call a variable simply type it 
-a
-
-# R can also perform mathematical functions on numbers or variables
-12/2
-a/2
-
-# R uses standard mathematical order of operations rules
-(a-2)^2
-```
-
-In addition to defining your own objects, R has many commands that can do work for you. Some commands take multiple arguments, and if you need help understanding how a command works type `?command_name` to access the help file. 
-
-```R 
-round(1.4536)
-sum(1, 3, 5)
-log10(13004)
-
-# Create a sequence of numbers from 0 to 55 by 5's
-seq(from= 0, to= 55, by= 5)
-
-# See help documentation for seq command
-?seq
-```
-
-
 ## Workspace and working directory
 When importing or exporting data into R, it needs to know where to find files on your computer, this is called the working directory. Any thing that you want to import/export outside your working directory needs the entire pathway specified, or you need to change the working directory first.
 
