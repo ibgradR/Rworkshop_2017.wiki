@@ -34,7 +34,7 @@ The output of a function is its _value_.
 ```R
 > log(x=3, base=10)
 [1] 1.098612
-> a <- log(x=3, base=10) # assigning this function’s value to a variable
+> a <- log(x=3, base=10) # assigning this function's value to a variable
 > a
 [1] 1.098612
 ```
