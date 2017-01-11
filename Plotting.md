@@ -1,1 +1,1 @@
-See plotting_module.pdf file in the code tab for overview of this module.
+See **plotting_module.pdf** file in the code tab for overview of this module.
