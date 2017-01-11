@@ -7,7 +7,7 @@
   * [Functions and packages](https://github.com/ibgradR/Rworkshop_2017/wiki/functions-and-packages)
   * [Dataframes Part 1](https://github.com/ibgradR/Rworkshop_2017/wiki/Dataframes-Part-1)
   * Dataframes Part 2
-  * For and while loops
+  * [For and while loops] (https://github.com/ibgradR/Rworkshop_2017/wiki/Loops)
 * Day 2
   * Writing your own functions
   * [Apply](https://github.com/ibgradR/Rworkshop_2017/wiki/Apply)
