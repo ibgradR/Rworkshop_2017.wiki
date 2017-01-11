@@ -447,7 +447,7 @@ SL1 <- iris$Sepal.Length[which(iris$Species=='setosa')]
 h <- hist(SL1, xlab='Sepal Length', main='Distribution for species: setosa')
 xfit<-seq(min(SL1),max(SL1),length=40) 
 yfit<-dnorm(xfit,mean=mean(SL1),sd=sd(SL1)) 
-yfit <- yfit*diff(h$mids[1:2])*length(SL1) 
+yfit <- yfit*diff(h1$mids[1:2])*length(SL1) 
 lines(xfit, yfit, col="black", lwd=2)
 
 SL2 <- iris$Sepal.Length[which(iris$Species=='versicolor')]
@@ -455,7 +455,7 @@ SL2 <- iris$Sepal.Length[which(iris$Species=='versicolor')]
 h2 <- hist(SL2, xlab='Sepal Length', main='Distribution for species: versicolor')
 xfit<-seq(min(SL2),max(SL2),length=40) 
 yfit<-dnorm(xfit,mean=mean(SL2),sd=sd(SL2)) 
-yfit <- yfit*diff(h$mids[1:2])*length(SL2) 
+yfit <- yfit*diff(h2$mids[1:2])*length(SL2) 
 lines(xfit, yfit, col="black", lwd=2)
 
 SL3 <- iris$Sepal.Length[which(iris$Species=='virginica')]
@@ -463,7 +463,7 @@ SL3 <- iris$Sepal.Length[which(iris$Species=='virginica')]
 h3 <- hist(SL3, xlab='Sepal Length', main='Distribution for species: virginica')
 xfit<-seq(min(SL3),max(SL3),length=40) 
 yfit<-dnorm(xfit,mean=mean(SL3),sd=sd(SL3)) 
-yfit <- yfit*diff(h$mids[1:2])*length(SL3) 
+yfit <- yfit*diff(h3$mids[1:2])*length(SL3) 
 lines(xfit, yfit, col="black", lwd=2)
 
 par(mfrow=c(1,1))
