@@ -105,3 +105,4 @@ Arrays can have more than 2 dimensions.  All this means
 
 ### `[[ ]]`
 
+Double brackets grab that number object in the list.
