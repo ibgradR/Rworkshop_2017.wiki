@@ -39,8 +39,6 @@ The output of a function is its _value_.
 [1] 1.098612
 ```
 
-
-
 ## Packages
 
 Packages are thematically bundled functions.  The functions in a package are often written to perform very specialized actions.  These packages are a result of R's open-source, and usually if you need to do something, someone has written a package for it.
@@ -91,7 +89,7 @@ library(reshape2)
 
 ## Help files or `?`*function* or `help(`*function*`)`
 
-If you need to find out more about a function (what arguments it takes, what value it returns) you can run:
+Documentation in R is really quite good once you know how to read it.  If you need to find out more about a function (what arguments it takes, what value it returns) you can run:
 ```R
 > ?log
 ```
@@ -102,19 +100,20 @@ or
 > help(log)
 ```
 
-Documentation in R is really quite good once you know how to read it.  Let's start at the top:
+Likewise, the ability to read help files you come across online and understand community contributed advice is important.  This is the language
 
 ### "log{base}"
-In the upper-left hand corner, you see a function name followed by a word in squiggly brackets.
-
-So if you're Googling around and come across the help file for a function you really want to use, you know what package to find it in.
+In the upper-left hand corner, you see a function name followed by a word in squiggly brackets.  That word is the **package** that the function is bundled into.  So if you're Googling around and come across the help file for a function you really want to use, you know where to find it.
 
 ### Description
+Describes the purpose of the function or group of functions.
 
 ### Usage
-Notice there are more functions there than just the one we looked up (`log()`).
+Notice there are more functions there than just the one we looked up (`log()`).  These functions are all somehow closely related.  For more related functions, there is a section in the help file **See Also** that is also useful.
 
 ### Arguments
+Lists arguments, what format/data type they should each be.
+
 * Ordering. R picks up the arguments in order. If you are giving a function its arguments out of order or skipping certain arguments, you need to tell it what argument you're filling in.
 
 ```R
@@ -124,15 +123,16 @@ log(10,3)
 log(10,x=3)
 ```
 
-* Defaults.  Notice that some arguments are set ("=") in the definition of the function.  If you do not set it otherwise, R uses that value.
+* Defaults.  Notice that some arguments are set ("=") in the definition of the function.  This is the default for that argument.  If you do not set it otherwise, R uses that value.
 
 ### Details
 It could be the publication the function is based off of.
 
 ### Value
+The output of the function is its _value_.
 
 ### Examples
-
+Examples are great.  If you still are unsure how to use a function, run through the examples on the help page.  You can also automatically run the examples for a function using `example(`_functionName_`)`
 
 ## When you're lost
 
