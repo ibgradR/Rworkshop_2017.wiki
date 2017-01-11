@@ -21,8 +21,6 @@ R Studio is a user interface for R that provides more graphical features.  When 
 * Environment and History (top right): an easy way to see all the R objects you've created and stored
 * Plots and Help (bottom right): where you can view plots and help screens that you generate
 
-There are two ways to run code in a script you've written: using the "run" button in the menu or pressing Ctrl+Enter (Cmd+Enter). If nothing is highlighted, doing either action will automatically run only the line of code your cursor is on. You can also highlight any amount of code and it will run only what is highlighted.
-
 ## The Script
 
 A script is a series of commands that is executed by R to achieve author's goals.
@@ -31,15 +29,20 @@ A script is a series of commands that is executed by R to achieve author's goals
 * You can access other scripts within a script by using the `source()` command
 * You can add comments, text in your script that R will not run, using a #
 
+### Running your script
+
+There are two ways to run lines of script you've written: using the "run" button in the menu or pressing Ctrl+Enter (Cmd+Enter). If nothing is highlighted, doing either action will automatically run only the line of code your cursor is on. You can also highlight any amount of code and it will run only what is highlighted.
+
 ### ANNOTATE, ANNOTATE, ANNOTATE
 
 > Your biggest collaborator is you six months ago, and you no longer answer emails.
 
-You will learn the hard way that you can never annotate your code enough.  You can add comments using the `#` symbol.  R does not run anything in a line that comes after at least one pound symbol.
+You will learn the hard way that you can never annotate your code enough.  No matter how much you think you will remember what you did in your code, you will never remember it as well as you did the moment you wrote it - so save yourself some time and leave comments to yourself and others who might be running your code.
+
+You can add comments using the `#` symbol.  R does not run anything in a line that comes after at least one pound symbol.
 
 ```R
 > 2 + 2 ### will all this text mess up R’s arithmetic?
-[1] 4
 ```
 
 
@@ -59,9 +62,6 @@ my.math <- (a + b)^(b / a)  # I can also add short comments at the end of a line
 my.math.rounded <- round(my.math)
 
 ```
-
-
-
 
 ## Scripting best practices
 Scripts are the foundation of R, and you want them to be interpretable to yourself and others. This will make your results easily reproducible and interpretable. Like any language, it is important to learn the "grammar" and establish good habits early.
@@ -95,4 +95,4 @@ Comment your code. Entire commented lines should begin with # and one space.
 Short comments can be placed after code preceded by two spaces, #, and then one space.
 Again, comment your code. This is essential to remember what a script does, especially when you have not used it in a year and to make your scripts interpretable to other people.
 
-**Lastly** be consistent. Pick a style for a script and stick with it. The earlier you incorprate consistently and style into your scripting, the better.
+**Lastly** be consistent. Pick a style for a script and stick with it. The earlier you incorporate consistently and style into your scripting, the better.
