@@ -113,12 +113,12 @@ Use double brackets for lists the way that you use single brackets for vectors. 
 
 ```R
 # store in a list called "stuff":
-#   a vector containing the numbers 1 through 10
+#   a vector containing the numbers 66 through 101
 #   the word "second"
 #   the data frame iris
 
 
-# return in one line of code the 5 element of that first vector
+# return in one line of code the 18th element of that first vector
 
 ```
 
