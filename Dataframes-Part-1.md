@@ -78,9 +78,11 @@ naming rows/columns
 attach, with, $
 
 # Subsetting
-subset
-which 
-match
-%in%
-logical operators
+Frequently you will find yourself wanting to perform operations on parts of dataframes rather than the whole thing.  There are several functions for subsetting, including `subset`, `which`, `match`, and `%in%`.
+
+For example, returning to our example dataframe jellybeans, we may want to create a new dataframe that contains only those rows of jellybean which are yummy.
+
+    yummybeans <- subset(jellybeans, yummy==T)
+
+
 
