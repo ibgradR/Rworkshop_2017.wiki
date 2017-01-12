@@ -60,7 +60,7 @@ You can manipulate variables.
 
 ### Vectors
 
-Vectors are one-dimensional lists - just a line of values (each one called an element). You can create vectors using the concatenate function c().
+Vectors are one-dimensional lists - just a line of values (each one called an element). You can create vectors using the concatenate function `c()`.
 
 ```R
 > a <- c(3, 6, 15, 20)
@@ -80,15 +80,16 @@ You can add new things to vectors.
 Notice that by adding a different type of data (a word instead of another number), you've changed the class of your vector. In other words, R no longer thinks of 3, 6, 15, and 20 as numbers but as text.
 
 ```R
-# back to
 > a <- c(3, 6, 15, 20)
 > a + 4.5
-> a*3  
 [1]  7.5 10.5 19.5 24.5
-> c(1,4,"seven")  
-[1] "1"     "4"     "seven"  
-> c(1,4,"seven")*3  
-Error in c(1, 4, "seven") * 3 : non-numeric argument to binary operator
+> a*3 
+[1]  9 18 45 60
+> b <- c(a,"seven")
+> b
+[1] "3"     "6"     "15"    "20"    "seven"
+> b*3  
+Error in b * 3 : non-numeric argument to binary operator
 ```
 
 ### Matrices
