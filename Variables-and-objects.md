@@ -50,6 +50,10 @@ You can manipulate variables.
 [1] 10
 ```
 
+## Conditionals
+
+
+
 ## Organizing objects
 
 ![](http://image.slidesharecdn.com/3-r-tutorial-data-structure-151030161143-lva1-app6892/95/3-r-tutorial-data-structure-2-638.jpg?cb=1446222296)
@@ -59,7 +63,8 @@ You can manipulate variables.
 Vectors are one-dimensional lists - just a line of values (each one called an element). You can create vectors using the concatenate function c().
 
 ```R
-> a <- c(3, 6, 15, 20) >a
+> a <- c(3, 6, 15, 20)
+> a
 [1] 3 6 15 20
 > class(a)
 [1] "numeric"
@@ -75,16 +80,16 @@ You can add new things to vectors.
 Notice that by adding a different type of data (a word instead of another number), you've changed the class of your vector. In other words, R no longer thinks of 3, 6, 15, and 20 as numbers but as text.
 
 c(1,2,3) + c(5,6,7)
-
-    > c(1,2,4,5)  
-    [1] 1 2 4 5  
-    > c(1,2,4,5)*3  
-    [1]  3  6 12 15  
-    > c(1,4,"seven")  
-    [1] "1"     "4"     "seven"  
-    > c(1,4,"seven")*3  
-    Error in c(1, 4, "seven") * 3 : non-numeric argument to binary operator
-
+```R
+> c(1,2,4,5)  
+[1] 1 2 4 5  
+> c(1,2,4,5)*3  
+[1]  3  6 12 15  
+> c(1,4,"seven")  
+[1] "1"     "4"     "seven"  
+> c(1,4,"seven")*3  
+Error in c(1, 4, "seven") * 3 : non-numeric argument to binary operator
+```
 1:10
 
 1:10 > 3
