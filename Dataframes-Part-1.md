@@ -49,7 +49,7 @@ You can also merge two dataframes that share entries into a single dataframe.
 
 ## 2. Loading a dataframe from a file
 
-Typically you'll want to load dataframes into R from other sources, like data entry spreadsheets or databases. You can use `read.table` or `read.csv' to create a dataframe from a file containing a table.  You can use `read.table` to read in a csv file, but you have to specify that you file uses comma separators (sep=","). If your data contains character strings with spaces (e.g. "Grafton Ridge"), this can sometimes cause errors - it's simplest to save this type of table in a comma-delimited rather than tab-delimited form.  It is absolutely critical that your variable names contain no spaces!
+Typically you'll want to load dataframes into R from other sources, like data entry spreadsheets or databases. You can use `read.table` or `read.csv` to create a dataframe from a file containing a table.  You can use `read.table` to read in a csv file, but you have to specify that you file uses comma separators (sep=","). If your data contains character strings with spaces (e.g. "Grafton Ridge"), this can sometimes cause errors - it's simplest to save this type of table in a comma-delimited rather than tab-delimited form.  It is absolutely critical that your variable names contain no spaces!
 
 headers
 strings default to factors
