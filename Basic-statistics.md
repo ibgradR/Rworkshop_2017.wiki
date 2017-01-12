@@ -40,7 +40,26 @@ The following table is a simplified summary:
 | What is the relationship between RV and EV across different categories? | Analysis of covariance | Continuous | At least 1 continuous and 1 categorical EV
 
 ## Chi-square test
-TBD
+Often our data will take the form of counts.  When both our explanatory and our response variables are categorical, those counts can be organized into tables called contingency tables.  For example, if we want to know if our male classmates are significantly more likely to wear glasses than our female classmates, we might organize our data in a 2x2 contingency table like this:
+
+| --- | glasses | no glasses |
+| --- | --- | --- |
+| **male** | 50 | 50 
+| **female** | 30 | 70
+
+We could then perform a chi-square test to see if our two variables are independent of one another.  Our null hypothesis would be that our explanatory variable (sex) has no influence on our response variable (eyewear).  We could execute this test as follows:
+
+    > eyewear <- matrix(c(50,30,50,70),nrow=2)
+    > chisq.test(eyewear)
+
+        Pearson's Chi-squared test with Yates' continuity correction
+
+    data:  eyewear
+    X-squared = 7.5208, df = 1, p-value = 0.006099
+
+This function returns a chi-square value, degrees of freedom (in this test: df = (# rows - 1) x (# columns - 1)), and a p-value.  This p-value tells us that if the null hypothesis is true the probability of obtaining these frequencies is 0.006.
+
+The null hypothesis could be tested using a G-test or Fisher's exact test.  There are also methods to analyze contingency tables with >2 response or explanatory variables.
 
 ## T.test
 Say we are concerned with whether there is a difference between two or more sample means. For example, one can measure the heights of students in Berkeley, and ask if there is a significant difference in heights between males and females. In this case, the response variable (height) would be continuous, while the explanatory variable (gender) would be categorical.
