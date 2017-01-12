@@ -33,6 +33,7 @@ The following table is a simplified summary:
 
 | Question | Model | Response variable (RV) | Explanatory variable (EV) |
 | --- | --- | --- | --- |
+| Are a categorical EV and categorical RV independent of each other? | chi-square test | Categorical (2 categories) | Categorical (2 categories)
 | Do two categories have different means? | t-test | Continuous | Categorical (2 categories)
 | Do more than two categories have different means? | Analysis of variance (ANOVA) | Continuous | Categorical (>2 categories)
 | What is the relationship between RV and EV? | Linear regression | Continuous | At least 1 continuous RV
