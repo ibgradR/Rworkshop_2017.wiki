@@ -19,26 +19,33 @@ You can enter data directly in a script, usually using either `scan()` or concat
 
     > vec1 <- scan()   # scan opens a vector which can then be filled one entry at a time
     > 4 3 2 1          # the default separator is whitespace
-    >                  # Enter 2 blank lines to end scanning
-    >
+    >                  # Enter a blank line to end scanning
 
-    > vec2 <- c(1,2,3,4,5,6,7,8,9)
+    > vec2 <- c(1,2,3,4,5,6,7,8,9)  # It's more common to enter elements in the concatenate function separated by commas.
 
     > mat1 <- matrix(vec1, nrow=2)  # Notice the matrix was filled by columns.  This is R's default convention. 
 
     > mat2 <- matrix(vec2, byrow=T, nrow=3)  # We can also fill matrices by rows.
 
-    > dat <- as.data.frame(mat)  # Matrices can be coerced into dataframes.
+    > dat <- as.data.frame(mat2)  # Matrices can be coerced into dataframes.
 
     > colors <- c("red", "yellow", "blue", "green")
     > weights <- c(1.2, 3.4, 5.6, 7.8)
     > yummy <- c(TRUE, FALSE, FALSE, TRUE)
 
-    > jellybeans <- data.frame(colors,weights,yummy)  # Vectors can be stitched together into dataframes.
+    > jellybeans <- data.frame(colors, weights, yummy)  # Vectors can be stitched together into dataframes.
 
 Rows and columns can be added to an existing dataframe using `rbind` and `cbind`.  
 
+    > jelly5 <- c("purple", 9.1, TRUE)  # We've tried a new jellybean.  It's purple, heavy, and delicious!
+    > jellybeans <- rbind(jellybeans, jelly5)  # Bind it to the bottom of your dataframe.
+
+    > sticky <- c(FALSE, FALSE, FALSE, TRUE, FALSE)
+    > jellybeans <- cbind(jellybeans, sticky)
+
 You can also merge two dataframes that share entries into a single dataframe.
+
+    > jellyflavors <- c(
 
 ## 2. Loading a dataframe from a file
 
