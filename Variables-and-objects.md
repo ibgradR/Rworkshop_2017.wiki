@@ -79,7 +79,6 @@ You can add new things to vectors.
 ```
 Notice that by adding a different type of data (a word instead of another number), you've changed the class of your vector. In other words, R no longer thinks of 3, 6, 15, and 20 as numbers but as text.
 
-c(1,2,3) + c(5,6,7)
 ```R
 # back to
 > a <- c(3, 6, 15, 20)
@@ -91,9 +90,6 @@ c(1,2,3) + c(5,6,7)
 > c(1,4,"seven")*3  
 Error in c(1, 4, "seven") * 3 : non-numeric argument to binary operator
 ```
-1:10
-
-1:10 > 3
 
 ### Matrices
 
