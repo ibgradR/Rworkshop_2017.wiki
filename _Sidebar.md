@@ -9,7 +9,7 @@
   * [Dataframes Part 2](https://github.com/ibgradR/Rworkshop_2017/wiki/Dataframes-Part-2)
   * [For and while loops] (https://github.com/ibgradR/Rworkshop_2017/wiki/Loops)
 * Day 2
-  * [Writing your own functions](https://github.com/ibgradR/Rworkshop_2017/wiki/writingfunctions)
+  * [Writing your own functions](https://github.com/ibgradR/Rworkshop_2017/wiki/Writing-Functions)
   * [Apply](https://github.com/ibgradR/Rworkshop_2017/wiki/Apply)
   * Plyr
   * [Reshape and ggplot2](https://github.com/ibgradR/Rworkshop_2017/wiki/reshape-and-ggplot2)
