@@ -1,10 +1,9 @@
-# Dataframes Part 1:  Dataframe Structure
+# Dataframe Structure
 
 ## What is a dataframe?
 
 Dataframes are two-dimensional objects used to store data.  Matrices are also 2D but can only store a single data type (usually numeric).  Dataframes are more flexible and can store multiple data types (numeric, character, logical, etc).  
 
-Each location in a dataframe is referred to as a cell or element.  
 
 
 ## Where do dataframes come from?
@@ -22,6 +21,8 @@ To see all available dataframes (from base and installed packages):
 
 
 ### Loading a dataframe from a file
+
+Typically you'll want to load dataframes into R from other sources, like data entry spreadsheets or databases.
 read.table
 read.csv
 txt csv other file types
@@ -29,24 +30,43 @@ headers
 strings default to factors
 
 ### Creating a dataframe from scratch
-From matrices
-Rbind, cbind
-merging
 
 coercing a dataframe from a matrix
 
+vec <- c(1,2,3,4,5,6,7,8,9)
+mat <- matrix(vec, nrow=3)
+dat <- as.data.frame(mat)
+
+colors <- c("red", "yellow", "blue", "green")
+weights <- c(1.2, 3.4, 5.6, 7.8)
+yummy <- c(TRUE, FALSE, FALSE, TRUE)
+
+jellybeans <- 
+
+Rows and columns can be added to an existing dataframe using rbind and cbind.  
+
+You can also merge two dataframes that share entries into a single dataframe.
+
 
 ## Checking out your dataframe
-Once you've loaded or created a dataframe, you'll want to take a look at it.  You can print it and look at the whole thing, of course, but often you might be working with datasets that are too large to make this convenient.  Let's take a look at chickwts.
-Head, tail
-Str, class 
-Names
-length
-Sample
-Order
-Factors
-unique
-Finding NAs, duplicates
+Once you've loaded or created a dataframe, you'll want to take a look at it.  You can print it and look at the whole thing, of course, but often you might be working with datasets that are too large to make this convenient.  Let's take a look at 'chickwts'.
+
+    dim(chickwts) # How big is this dataset?  
+    class(chickwts) # What type of object is it?
+    str(chickwts) # What is its structure?
+    attributes(chickwts)
+
+    head(chickwts)
+    tail(chickwts)
+    sample(chickwts)
+
+    names
+    factors
+    unique
+
+    Order
+    Finding NAs
+    duplicates
 
 
 
