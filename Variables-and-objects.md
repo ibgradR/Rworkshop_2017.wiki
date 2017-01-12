@@ -107,7 +107,20 @@ Arrays can have more than 2 dimensions.  All this means
 
 ### `[[ ]]`
 
-Double brackets grab that number object in the list.
+Use double brackets for lists the way that you use single brackets for vectors.  You can use
+
+
+
+```R
+# store in a list called "stuff":
+# a vector containing the numbers 1 through 10
+# the word "second"
+# the data frame iris
+
+
+
+
+```
 
 ## Scripting best practices
 
