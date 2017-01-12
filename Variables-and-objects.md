@@ -56,7 +56,23 @@ You can manipulate variables.
 
 ### Vectors
 
-Vectors store data in a row.  
+Vectors are one-dimensional lists - just a line of values (each one called an element). You can create vectors using the concatenate function c().
+
+```R
+> a <- c(3, 6, 15, 20) >a
+[1] 3 6 15 20
+> class(a)
+[1] "numeric"
+```
+You can add new things to vectors.
+```R
+> a <- c(a,"thing") # note, we're using a variable to rewrite itself!
+> a
+[1] "3" "6" "15" "20" "thing"
+> class(a)
+[1] "character"
+```
+Notice that by adding a different type of data (a word instead of another number), you've changed the class of your vector. In other words, R no longer thinks of 3, 6, 15, and 20 as numbers but as text.
 
 c(1,2,3) + c(5,6,7)
 
@@ -97,7 +113,18 @@ Lists are collections of objects.  These objects can be anything.  The point of 
 
 ### `[ ]`
 
-Vectors are 1-dimensional - you need one piece of information (index) to locate an element.
+Vectors are 1-dimensional - you need one piece of information (index) to locate an element.  You can build a vector with the function `c()`.
+
+```R
+# build a vector called ten storing the values 1 through 10
+ten <- c(1,2,3,4,5,6,7,8,9,10)
+
+# another way to do this is
+ten <- c(1:10) ## this is a little shortcut to 
+
+# return the sixth value stored in the vector
+ten[6]
+```
 
 ### `[ , ]`, `[ , , ]` and beyond
 
