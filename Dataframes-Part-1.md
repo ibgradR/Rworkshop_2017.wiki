@@ -22,8 +22,7 @@ To see all available dataframes (from base and installed packages):
 
 ### Loading a dataframe from a file
 
-Typically you'll want to load dataframes into R from other sources, like data entry spreadsheets or databases.
-read.table
+Typically you'll want to load dataframes into R from other sources, like data entry spreadsheets or databases. You can use `read.table` or `read.csv' to create a dataframe from a file containing a table.  You can use `read.table` to read in a csv file, but you have to specify that you file uses comma separators (sep=","). If your data contains character strings with spaces (e.g. "Grafton Ridge"), this can sometimes cause errors - it's simplest to save this type of table in a comma-delimited rather than tab-delimited form.  It is absolutely critical that your variable names contain no spaces!
 read.csv
 txt csv other file types
 headers
@@ -31,22 +30,22 @@ strings default to factors
 
 ### Creating a dataframe from scratch
 
-vec <- c(1,2,3,4,5,6,7,8,9)
-mat <- matrix(vec, nrow=3)
+    vec <- c(1,2,3,4,5,6,7,8,9)
+    mat <- matrix(vec, nrow=3)
 
 Notice the matrix was filled by columns.  This is R's default convention.  We can also fill by row:
 
-mat <- matrix(vec, byrow=T, nrow=3)
+    mat <- matrix(vec, byrow=T, nrow=3)
 
-dat <- as.data.frame(mat)
+    dat <- as.data.frame(mat)
 
-colors <- c("red", "yellow", "blue", "green")
-weights <- c(1.2, 3.4, 5.6, 7.8)
-yummy <- c(TRUE, FALSE, FALSE, TRUE)
+    colors <- c("red", "yellow", "blue", "green")
+    weights <- c(1.2, 3.4, 5.6, 7.8)
+    yummy <- c(TRUE, FALSE, FALSE, TRUE)
 
-jellybeans <- data.frame(colors,weights,yummy)
+    jellybeans <- data.frame(colors,weights,yummy)
 
-Rows and columns can be added to an existing dataframe using rbind and cbind.  
+Rows and columns can be added to an existing dataframe using `rbind` and `cbind`.  
 
 You can also merge two dataframes that share entries into a single dataframe.
 
@@ -76,23 +75,29 @@ Once you've loaded or created a dataframe, you'll want to take a look at it.  Yo
 ## Indexing and naming vectors within dataframes
 Dataframes are objects and should be assigned names according to the naming conventions we previously dicussed.  Each location in a dataframe is referred to as a cell or element.  Indexing is a very powerful tool used to call one or more elements from a vector, matrix, or dataframe.  In a dataframe, rows and columns can be referred to by number.  So in the dataframe practice, the index practice[3,4] would call the element in the 3rd row and 4th column.  By convention, when a subscript is left blank, it means 'all,' so practice[,4] would refer to all the rows in column 4, while practice[3,] would refer to all the columns in row 3.  Sequences and logical operators can also be used in indices.  
 
-naming rows/columns
+Rows and columns can also be assigned names.
+
     rownames(dat) <- c("first", "second", "third")
     colnames(dat) <- c("col1", "col2", "col3")
     dimnames(dat) <- list(c("f","s","t"), c("f","s","t"))
 
+The function `attach` allows variables in a dataframe to be called directly by name.  Unfortunately, use of this function can cause serious problems if variable names are duplicated in multiple dataframes.  It is good to know what `attach` does, you'll likely run across it, but avoid using it in your own work.  If you really want to use `attach` you MUST scrupulously `detach` the dataframe when you are finished with it.
 
-attach, with, $
+Instead, use the `$` operator to refer to variables within dataframes.  For example `jellybeans$colors` will refer to the variable `colors` in the dataframe `jellybeans'.
+
+Many functions also have an argument 'data=' which allows you to specify the dataframe to be used with the function.  We'll see some excellent examples of this in the statistics section on day 3.  You can also use embed your function inside the function `with`.
+
+with, $
 
 ### Negative Indexing
 One cool feature of indices in R is that negative indices can be used to remove elements from vectors and rows or columns from matrices and dataframes.
 
-z <- c(3,4,5,6,7)
-z[3]
-z[-3]
-y <- z[-3]
+    z <- c(3,4,5,6,7)
+    z[3]
+    z[-3]
+    y <- z[-3]
 
-datmin <- dat[-1,] # Remove the first row.
+    datmin <- dat[-1,] # Remove the first row.
 
 
 # Subsetting
