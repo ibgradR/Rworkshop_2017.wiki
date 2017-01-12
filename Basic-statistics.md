@@ -59,7 +59,7 @@ We could then perform a chi-square test to see if our two variables are independ
 
 This function returns a chi-square value, degrees of freedom (in this test: df = (# rows - 1) x (# columns - 1)), and a p-value.  This p-value tells us that if the null hypothesis is true the probability of obtaining these frequencies is 0.006.
 
-The null hypothesis could be tested using a G-test or Fisher's exact test.  There are also methods to analyze contingency tables with >2 response or explanatory variables.
+The same null hypothesis could be tested using a G-test or Fisher's exact test.  There are also methods to analyze contingency tables with >2 response or explanatory variable categories.
 
 ## T.test
 Say we are concerned with whether there is a difference between two or more sample means. For example, one can measure the heights of students in Berkeley, and ask if there is a significant difference in heights between males and females. In this case, the response variable (height) would be continuous, while the explanatory variable (gender) would be categorical.
