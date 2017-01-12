@@ -2,7 +2,7 @@
 
 ## What is a dataframe?
 
-Dataframes are two-dimensional objects used to store data.  Matrices are also 2D but can only store a single data type (usually numeric).  Dataframes are more flexible and can store multiple data types (numeric, character, logical, etc).  
+Dataframes are two-dimensional objects used to store data in rows and columns.  Matrices are also 2D but can only store a single data type (usually numeric).  Dataframes are more flexible and can store multiple data types (numeric, character, logical, etc).  Rows are observations; columns are variables.
 
 
 
@@ -18,6 +18,9 @@ To see all available dataframes (from base and installed packages):
 
     data(package = .packages(all.available = T))
 
+You can use a help query to find documentation for built-in packages:
+
+    ?iris
 
 
 ### Loading a dataframe from a file
