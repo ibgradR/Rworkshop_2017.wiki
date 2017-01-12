@@ -1,14 +1,53 @@
-# Dataframe Structure
-
-## What is a dataframe?
+# What is a dataframe?
 
 Dataframes are two-dimensional objects used to store data in rows and columns.  Matrices are also 2D but can only store a single data type (usually numeric).  Dataframes are more flexible and can store multiple data types (numeric, character, logical, etc).  Rows are observations; columns are variables.
 
 
+# Where do dataframes come from?
+Dataframes are one of the object types that you will work with most frequently.  They will typically come from one of three sources:
 
-## Where do dataframes come from?
+1. Created by you in a script from scratch, from other dataframes, or from other object types
 
-### Dataframes from the built-in datasets package
+2. Loaded from file (.txt or .csv typically)
+
+3. Built-in datasets from base R or packages
+
+
+## 1. Creating a dataframe from scratch
+
+You can enter data directly in a script, usually using either `scan()` or concatenate `c()`.  Vectors can be stitched together into dataframes using `data.frame()`, `rbind`, or `cbind`.  Matrices and some other object types can be coerced in dataframes using `as.data.frame()`.
+
+    > vec1 <- scan()   # scan opens a vector which can then be filled one entry at a time
+    > 4 3 2 1          # the default separator is whitespace
+    >                  # Enter 2 blank lines to end scanning
+    >
+
+    > vec2 <- c(1,2,3,4,5,6,7,8,9)
+
+    > mat1 <- matrix(vec1, nrow=2)  # Notice the matrix was filled by columns.  This is R's default convention. 
+
+    > mat2 <- matrix(vec2, byrow=T, nrow=3)  # We can also fill matrices by rows.
+
+    > dat <- as.data.frame(mat)  # Matrices can be coerced into dataframes.
+
+    > colors <- c("red", "yellow", "blue", "green")
+    > weights <- c(1.2, 3.4, 5.6, 7.8)
+    > yummy <- c(TRUE, FALSE, FALSE, TRUE)
+
+    > jellybeans <- data.frame(colors,weights,yummy)  # Vectors can be stitched together into dataframes.
+
+Rows and columns can be added to an existing dataframe using `rbind` and `cbind`.  
+
+You can also merge two dataframes that share entries into a single dataframe.
+
+## 2. Loading a dataframe from a file
+
+Typically you'll want to load dataframes into R from other sources, like data entry spreadsheets or databases. You can use `read.table` or `read.csv' to create a dataframe from a file containing a table.  You can use `read.table` to read in a csv file, but you have to specify that you file uses comma separators (sep=","). If your data contains character strings with spaces (e.g. "Grafton Ridge"), this can sometimes cause errors - it's simplest to save this type of table in a comma-delimited rather than tab-delimited form.  It is absolutely critical that your variable names contain no spaces!
+
+headers
+strings default to factors
+
+## 3. Dataframes from the built-in datasets package or other packages
 
 The built-in package `datasets` contains many dataframes that can be used to try out functions.  Many other packages also come with dataframes.  To see what dataframes are available from `datasets`:
 
@@ -18,43 +57,12 @@ To see all available dataframes (from base and installed packages):
 
     > data(package = .packages(all.available = T))
 
-You can use a help query to find documentation for built-in packages:
+You can use a help query to find documentation for built-in datasets:
 
     > ?iris
 
 
-### Loading a dataframe from a file
-
-Typically you'll want to load dataframes into R from other sources, like data entry spreadsheets or databases. You can use `read.table` or `read.csv' to create a dataframe from a file containing a table.  You can use `read.table` to read in a csv file, but you have to specify that you file uses comma separators (sep=","). If your data contains character strings with spaces (e.g. "Grafton Ridge"), this can sometimes cause errors - it's simplest to save this type of table in a comma-delimited rather than tab-delimited form.  It is absolutely critical that your variable names contain no spaces!
-
-headers
-strings default to factors
-
-### Creating a dataframe from scratch
-
-You can enter data directly in a script, usually using either `scan()` or concatenate `c()`.  Vectors can be stitched together into dataframes using `data.frame()`, `rbind`, or `cbind`.  Matrices and some other object types can be coerced in dataframes using `as.data.frame()`.
-
-    > vec <- c(1,2,3,4,5,6,7,8,9)
-    > mat <- matrix(vec, nrow=3)
-
-Notice the matrix was filled by columns.  This is R's default convention.  We can also fill by row:
-
-    > mat <- matrix(vec, byrow=T, nrow=3)
-
-    > dat <- as.data.frame(mat)
-
-    > colors <- c("red", "yellow", "blue", "green")
-    > weights <- c(1.2, 3.4, 5.6, 7.8)
-    > yummy <- c(TRUE, FALSE, FALSE, TRUE)
-
-    > jellybeans <- data.frame(colors,weights,yummy)
-
-Rows and columns can be added to an existing dataframe using `rbind` and `cbind`.  
-
-You can also merge two dataframes that share entries into a single dataframe.
-
-
-## Checking out your dataframe
+# Checking out your dataframe
 Once you've loaded or created a dataframe, you'll want to take a look at it.  You can print it and look at the whole thing, of course, but often you might be working with datasets that are too large to make this convenient.  Let's take a look at 'chickwts'.
 
     dim(chickwts) # How big is this dataset?  
@@ -76,7 +84,7 @@ Once you've loaded or created a dataframe, you'll want to take a look at it.  Yo
 
 
 
-## Indexing and naming vectors within dataframes
+# Indexing and naming vectors within dataframes
 Dataframes are objects and should be assigned names according to the naming conventions we previously dicussed.  Each location in a dataframe is referred to as a cell or element.  Indexing is a very powerful tool used to call one or more elements from a vector, matrix, or dataframe.  In a dataframe, rows and columns can be referred to by number.  So in the dataframe practice, the index practice[3,4] would call the element in the 3rd row and 4th column.  By convention, when a subscript is left blank, it means 'all,' so practice[,4] would refer to all the rows in column 4, while practice[3,] would refer to all the columns in row 3.  Sequences and logical operators can also be used in indices.  
 
 Rows and columns can also be assigned names.
@@ -92,7 +100,7 @@ Instead, use the `$` operator to refer to variables within dataframes.  For exam
 Many functions also have an argument 'data=' which allows you to specify the dataframe to be used with the function.  We'll see some excellent examples of this in the statistics section on day 3.  You can also use embed your function inside the function `with`.
 
 
-### Negative Indexing
+## Negative Indexing
 One cool feature of indices in R is that negative indices can be used to remove elements from vectors and rows or columns from matrices and dataframes.
 
     > z <- c(3,4,5,6,7)
