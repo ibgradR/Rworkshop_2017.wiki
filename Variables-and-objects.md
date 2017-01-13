@@ -52,7 +52,21 @@ You can manipulate variables.
 
 ## Conditionals
 
+These basically pose a question (ex: is 3 greater than or equal to 10?), to which R lets you know if it’s TRUE or if it’s FALSE (ex: FALSE). These value can essentially be used to turn on and off elements. Common logical operators include:
 
+|-------------+---------------------------------|
+| < less than     | <= less than or equal to |
+| \> greater than | >= greater than or equal to |
+| == equals | != does not equal |
+| \| or | & and |
+
+| Question | Model | Response variable (RV) | Explanatory variable (EV) |
+| --- | --- | --- | --- |
+| Are a categorical EV and categorical RV independent of each other? | chi-square test | Categorical (2 categories) | Categorical (2 categories)
+| Do two categories have different means? | t-test | Continuous | Categorical (2 categories)
+| Do more than two categories have different means? | Analysis of variance (ANOVA) | Continuous | Categorical (>2 categories)
+| What is the relationship between RV and EV? | Linear regression | Continuous | At least 1 continuous RV
+| What is the relationship between RV and EV across different categories? | Analysis of covariance | Continuous | At least 1 continuous and 1 categorical EV
 
 ## Organizing objects
 
