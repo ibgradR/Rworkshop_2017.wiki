@@ -21,6 +21,8 @@ You can enter data directly in a script, usually using either `scan()` or concat
     > 4 3 2 1          # the default separator is whitespace
     >                  # Enter a blank line to end scanning
 
+It's beyond the scope of this section, but `scan()` is a really useful function if you use data that comes in odd or irregular forms, like observations with different numbers of variables or lots of missing entries.
+
     > vec2 <- c(1,2,3,4,5,6,7,8,9)  # It's more common to enter elements in the concatenate function separated by commas.
 
     > mat1 <- matrix(vec1, nrow=2)  # Notice the matrix was filled by columns.  This is R's default convention. 
@@ -53,6 +55,8 @@ Typically you'll want to load dataframes into R from other sources, like data en
 
 headers
 strings default to factors
+
+There are many functions for reading other types of files, such as output from SAS or Stata.  The package `foreign` is a good place to start.
 
 ## 3. Dataframes from the built-in datasets package or other packages
 
