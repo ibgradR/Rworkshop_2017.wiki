@@ -17,43 +17,51 @@ Dataframes are one of the object types that you will work with most frequently. 
 
 You can enter data directly in a script, usually using either `scan()` or concatenate `c()`.  Vectors can be stitched together into dataframes using `data.frame()`, `rbind`, or `cbind`.  Matrices and some other object types can be coerced in dataframes using `as.data.frame()`.
 
-    > vec1 <- scan()   # scan opens a vector which can then be filled one entry at a time
-    > 4 3 2 1          # the default separator is whitespace
-    >                  # Enter a blank line to end scanning
+```R
+> vec1 <- scan()   # scan opens a vector which can then be filled one entry at a time
+> 4 3 2 1          # the default separator is whitespace
+>                  # Enter a blank line to end scanning
+```
 
 It's beyond the scope of this section, but `scan()` is a really useful function if you use data that comes in odd or irregular forms, like observations with different numbers of variables or lots of missing entries.
 
-    > vec2 <- c(1,2,3,4,5,6,7,8,9)  # It's more common to enter elements in the concatenate function separated by commas.
+```R
+> vec2 <- c(1,2,3,4,5,6,7,8,9)  # It's more common to enter elements in the concatenate function separated by commas.
 
-    > mat1 <- matrix(vec1, nrow=2)  # Notice the matrix was filled by columns.  This is R's default convention. 
+> mat1 <- matrix(vec1, nrow=2)  # Notice the matrix was filled by columns.  This is R's default convention. 
 
-    > mat2 <- matrix(vec2, byrow=T, nrow=3)  # We can also fill matrices by rows.
+> mat2 <- matrix(vec2, byrow=T, nrow=3)  # We can also fill matrices by rows.
 
-    > dat <- as.data.frame(mat2)  # Matrices can be coerced into dataframes.
+> dat <- as.data.frame(mat2)  # Matrices can be coerced into dataframes.
 
-    > colors <- c("red", "yellow", "blue", "green")
-    > weights <- c(1.2, 3.4, 5.6, 7.8)
-    > yummy <- c(TRUE, FALSE, FALSE, TRUE)
+> colors <- c("red", "yellow", "blue", "green")
+> weights <- c(1.2, 3.4, 5.6, 7.8)
+> yummy <- c(TRUE, FALSE, FALSE, TRUE)
 
-    > jellybeans <- data.frame(colors, weights, yummy)  # Vectors can be stitched together into dataframes.
+> jellybeans <- data.frame(colors, weights, yummy)  # Vectors can be stitched together into dataframes.
+```
 
 Rows and columns can be added to an existing dataframe using `rbind` and `cbind`.  
 
-    > jelly5 <- c("yellow", 9.1, TRUE)  # We've tried a new jellybean.  It's yellow, heavy, and delicious!
-    > jellybeans <- rbind(jellybeans, jelly5)  # Bind it to the bottom of your dataframe.
+```R
+> jelly5 <- c("yellow", 9.1, TRUE)  # We've tried a new jellybean.  It's yellow, heavy, and delicious!
+> jellybeans <- rbind(jellybeans, jelly5)  # Bind it to the bottom of your dataframe.
 
-    > sticky <- c(FALSE, FALSE, FALSE, TRUE, FALSE)
-    > jellybeans <- cbind(jellybeans, sticky)
+> sticky <- c(FALSE, FALSE, FALSE, TRUE, FALSE)
+> jellybeans <- cbind(jellybeans, sticky)
+```
 
 You can also merge two dataframes that share entries into a single dataframe.
 
-    > flavors <- c("lemon", "cherry", "raspberry", "apple")
-    > jellyflavors <- data.frame(colors, flavors)
+```R
+> flavors <- c("lemon", "cherry", "raspberry", "apple")
+> jellyflavors <- data.frame(colors, flavors)
 
-    > jelly.w.flavors <- merge(jellybeans, jellyflavors)
+> jelly.w.flavors <- merge(jellybeans, jellyflavors)
+```
 
 
-EXERCISE:  Create a dataframe called "apples" that contains the data below:
+**EXERCISE**:  Create a dataframe called "apples" that contains the data below:
 
 | variety | diameter | bruised |
 | --- | --- | --- |
@@ -75,25 +83,27 @@ If the first row of your table contains variable names, use the argument `header
 
 Let's try reading in a dataframe together.  Download the SeedProd.csv and SeedProd.txt files from __ to the directory you plan to work from.
 
-    > setwd("C:/Users/hmkur/Dropbox/Documents/Berkeley/Rworkshop")  # Don't forget to set your working directory!
+```R
+> setwd("C:/Users/hmkur/Dropbox/Documents/Berkeley/Rworkshop")  # Don't forget to set your working directory!
 
-    > seeds <- read.table("SeedProd.txt")
-    > head(seeds)  # take a look at the first few rows
-    # Hmm, doesn't look quite right...
+> seeds <- read.table("SeedProd.txt")
+> head(seeds)  # take a look at the first few rows
+# Hmm, doesn't look quite right...
 
-    > seeds <- read.table("SeedProd.txt", header=T)  # Try again with the header argument.
-    > head(seeds)  # Hurrah!
+> seeds <- read.table("SeedProd.txt", header=T)  # Try again with the header argument.
+> head(seeds)  # Hurrah!
 
-    > seeds <- read.table("SeedProd.csv", header=T)  # Does it work for our comma-separated file?
-    > head(seeds)  # Yikes!
+> seeds <- read.table("SeedProd.csv", header=T)  # Does it work for our comma-separated file?
+> head(seeds)  # Yikes!
 
-    > seeds <- read.table("SeedProd.csv", sep=",", header=T)  # Specify the separator.
-    > head(seeds)  # Much better!
+> seeds <- read.table("SeedProd.csv", sep=",", header=T)  # Specify the separator.
+> head(seeds)  # Much better!
 
-    > seeds <- read.csv("SeedProd.csv")  # Or just read it as a csv!
-    > head(seeds)
+> seeds <- read.csv("SeedProd.csv")  # Or just read it as a csv!
+> head(seeds)
 
-    > class(seeds)
+> class(seeds)
+```
 
 There are many functions for reading other types of files, such as output from SAS or Stata.  The package `foreign` is a good place to start.
 
@@ -102,47 +112,48 @@ There are many functions for reading other types of files, such as output from S
 
 The built-in package `datasets` contains many dataframes that can be used to try out functions.  Many other packages also come with dataframes.  To see what dataframes are available from `datasets`:
 
-    > data()
+```R
+> data()
+```
 
 To see all available dataframes (from base and installed packages):
 
-    > data(package = .packages(all.available = T))
+```R
+> data(package = .packages(all.available = T))
+```
 
 You can use a help query to find documentation for built-in datasets:
 
-    > ?iris
-
-
-# Checking out your dataframe
-Once you've loaded or created a dataframe, you'll want to take a look at it.  You can print it and look at the whole thing, of course, but often you might be working with datasets that are too large to make this convenient.  Let's take a look at 'chickwts'.
-
-    dim(chickwts) # How big is this dataset?  
-    class(chickwts) # What type of object is it?
-    str(chickwts) # What is its structure?
-    attributes(chickwts)
-
-    head(chickwts)
-    tail(chickwts)
-    sample(chickwts)
-
-    names
-    factors
-    unique
-
-    Order
-    Finding NAs
-    duplicates
-
+```R
+> ?iris
+```
 
 
 # Indexing and naming vectors within dataframes
-Dataframes are objects and should be assigned names according to the naming conventions we previously dicussed.  Each location in a dataframe is referred to as a cell or element.  Indexing is a very powerful tool used to call one or more elements from a vector, matrix, or dataframe.  In a dataframe, rows and columns can be referred to by number.  So in the dataframe practice, the index practice[3,4] would call the element in the 3rd row and 4th column.  By convention, when a subscript is left blank, it means 'all,' so practice[,4] would refer to all the rows in column 4, while practice[3,] would refer to all the columns in row 3.  Sequences and logical operators can also be used in indices.  
+
+Dataframes are objects and should be assigned names according to the naming conventions we previously dicussed - avoid underscores and hyphens.  
+
+In a dataframe, rows and columns are numbered.  Each location in a dataframe is called a cell or element and can be referred to by its numbered coordinates, which are called subscripts or indices and are surrounded by square brackets in the format [row#, column#].  So in our dataframe `jellybeans`, the index jellybeans[3,4] would call the element in the 3rd row and 4th column.  
+
+By convention, when a subscript is left blank, it means 'all,' so jellybeans[,4] would refer to all the rows in column 4, while jellybeans[3,] would refer to all the columns in row 3.  Sequences and logical operators can also be used in indices.   
+
+```R
+> jellybeans[3,4]
+> jellybeans[3,]
+> jellybeans[,4]
+
+> jellybeans[yummy==T,]  # all columns in rows that were yummy
+```
+
+EXERCISE:  Use indexing to call a vector of the colors of all jellybeans that weigh greater than 5g.
 
 Rows and columns can also be assigned names.
 
-    > rownames(dat) <- c("first", "second", "third")
-    > colnames(dat) <- c("col1", "col2", "col3")
-    > dimnames(dat) <- list(c("f","s","t"), c("f","s","t"))
+```R
+> rownames(dat) <- c("first", "second", "third")
+> colnames(dat) <- c("col1", "col2", "col3")
+> dimnames(dat) <- list(c("f","s","t"), c("f","s","t"))
+```
 
 The function `attach` allows variables in a dataframe to be called directly by name.  Unfortunately, use of this function can cause serious problems if variable names are duplicated in multiple dataframes.  It is good to know what `attach` does, you'll likely run across it, but avoid using it in your own work.  If you really want to use `attach` you MUST scrupulously `detach` the dataframe when you are finished with it.
 
@@ -154,12 +165,37 @@ Many functions also have an argument 'data=' which allows you to specify the dat
 ## Negative Indexing
 One cool feature of indices in R is that negative indices can be used to remove elements from vectors and rows or columns from matrices and dataframes.
 
-    > z <- c(3,4,5,6,7)
-    > z[3]
-    > z[-3]
-    > y <- z[-3]
+```R
+> z <- c(3,4,5,6,7)
+> z[3]
+> z[-3]
+> y <- z[-3]
 
-    > datmin <- dat[-1,] # Remove the first row.
+> datmin <- dat[-1,] # Remove the first row.
+```
+
+
+# Checking out your dataframe
+Once you've loaded or created a dataframe, you'll want to take a look at it.  You can print it and look at the whole thing, of course, but often you might be working with datasets that are too large to make this convenient.  Let's take a look at 'chickwts'.
+
+```R
+> dim(chickwts)  # How big is this dataset?  
+> class(chickwts)  # What type of object is it?
+> str(chickwts)  # What is its structure?
+> attributes(chickwts)
+> names(chickwts)
+
+> head(chickwts)
+> tail(chickwts)
+> sample(chickwts)
+```
+
+    factor
+    unique
+
+    Order
+    Finding NAs
+    duplicates
 
 
 # Subsetting
