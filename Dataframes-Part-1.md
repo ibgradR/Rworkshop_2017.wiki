@@ -49,14 +49,29 @@ You can also merge two dataframes that share entries into a single dataframe.
 
     > jellyflavors <- c(
 
+
+EXERCISE:  Create a dataframe called "apples" that contains the data below:
+
+| variety | diameter | bruised |
+| --- | --- | --- |
+| mcintosh | 10.2 | FALSE
+| mcintosh | 9.0 | TRUE
+| fuji | 12.2 | TRUE
+| fuji | 12.1 | FALSE
+
+Turn to your neighbor and discuss.  What steps did you take to create this dataframe?  Did you both use the same strategy?  How else could you have approached this task?
+
+
 ## 2. Loading a dataframe from a file
 
-Typically you'll want to load dataframes into R from other sources, like data entry spreadsheets or databases. You can use `read.table` or `read.csv` to create a dataframe from a file containing a table.  You can use `read.table` to read in a csv file, but you have to specify that you file uses comma separators (sep=","). If your data contains character strings with spaces (e.g. "Grafton Ridge"), this can sometimes cause errors - it's simplest to save this type of table in a comma-delimited rather than tab-delimited form.  It is absolutely critical that your variable names contain no spaces!
+Typically you'll want to load dataframes into R from other sources, like data entry spreadsheets or databases. You can use `read.table` or `read.csv` to create a dataframe from a file containing a table.  You can use `read.table` to read in comma- or tab-delimited tables, but it's default is tab-delimited.  
 
-headers
-strings default to factors
+By default `read.table` and `read.csv` will interpret strings as factors.  We'll talk a bit more about what this means and how to make sure your strings were read in properly in "Checking out your dataframe" below.  If your data contains character strings with spaces (e.g. "Grafton Ridge"), this can cause errors. Avoid character strings with spaces if possible or save this type of table in a comma-delimited rather than tab-delimited form.  
+
+If the first row of your table contains variable names, use the argument `headers=TRUE`.  It is absolutely critical that your variable names contain no spaces!
 
 There are many functions for reading other types of files, such as output from SAS or Stata.  The package `foreign` is a good place to start.
+
 
 ## 3. Dataframes from the built-in datasets package or other packages
 
