@@ -39,7 +39,7 @@ It's beyond the scope of this section, but `scan()` is a really useful function 
 
 Rows and columns can be added to an existing dataframe using `rbind` and `cbind`.  
 
-    > jelly5 <- c("purple", 9.1, TRUE)  # We've tried a new jellybean.  It's purple, heavy, and delicious!
+    > jelly5 <- c("yellow", 9.1, TRUE)  # We've tried a new jellybean.  It's yellow, heavy, and delicious!
     > jellybeans <- rbind(jellybeans, jelly5)  # Bind it to the bottom of your dataframe.
 
     > sticky <- c(FALSE, FALSE, FALSE, TRUE, FALSE)
@@ -47,7 +47,10 @@ Rows and columns can be added to an existing dataframe using `rbind` and `cbind`
 
 You can also merge two dataframes that share entries into a single dataframe.
 
-    > jellyflavors <- c(
+    > flavors <- c("lemon", "cherry", "raspberry", "apple")
+    > jellyflavors <- data.frame(colors, flavors)
+
+    > jelly.w.flavors <- merge(jellybeans, jellyflavors)
 
 
 EXERCISE:  Create a dataframe called "apples" that contains the data below:
