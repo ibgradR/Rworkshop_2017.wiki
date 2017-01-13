@@ -73,6 +73,28 @@ By default `read.table` and `read.csv` will interpret strings as factors.  We'll
 
 If the first row of your table contains variable names, use the argument `headers=TRUE`.  It is absolutely critical that your variable names contain no spaces!
 
+Let's try reading in a dataframe together.  Download the SeedProd.csv and SeedProd.txt files from __ to the directory you plan to work from.
+
+    > setwd("C:/Users/hmkur/Dropbox/Documents/Berkeley/Rworkshop")  # Don't forget to set your working directory!
+
+    > seeds <- read.table("SeedProd.txt")
+    > head(seeds)  # take a look at the first few rows
+    # Hmm, doesn't look quite right...
+
+    > seeds <- read.table("SeedProd.txt", header=T)  # Try again with the header argument.
+    > head(seeds)  # Hurrah!
+
+    > seeds <- read.table("SeedProd.csv", header=T)  # Does it work for our comma-separated file?
+    > head(seeds)  # Yikes!
+
+    > seeds <- read.table("SeedProd.csv", sep=",", header=T)  # Specify the separator.
+    > head(seeds)  # Much better!
+
+    > seeds <- read.csv("SeedProd.csv")  # Or just read it as a csv!
+    > head(seeds)
+
+    > class(seeds)
+
 There are many functions for reading other types of files, such as output from SAS or Stata.  The package `foreign` is a good place to start.
 
 
