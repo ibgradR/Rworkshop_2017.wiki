@@ -50,23 +50,21 @@ You can manipulate variables.
 [1] 10
 ```
 
+> Namespace Violations
+
+> Because certain variables in base R already have meaning assigned to them, you need to be careful what you choose as variable names.  If you are unsure, try printing the object first.
+> Examples include: `c`, `T`, `F`, and `NA`.
+
 ## Conditionals
 
 These basically pose a question (ex: is 3 greater than or equal to 10?), to which R lets you know if it’s TRUE or if it’s FALSE (ex: FALSE). These value can essentially be used to turn on and off elements. Common logical operators include:
 
-|-------------+---------------------------------|
-| < less than     | <= less than or equal to |
-| \> greater than | >= greater than or equal to |
-| == equals | != does not equal |
-| \| or | & and |
-
-| Question | Model | Response variable (RV) | Explanatory variable (EV) |
-| --- | --- | --- | --- |
-| Are a categorical EV and categorical RV independent of each other? | chi-square test | Categorical (2 categories) | Categorical (2 categories)
-| Do two categories have different means? | t-test | Continuous | Categorical (2 categories)
-| Do more than two categories have different means? | Analysis of variance (ANOVA) | Continuous | Categorical (>2 categories)
-| What is the relationship between RV and EV? | Linear regression | Continuous | At least 1 continuous RV
-| What is the relationship between RV and EV across different categories? | Analysis of covariance | Continuous | At least 1 continuous and 1 categorical EV
+| Conditional Statements |||
+| --- | --- | --- |
+| < | less than    | <= less than or equal to |
+| \> | greater than | >= greater than or equal to |
+| == | equals       | != does not equal |
+| \| | or          | &  and |
 
 ## Organizing objects
 
@@ -116,13 +114,11 @@ Arrays are matrices in more than 2 dimensions.
 
 ### Data Frames
 
-Data frames are 
+Data frames are matrices where the columns can be different data types (a column of strings and a column of numbers together).
 
 ### Lists
 
 Lists are collections of objects.  These objects can be anything.  The point of a list is that it can store together a bunch of different kinds of objects - strings, data frames, more lists, weird specialized objects like model outputs.  If variables are the named baskets you use to find your objects, lists are the garages that store your variables.
-
-> NAMESPACE VIOLATIONS (c or anything that's already a function, T, F, NA)
 
 ## Indexing
 
