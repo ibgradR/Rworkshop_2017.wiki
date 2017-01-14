@@ -167,7 +167,7 @@ Let's create some simulated data where we know the relationship and introduce so
     > yourdata <- data.frame(y, x) # Create a dataframe with x and y as columns
     > plot(y~x, data = yourdata)
 
-![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/linearRegressionSim.jpeg)
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/source/stats/linearRegressionSim.jpeg)
 
 ### Step 2: Fitting the model to your data
 
@@ -191,7 +191,7 @@ Using the base R plotting function hist(), we can get a histogram of the residua
 
     > hist(residuals(mod1))
 
-![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/linearRegressionResid.jpeg)
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/source/stats/linearRegressionResid.jpeg)
 
 One can use the associated plot method for the model object. This produces four different plots. They basically show if there is any violation of constant variance, or excessively influential observations that may be skewing the model (typically outliers or extreme data points, but not always).
 
@@ -286,6 +286,7 @@ This fits a model of the form y = a + beta<sub>1</sub>x + beta<sub>2</sub>z + be
 
 ## Exercise 3: Interaction terms
 Using the iris dataset, perform a linear regression of `Petal.Length` against `Sepal.Width`, `Sepal.Length` and an interaction between `Sepal.Width` and `Sepal.Length`
+
 1. Perform model diagnostics on this linear regression model. Are any model assumptions violated?
 
 2. Is the interaction term significant?
@@ -304,7 +305,7 @@ The simplest model (top left) would be to assume all three species share the sam
 ```
 
 However, one can also fit models that relax those assumptions, like allowing the three species to have different intercepts but the same slope (top right), or different slopes but the same intercept (bottom left), or even different intercepts and slopes the three species (bottom right; the most sophisticated model).
-![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/ancova.jpeg)
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/source/stats/ancova.jpeg)
 
 To fit a model where there are species-specific intercepts but the same slope. One just has to specify an additive effect of `Species`.
 
@@ -383,6 +384,7 @@ Now, time for the big finale. If we think that the relationship between Sepal.Wi
 
 ## Exercise 3: ANCOVA Practice
 Analyze the final model `ancova3.1`:
+
 1. What are the slopes and intercepts for each species for the relationship between `Sepal.Width` and `Sepal.Length`?
 
 2. Which terms are significant?
