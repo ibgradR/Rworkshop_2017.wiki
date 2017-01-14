@@ -2,7 +2,7 @@
 
 ## What is a variable?
 
-Variables are names you give objects.  Or rather, you *assign* They hold information and, just like variables in formulas (ex: the `x` and `y` in `x = 2*y`), they are nicknames for some to-be-determined value. In R, variable names have no meaning until you assign a value to them and can be recognized as words with no quotation marks around them.
+Variables are the names you assign objects to.  They hold information and, just like variables in formulas (ex: the `x` and `y` in `x = 2*y`), they are nicknames for some to-be-determined value. In R, variable names have no meaning until you assign a value to them and can be recognized as words with no quotation marks around them.
 
 For example, running:
 ```R
@@ -37,6 +37,10 @@ You can manipulate variables.
 
 > Because certain variables in base R already have meaning assigned to them, you need to be careful what you choose as variable names.  If you are unsure, try printing the object first.
 > Examples include: `c`, `T`, `F`, and `NA`.
+
+## What is an object?
+
+> The entities that R creates and manipulates are known as objects. These may be variables, arrays of numbers, character strings, functions, or more general structures built from such components
 
 ## Modes and classes
 
