@@ -1,4 +1,3 @@
-
 ## Data pipelines
 ![](https://upload.wikimedia.org/wikipedia/en/b/b9/MagrittePipe.jpg)
 * Never edit your raw data frame directly; export intermediates or analysis-ready cleaned up data (e.g., `write.csv`, `saveRDS`)
@@ -9,4 +8,3 @@
   * `source` / `code`
   * `results`
   * `figures`
-
