@@ -1,13 +1,16 @@
-[To continue with the basics, you need to know that _functions_ perform actions. Function names can be recognized by the parentheses that follow them.  We will revisit this in the next section, but for now we will make use of a function called `class()`.]
+[To continue with the basics, you need to know that _functions_ perform actions. Function names can be recognized by the parentheses that follow them: `functionName()`.  We will go into much more detail over functions in a little bit.]
 
 ## What is an object?
 
 There are a certain number of _objects_ that R recognizes.  Objects are bits of information with certain properties, you can think of them like data types.
 * *numeric*: numbers, which R can perform arithmetic on among other things
 * *character*: words, always designated by quotation marks
-* *logical*: TRUE, FALSE, and NA, these words have special meaning to R
+* *factor*: categories, which R keeps a sort of lookup table for
+* *logical*: TRUE, FALSE, and NA, these words have special meaning to R and are returned after evaluations of the data
 
-The type of object you are working with affects what functions can be performed on them. `2 + 2` means something to R, but `2 + "2"` does not. You can always use `class()` to discover what type of data you are working with.
+The type of object you are working with affects what functions can be performed on them. `2 + 2` means something to R, but `2 + "2"` does not. You can always use the function `class()` to discover what type of data you are working with.
+
+Two simple functions will help us explore different classes of objects: `is.xxx()` where xxx is a class and `class()`.
 
 Try these functions:
 ```R
@@ -16,6 +19,36 @@ Try these functions:
 > class("two")
 > class(is.numeric("two")) # a function inside of another function!
 ```
+
+### Numeric
+
+As mentioned, R can do calculations with objects that are numeric.
+
+Examples: 2, 5, 100, 3e6, pi
+
+### Character
+
+Example: "cat", "apple", "A sentence or species name or something"
+
+### Factor
+
+R generates a sort of lookup table
+
+### Logical
+
+Anytime you ask 
+Both TRUE and T
+
+**Conditionals**
+
+Conditionals pose a question (ex: is 3 greater than or equal to 10?), to which R lets you know if it’s TRUE or if it’s FALSE (ex: FALSE). These value can essentially be used to turn on and off elements. Common logical operators include:
+
+| Conditional Statements |||
+| --- | --- | --- |
+| < | less than    | <= less than or equal to |
+| \> | greater than | >= greater than or equal to |
+| == | equals       | != does not equal |
+| \| | or          | &  and |
 
 ## What is a variable?
 
@@ -54,17 +87,6 @@ You can manipulate variables.
 
 > Because certain variables in base R already have meaning assigned to them, you need to be careful what you choose as variable names.  If you are unsure, try printing the object first.
 > Examples include: `c`, `T`, `F`, and `NA`.
-
-## Conditionals
-
-These basically pose a question (ex: is 3 greater than or equal to 10?), to which R lets you know if it’s TRUE or if it’s FALSE (ex: FALSE). These value can essentially be used to turn on and off elements. Common logical operators include:
-
-| Conditional Statements |||
-| --- | --- | --- |
-| < | less than    | <= less than or equal to |
-| \> | greater than | >= greater than or equal to |
-| == | equals       | != does not equal |
-| \| | or          | &  and |
 
 ## Organizing objects
 
@@ -159,6 +181,10 @@ Use double brackets for lists the way that you use single brackets for vectors. 
 # return in one line of code the 18th element of that first vector
 
 ```
+
+## Some practice with objects
+
+
 
 ## Scripting best practices
 
