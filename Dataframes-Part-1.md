@@ -26,29 +26,38 @@ You can enter data directly in a script, usually using either `scan()` or concat
 It's beyond the scope of this section, but `scan()` is a really useful function if you use data that comes in odd or irregular forms, like observations with different numbers of variables or lots of missing entries.
 
 ```R
-> vec2 <- c(1,2,3,4,5,6,7,8,9)  # It's more common to enter elements in the concatenate function separated by commas.
+> vec2 <- c(1,2,3,4,5,6,7,8,9)  
+# It's more common to enter elements in the concatenate function separated by commas.
 
-> mat1 <- matrix(vec1, nrow=2)  # Notice the matrix was filled by columns.  This is R's default convention. 
+> mat1 <- matrix(vec1, nrow=2)  
+# Notice the matrix was filled by columns.  This is R's default convention. 
 
-> mat2 <- matrix(vec2, byrow=T, nrow=3)  # We can also fill matrices by rows.
+> mat2 <- matrix(vec2, byrow=T, nrow=3)  
+# We can also fill matrices by rows.
 
-> dat <- as.data.frame(mat2)  # Matrices can be coerced into dataframes.
+> dat <- as.data.frame(mat2)  
+# Matrices can be coerced into dataframes.
 
 > colors <- c("red", "yellow", "blue", "green")
 > weights <- c(1.2, 3.4, 5.6, 7.8)
 > yummy <- c(TRUE, FALSE, FALSE, TRUE)
 
-> jellybeans <- data.frame(colors, weights, yummy)  # Vectors can be stitched together into dataframes.
+> jellybeans <- data.frame(colors, weights, yummy)  
+# Vectors can be stitched together into dataframes.
 ```
 
 Rows and columns can be added to an existing dataframe using `rbind` and `cbind`.  
 
 ```R
-> jelly5 <- c("yellow", 9.1, TRUE)  # We've tried a new jellybean.  It's yellow, heavy, and delicious!
-> jellybeans <- rbind(jellybeans, jelly5)  # Bind it to the bottom of your dataframe.
+> jelly5 <- c("yellow", 9.1, TRUE)  
+# We've tried a new jellybean.  It's yellow, heavy, and delicious!
+
+> jellybeans <- rbind(jellybeans, jelly5)  
+# Bind it to the bottom of your dataframe.
 
 > sticky <- c(FALSE, FALSE, FALSE, TRUE, FALSE)
 > jellybeans <- cbind(jellybeans, sticky)
+# Bind our new variable sticky to the dataframe.
 ```
 
 You can also merge two dataframes that share entries into a single dataframe.
@@ -59,6 +68,7 @@ You can also merge two dataframes that share entries into a single dataframe.
 
 > jelly.w.flavors <- merge(jellybeans, jellyflavors)
 ```
+
 
 
 **EXERCISE**:  Create a dataframe called "apples" that contains the data below:
@@ -81,22 +91,26 @@ By default `read.table` and `read.csv` will interpret strings as factors.  We'll
 
 If the first row of your table contains variable names, use the argument `headers=TRUE`.  It is absolutely critical that your variable names contain no spaces!
 
-Let's try reading in a dataframe together.  Download the SeedProd.csv and SeedProd.txt files from __ to the directory you plan to work from.
+Let's try reading in a dataframe together.  Download the SeedProd.csv and SeedProd.txt files from the workshop code tab to the directory you plan to work from.
 
 ```R
-> setwd("C:/Users/hmkur/Dropbox/Documents/Berkeley/Rworkshop")  # Don't forget to set your working directory!
+> setwd("C:/Users/hmkur/Dropbox/Documents/Berkeley/Rworkshop")  
+# Don't forget to set your working directory!
 
 > seeds <- read.table("SeedProd.txt")
 > head(seeds)  # take a look at the first few rows
 # Hmm, doesn't look quite right...
 
-> seeds <- read.table("SeedProd.txt", header=T)  # Try again with the header argument.
+> seeds <- read.table("SeedProd.txt", header=T)  
+# Try again with the header argument.
 > head(seeds)  # Hurrah!
 
-> seeds <- read.table("SeedProd.csv", header=T)  # Does it work for our comma-separated file?
+> seeds <- read.table("SeedProd.csv", header=T)  
+# Does it work for our comma-separated file?
 > head(seeds)  # Yikes!
 
-> seeds <- read.table("SeedProd.csv", sep=",", header=T)  # Specify the separator.
+> seeds <- read.table("SeedProd.csv", sep=",", header=T)  
+# Specify the separator.
 > head(seeds)  # Much better!
 
 > seeds <- read.csv("SeedProd.csv")  # Or just read it as a csv!
@@ -133,9 +147,9 @@ You can use a help query to find documentation for built-in datasets:
 
 Dataframes are objects and should be assigned names according to the naming conventions we previously dicussed - avoid underscores and hyphens.  
 
-In a dataframe, rows and columns are numbered.  Each location in a dataframe is called a cell or element and can be referred to by its numbered coordinates, which are called subscripts or indices and are surrounded by square brackets in the format [row#, column#].  So in our dataframe `jellybeans`, the index jellybeans[3,4] would call the element in the 3rd row and 4th column.  
+In a dataframe, rows and columns are numbered.  Each location in a dataframe is called a cell or element and can be referred to by its numbered coordinates, which are called subscripts or indices and are surrounded by square brackets in the format [row#, column#].  So in our dataframe `jellybeans`, the index `jellybeans[3,4]` would call the element in the 3rd row and 4th column.  
 
-By convention, when a subscript is left blank, it means 'all,' so jellybeans[,4] would refer to all the rows in column 4, while jellybeans[3,] would refer to all the columns in row 3.  Sequences and logical operators can also be used in indices.   
+By convention, when a subscript is left blank, it means 'all,' so `jellybeans[,4]` would refer to all the rows in column 4, while `jellybeans[3,]` would refer to all the columns in row 3.  Sequences and logical operators can also be used in indices.   
 
 ```R
 > jellybeans[3,4]
@@ -145,7 +159,9 @@ By convention, when a subscript is left blank, it means 'all,' so jellybeans[,4]
 > jellybeans[yummy==T,]  # all columns in rows that were yummy
 ```
 
-EXERCISE:  Use indexing to call a vector of the colors of all jellybeans that weigh greater than 5g.
+
+**EXERCISE**:  Use indexing to call a vector of the colors of all jellybeans that weigh greater than 5g.
+
 
 Rows and columns can also be assigned names.
 
@@ -161,6 +177,12 @@ Instead, use the `$` operator to refer to variables within dataframes.  For exam
 
 Many functions also have an argument 'data=' which allows you to specify the dataframe to be used with the function.  We'll see some excellent examples of this in the statistics section on day 3.  You can also use embed your function inside the function `with`.
 
+```R
+> mean(jellybeans$weights)
+> mean(jellybeans[,2])
+> with(jellybeans, mean(weights))
+### all return the same answer
+```
 
 ## Negative Indexing
 One cool feature of indices in R is that negative indices can be used to remove elements from vectors and rows or columns from matrices and dataframes.
@@ -181,17 +203,23 @@ Once you've loaded or created a dataframe, you'll want to take a look at it.  Yo
 ```R
 > dim(chickwts)  # How big is this dataset?  
 > class(chickwts)  # What type of object is it?
+
 > str(chickwts)  # What is its structure?
 > attributes(chickwts)
+# Based on what we've learned about the $ operator,
+# what do you think 'weight' and 'feed' are?
+
 > names(chickwts)
 
 > head(chickwts)
 > tail(chickwts)
-> sample(chickwts)
+> chickwts[sample(72,10),]
+
+> levels(chickwts$feed)
+> unique(chickwts$feed)
+> range(chickwts$weight)
 ```
 
-    factor
-    unique
 
     Order
     Finding NAs
