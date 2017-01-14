@@ -142,8 +142,7 @@ Now we can execute a loop to calculate the mean value of dd's column 2 for each 
 + if(L > 0){    #if there is actually data for our subset, then we can calculate various things (below)
 + avg = mean(dat[,2])
 + stdev = sd(dat[,2])
-+ rang = max(dat[,2])-min(dat[,2])
-+ df = rbind(df,c(i,avg,stdev,rang)) #in each iteration of the loop, we add a new row with the values of avg, stdev, rang that were calculated for this value of i.
++ df = rbind(df,c(i,avg,stdev)) #in each iteration of the loop, we add a new row with the values of avg, stdev, rang that were calculated for this value of i.
 + }
 + else{next} #if there are no data where column 1 is equal to i, then we skip ("next") to the next value of i in the loop
 + }
