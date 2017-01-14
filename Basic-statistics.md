@@ -143,11 +143,12 @@ From the second output, we can also see that the estimated means in the summary 
 ## Exercise 1: ANOVA Practice
 Using the iris dataset, answer the following questions:
 (Hint: to load the iris dataset, type `> data(iris)`. You will have to inspect the dataset before applying your model.)
+
 1. Do species of iris statistically significantly differ in their petal length? 
 
 2. By only interpreting the model object, what are the estimated mean petal lengths for each species?
 
-3. What is the p-value, and describe what this p-value means in the context of the F-statistic and the null hypothesis of this analysis.
+3. What is the F-statistic and p-value?
 
 ## Linear regression
 Linear regressions are useful if you are looking for a linear relationship between two continuous variables. Here, we outline the steps (from fitting a model to evaluating it) and how to do it in R.
@@ -230,7 +231,8 @@ The `summary` print out also provides the significance for the relationship (p <
 
 ## Exercise 2: Linear regression
 Using the iris dataset, perform a linear regression of `Petal.Length` and `Sepal.Width`
-1. Plot `Petal.Length` against `Sepal.Width` (bonus: do it in ggplot, and colour values from each species a different colour)
+
+1. Plot `Petal.Length` against `Sepal.Width` (bonus: do it in ggplot, and colour each species a different colour)
 
 2. Perform model diagnostics on this linear regression. Are any model assumptions violated?
 
