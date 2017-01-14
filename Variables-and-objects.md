@@ -150,6 +150,8 @@ Vectors are one-dimensional collection of objects - just a line of values (each 
 [1] 3 6 15 20
 > class(a)
 [1] "numeric"
+> a*3
+[1] 9 18 45 60
 ```
 You can add new things to vectors.
 ```R
@@ -158,19 +160,10 @@ You can add new things to vectors.
 [1] "3" "6" "15" "20" "thing"
 > class(a)
 [1] "character"
+> a*3
+Error in a * 3 : non-numeric argument to binary operator
 ```
 Notice that by adding a different type of data (a string instead of another numeric), you've changed the class of your vector. In other words, R no longer thinks of 3, 6, 15, and 20 as numbers but as text.
-
-```R
-someNumbers <- c(3, 6, 15, 20)
-someNumbers + 4.5
-someNumbers*3 
-
-someNumbersPlus <- c(a,"seven")
-someNumbersPlus
-someNumbersPlus*3  
-# Received this error --- Error in someNumbersPlus * 3 : non-numeric argument to binary operator
-```
 
 ### Matrices
 
