@@ -229,15 +229,16 @@ Use double brackets for lists the way that you use single brackets for vectors.
 ### Exercise:
 ```R
 # the following creates a list called "stuff", containing:
-#   the word "first"
 #   a vector containing numbers 66 through 101
+#   the word "second"
 #   the data frame stored in mtcars that is built into R
 
 stuff <- list(c(66:101),"second",mtcars)
 
 # 1) what is the 18th element of the numeric vector?
 
-# 2) return a vector of TRUE and FALSE corresponding to which numbers in the numeric vector are less than 70 and greater than 80
+# 2) return a vector of TRUE and FALSE corresponding to which numbers
+#    in the numeric vector are less than 70 and greater than 80
 
 ```
 
