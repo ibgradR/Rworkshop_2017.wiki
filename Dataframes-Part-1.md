@@ -159,11 +159,11 @@ By convention, when a subscript is left blank, it means 'all,' so `jellybeans[,4
 > jellybeans[3,]
 > jellybeans[,4]
 
-> jellybeans[yummy==T,]  # all columns in rows that were yummy
+
 ```
 
 
-**EXERCISE**:  Use indexing to call a vector of the colors of all jellybeans that weigh greater than 5g.
+**EXERCISE**:  Use indexing to call columns 3 and 4 of rows 1 through 3.
 
 
 Rows and columns can also be assigned names.
@@ -240,7 +240,7 @@ Once you've loaded or created a dataframe, you'll want to take a look at it.  Yo
 Sometimes you may encounter missing values in dataframes.  These are abbreviated NA and they can be a real pain.  Sometimes they might represent values that simply were not collected or calculated and sometimes they might represent errors in data reading, coercing, or calculation.  An example:
 
 ```R
-> jelly6 <-c("purple", 12.3, FALSE)
+> jelly6 <-c("purple", 12.3, FALSE, FALSE)
 > new.beans <- rbind(jellybeans, jelly6)
 # What happened here? 
 
@@ -248,7 +248,14 @@ Sometimes you may encounter missing values in dataframes.  These are abbreviated
 > class(new.beans)
 > class(jellybeans$colors)
 > class(new.beans$colors)
+
+> class(jellybeans$weights)
+> class(new.beans$weights)
+
 > na.omit(new.beans)
+
+> new.beans <- na.omit(new.beans)
+
 ```
 
 
@@ -258,9 +265,9 @@ Frequently you will find yourself wanting to perform operations on parts of data
 For example, returning to our example dataframe jellybeans, we may want to create a new dataframe that contains only those rows of jellybean which are yummy.  We could do this in a few different ways:
 
 ```R
-> yummybeans <- jellybeans[yummy==T,]
-> yummybeans <- jellybeans[-which(yummy==F),]
-> yummybeans <- subset(jellybeans, yummy==T)
+> yummybeans <- jellybeans[jellybeans$yummy==T,]
+> yummybeans <- jellybeans[-which(jellybeans$yummy==F),]
+> yummybeans <- subset(jellybeans, jellybeans$yummy==T)
 ```
 
 But what if we want to do something a little more complicated? Like pull out all the entries in `chickwts` that match a list of feed types.
