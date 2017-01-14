@@ -1,6 +1,7 @@
 
 ## Data pipelines
-### Tip 1: Never edit your raw data frame directly
+![](https://upload.wikimedia.org/wikipedia/en/b/b9/MagrittePipe.jpg)
+### Tip 1: Never edit your raw data frame directly; export intermediates or analysis-ready cleaned up data
 * Try to create separate variables (with meaningful variable names) for intermediate data frames
 * You should also save these intermediates with `write.csv` or `saveRDS`
 
@@ -13,7 +14,7 @@
 * For example, if you find yourself performing the same lines of code on different data frames, it might be easier to incorporate that code into a function (see tomorrow)
 
 ## Organizing your data files
-So what does one do with all those intermediate analytical products? It turns out that one can 
+So what does one do with all those intermediate analytical products? 
 
 At the start of my project folders, I tend to have sevr
 
