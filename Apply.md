@@ -42,7 +42,6 @@ It turns out that these functions are so useful that functions have been written
 If you would like to apply an operation / function on different levels of a factor, `tapply` would be the right apply for you.
 
 ```R
-
 > floralmeans.tapply <- tapply(X = iris$Petal.Length, INDEX = iris$Species, FUN = mean)
 > floralmeans.tapply
     setosa versicolor  virginica 
@@ -59,7 +58,9 @@ This is a multivariate version of `apply`, which allows you to iterate across mu
 ## lapply (Apply a Function over a List or Vector)
 
 ```R
-lapply(X = 1:4, FUN = function(x){x +3})
+lapply(X = 1:4, FUN = function(x){x +3}) 
 ```
 
+### Exercise X:
+Create a 
 
