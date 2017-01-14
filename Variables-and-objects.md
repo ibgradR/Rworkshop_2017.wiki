@@ -136,7 +136,7 @@ grape == "red"
 grape == "red" | grape == 2
 ```
 
-## Data structure
+## Data structures
 
 ![](http://image.slidesharecdn.com/3-r-tutorial-data-structure-151030161143-lva1-app6892/95/3-r-tutorial-data-structure-2-638.jpg?cb=1446222296)
 
@@ -196,6 +196,8 @@ Lists are collections of objects.  These objects can be anything.  The point of 
 
 ## Indexing
 
+The function `str()` is great for exploring the structure and dimensions of your variables.
+
 ### `[ ]`
 
 Vectors are 1-dimensional - you need one piece of information (index) to locate an element.  You can build a vector with the function `c()`.
@@ -223,12 +225,12 @@ Use double brackets for lists the way that you use single brackets for vectors.
 
 ### Exercise:
 ```R
-# store in a list called "stuff":
-#   a vector containing the numbers 66 through 101
-#   the word "second"
+# the following creates a list called "stuff", containing:
+#   the word "first"
+#   a vector containing numbers 66 through 101
 #   the data frame stored in mtcars that is built into R
-mtcars
 
+stuff <- list(c(66:101),"second",mtcars)
 
 # 1) what is the 18th element of the numeric vector?
 
