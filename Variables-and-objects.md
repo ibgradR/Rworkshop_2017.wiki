@@ -117,12 +117,13 @@ Anytime you ask R to evaluate something, you will get a `TRUE` or `FALSE` back. 
 
 Logical operators pose a question (e.g. is 3 greater than or equal to 10?).  R lets you know if the statement is TRUE or if it’s FALSE. Common logical operators include:
 
-|| Common Logical Operators |||
-| --- | --- | --- | --- |
-| < | less than    | <= | less than or equal to |
-| \> | greater than | >= | greater than or equal to |
-| == | equals       | != | does not equal |
-| \| | or          | & | and |
+Common Logical Operators
+<table>
+<tr><td><</td><td>less than</td><td><=</td><td>less than or equal to</td></tr>
+<tr><td>></td><td>greater than</td><td>>=</td><td>greater than or equal to</td></tr>
+<tr><td>==</td><td>equals</td><td>!=</td><td>does not equal</td></tr>
+<tr><td>|</td><td>or</td><td>&</td><td>and</td></tr>
+</table>
 
 Before you run the following, what is each line asking?  What do you expect the output to be?
 
