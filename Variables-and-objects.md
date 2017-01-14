@@ -78,7 +78,7 @@ univ<-c(0,0,1,0,0,0,1,0,1,0,1,1,1,1,0,0,1,1,1,0)
 is.factor(univ)
 is.numeric(univ)
 
-univFactor<-factor(schtyp, labels = c("private", "public"))
+univFactor <- factor(univ, labels = c("private", "public"))
 
 is.factor(univFactor)
 
