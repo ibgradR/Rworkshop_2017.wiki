@@ -5,8 +5,8 @@
 * Try to create separate variables (with meaningful variable names) for intermediate data frames
 * You should also save these intermediates with `write.csv` or `saveRDS`
 * Given above, it might be useful to organize your files into subfolders:
-  * raw / data
-  * source / code
-  * results
-  * figures
+  * `raw` / `data`
+  * `source` / `code`
+  * `results`
+  * `figures`
 
