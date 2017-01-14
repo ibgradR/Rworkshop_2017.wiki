@@ -39,11 +39,27 @@ Sepal.Length  Sepal.Width Petal.Length  Petal.Width
 It turns out that these functions are so useful that functions have been written for the exact same functionality that are equivalent to `apply`. `colSums` and `rowSums` are such functions that use `apply` to perform sums along columns and rows respectively.
 
 ## tapply
+If you would like to apply an operation / function on different levels of a factor, `tapply` would be the right apply for you.
 
+```R
+
+> floralmeans.tapply <- tapply(X = iris$Petal.Length, INDEX = iris$Species, FUN = mean)
+> floralmeans.tapply
+    setosa versicolor  virginica 
+     1.462      4.260      5.552 
+```
 
 ## mapply
+This is a multivariate version of `apply`, which allows you to iterate across multiple 
+
+```R
+> mapply(rep, 1:4, 4:1)
+```
+
+## lapply (Apply a Function over a List or Vector)
+
+```R
+lapply(X = 1:4, FUN = function(x){x +3})
+```
 
 
-## lapply
-
-* For a nice tutorial on regression. See here. (http://www.statmethods.net/stats/regression.html)
