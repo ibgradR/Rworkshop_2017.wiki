@@ -194,9 +194,6 @@ Use double brackets for lists the way that you use single brackets for vectors. 
 
 ```
 
-## Some practice with objects
-
-
 
 ## Scripting best practices
 
