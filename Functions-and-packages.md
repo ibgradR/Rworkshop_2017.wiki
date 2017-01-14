@@ -164,7 +164,7 @@ setwd("/Users/KeithBG/R_Functions")
 
 ### Workspace
 
-Your workspace is the collection of all the variables you've defined.  You can see what those are in R Studio's "Environment" window.
+Your workspace is the collection of all the variables you've defined.  You can easily see what those are in R Studio's "Environment" window.  You have the option to save all your variables using `save.image()` or specific objects using `save()`.
 
 
 ### Exercise
