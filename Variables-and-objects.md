@@ -111,12 +111,11 @@ Anytime you ask R to evaluate something, .  You also use this to define argument
 
 Logical operators pose a question (ex: is 3 greater than or equal to 10?).  R lets you know if the statement is TRUE or if it’s FALSE (ex: FALSE). These value can essentially be used to turn on and off elements. Common logical operators include:
 
-| Conditional Statements |||
-| --- | --- | --- |
-| < | less than    | <= less than or equal to |
-| \> | greater than | >= greater than or equal to |
-| == | equals       | != does not equal |
-| \| | or          | &  and |
+| --- | --- | --- | --- |
+| < | less than    | <= | less than or equal to |
+| \> | greater than | >= | greater than or equal to |
+| == | equals       | != | does not equal |
+| \| | or          | & | and |
 
 ## Organizing objects
 
