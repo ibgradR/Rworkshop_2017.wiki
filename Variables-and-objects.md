@@ -124,6 +124,8 @@ Logical operators pose a question (e.g. is 3 greater than or equal to 10?).  R l
 | == | equals       | != | does not equal |
 | \| | or          | & | and |
 
+Before you run the following, what is each asking?  What do you expect returned to you?
+
 ```R
 grape > 2
 
