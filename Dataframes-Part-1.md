@@ -18,9 +18,12 @@ Dataframes are one of the object types that you will work with most frequently. 
 You can enter data directly in a script, usually using either `scan()` or concatenate `c()`.  Vectors can be stitched together into dataframes using `data.frame()`, `rbind`, or `cbind`.  Matrices and some other object types can be coerced in dataframes using `as.data.frame()`.
 
 ```R
-> vec1 <- scan()   # scan opens a vector which can then be filled one entry at a time
-> 4 3 2 1          # the default separator is whitespace
->                  # Enter a blank line to end scanning
+# scan opens a vector which can then be filled one entry at a time
+# the default separator is whitespace
+> vec1 <- scan()   
+> 4 3 2 1          
+> 
+# Enter a blank line to end scanning                 
 ```
 
 It's beyond the scope of this section, but `scan()` is a really useful function if you use data that comes in odd or irregular forms, like observations with different numbers of variables or lots of missing entries.
