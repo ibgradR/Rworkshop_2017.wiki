@@ -40,15 +40,15 @@ You can manipulate variables.
 
 ## Modes and classes
 
-There are a certain number of types of data that R recognizes.  These modes capture Objects are bits of information with certain properties (so, types of data).  Modes:
+There are a certain number of types of data that R recognizes.  These modes capture the fundamental properties of an object.  Common modes:
 * *numeric*: numbers, which R can perform arithmetic on among other things
 * *character*: words, always designated by quotation marks
 * *factor*: categories, which R keeps a sort of lookup table for
 * *logical*: TRUE, FALSE, and NA, these words have special meaning to R and are returned after evaluations of the data
 
-The type of object you are working with affects what functions can be performed on them. `2 + 2` means something to R, but `2 + "2"` does not. You can always use the function `class()` to discover what type of data you are working with.
-
 In the simplest cases, an object's mode is also its class.  Other classes can exist however, like `phylo` which is a phylogenetic tree, which add additional properties on top of the mode.  For now we will stick with the simplest cases and so explore class properties.
+
+The type of object you are working with affects what functions can be performed on them. `2 + 2` means something to R, but `2 + "2"` does not. You can always use the function `class()` to discover what type of data you are working with.
 
 Two simple functions will help us explore different classes of objects: `is.xxx()` where xxx is a class and `class()`.
 
