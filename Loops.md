@@ -82,6 +82,28 @@ The function `while` will execute code in sequential order based on whether a va
 ```
 The loop ends once `i` is greater than 30. 
 
+#if else
+A useful function within loops is the `if else` function. Within an `if` function we can specify a logical operator, and then give instructions for what to do when the statements evaluate to TRUE.
+```R
+> a = 10
+> if(a<=10){print("hooray")}
+[1] "hooray"
+```
+If the statement evaluates to TRUE and we have not specified instructions for what to do (i.e. we have not included an `else` statement), we will not get anything returned. With an `else` statement, we can specify what R should do in the situation where are statement evaluates to FALSE.
+```R
+> a = 20
+> if(a<=10){print("hooray")}else{"booooo"}
+[1] "booooo"
+```
+It is also possible to nest if else functions within other if else functions.
+```R
+> a = 2
+> if(a <= 10){if(a > 3){print("intermediate")}else{print("small")}
++ } else{print("large")}
+[1] "small"
+```
+
+
 #Repeat
 Similar to `while()` the `repeat` function repeats a set of instructions until a criterion is met.
 For example:
@@ -130,3 +152,24 @@ You can plot your new dataframe
 ```R
 > plot(df[,1:2],xlab="a",ylab="Mean")
 ```
+
+#Additional example of nested loops with if else that build data frame
+Let's imagine we have some creature that is in an arena, moving about randomly. We can simulate the distance that creature moves over time, varying parameters that control how random the movement is, etc. 
+```R
+> df1 = data.frame() #set up empty data frame 1
+> > for(d.max in 1:100){ #start loop, where each iteration of the loop will change our step length (d.max) from up to 100 units
++ + x = 0; y = 0 #enter the initial starting position of the creature in its area (0,0 is the center)
++ df2 = data.frame() # set up data frame 2 - this will be where we are simulating each "excursion" of the creature
++ for(t in 1:1000){ # start our nested loop, simulating time as our creature moves about (time steps 1 to 1000)
++ df2 = rbind(df2,c(t,x,y)) #in each iteration of our nested loop, we will log the time t, and the position (x,y) of the creature
++ x = x + runif(1,-d.max,d.max) #after logging position, we use the runif() function to determine a random movement in the x direction. The first argument says we want 1 random number whose maximum range is determined by our step length (d.max)
++ y = y + runif(1,-d.max,d.max) #runif() function to determinre random movement in the y direction
++ + }
++ plot(df2[,2:3],type="l") #we plot the trajectory of our organism after its exercusion
++ dist.end = sqrt(x^2+y^2) #we calculate the final distance of our creature with x and y referencing the last value they were given from our nested loop
++ if(dist.end <= 1000){fate = 0}else{fate = 1} #use if else to see if our creature was able to move more than 1000 units from the origin. If it moved less than 1000 units, it is "dead" and if it moves more than 1000, it survives. We assign it the corresponding 0 or 1
++ df1 = rbind(df1,c(d.max,dist.end,fate)) #after each iteration of our primary loop, we log the results in data frame 1
++ }
+> plot(df1[,1:2],col=as.factor(df1[,3]),xlab="Step length",ylab="Final distance")#plot the results of data frame, color coded for whether or not the creature "escaped" or "survived"
+```
+Try varying the lengths of each of the loops to get a sense for the speed of running nested loops of different lengths. Also attempt calculating new metrics for each of the creature's excursions and incorporate them into the data frames
