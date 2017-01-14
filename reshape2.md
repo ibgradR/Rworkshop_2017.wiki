@@ -14,6 +14,10 @@ library(reshape2)
 
 ![](https://www.r-statistics.com/wp-content/uploads/2012/01/reshaping-data-using-melt-and-cast.png)
 
+## `melt()`: going from wide to long format data
+
+## `dcast()`: going from long to wide format data
+
 ### Exercise
 
 Using the `co2` dataset (Mauna Loa Atmospheric CO2 Concentration):
