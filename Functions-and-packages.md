@@ -100,7 +100,7 @@ or
 > help(log)
 ```
 
-Likewise, the ability to read help files you come across online and understand community contributed advice is important.  This is the language
+Likewise, the ability to read help files you come across online and understand community contributed advice is important.  This is why we are emphasizing learning some terminology (so when someone tells you your code is missing an argument, you'll know what that means!).
 
 ### "log{base}"
 In the upper-left hand corner, you see a function name followed by a word in squiggly brackets.  That word is the **package** that the function is bundled into.  So if you're Googling around and come across the help file for a function you really want to use, you know where to find it.
@@ -123,10 +123,10 @@ log(10,3)
 log(10,x=3)
 ```
 
-* Defaults.  Notice that some arguments are set ("=") in the definition of the function.  This is the default for that argument.  If you do not set it otherwise, R uses that value.
+* Defaults.  Notice that some arguments are set ("=") in the definition of the function.  This is the default for that argument.  If you do not redefine it when you run your function, R uses that value.
 
 ### Details
-It could be the publication the function is based off of.
+This section often includes more detailed description of the function's purpose, equations it uses, what each option for an argument means, occasionally opinions.
 
 ### Value
 The output of the function is its _value_.
@@ -139,17 +139,19 @@ Examples are great.  If you still are unsure how to use a function, run through 
 People who have coded for years still Google everything all the time.  Even little simple things.  Community-driven resources, like StackOverflow, are your friends.
 
 
-> Exercise:
-> Make a variable `every.other` such that when I run
+### Exercise:
+Using `seq()`, make a variable `every.other` such that when I run
 
     > every.other
 
-> it returns:
+it returns:
 
     "1.1" "1.6" "2.1" "2.6" "3.1" "3.6" "4.1" "4.6" "apple"
 
 
-## Workspace and working directory
+## Working directory and workspace
+
+### Working directory
 When importing or exporting data into R, it needs to know where to find files on your computer, this is called the working directory. Any thing that you want to import/export outside your working directory needs the entire pathway specified, or you need to change the working directory first.
 
 ```R
@@ -157,9 +159,16 @@ When importing or exporting data into R, it needs to know where to find files on
 getwd()
 
 # To create a new working directory
-setwd(/Users/KeithBG/R_Functions)
+setwd("/Users/KeithBG/R_Functions")
 ```
 
-Save workspace
+### Workspace
+
+Your workspace is the collection of all the variables you've defined.  You can see what those are in R Studio's "Environment" window.
 
 
+### Exercise
+
+1. Make a folder somewhere on your computer for this workshop.
+
+2. Set that folder as your working directory.
