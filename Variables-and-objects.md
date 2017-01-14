@@ -220,7 +220,8 @@ Use double brackets for lists the way that you use single brackets for vectors.
 # store in a list called "stuff":
 #   a vector containing the numbers 66 through 101
 #   the word "second"
-#   the data frame iris
+#   the data frame stored in mtcars that is built into R
+mtcars
 
 
 # 1) what is the 18th element of the numeric vector?
