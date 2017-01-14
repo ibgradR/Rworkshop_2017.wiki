@@ -66,11 +66,26 @@ Examples: 2, 5, 100, 3e6, pi
 
 ### Character
 
+A string of text, identifiable with the quotation marks.  This is pretty barebones - there isn't a lot that R can do automatically with characters - but great if you need to take words apart and put words together again.
+
 Example: "cat", "apple", "A sentence or species name or something"
+
+```R
+grape <- "2"
+grape*4
+
+class(grape)
+
+grapeNumber <- as.numeric(grape)
+
+class(grape)
+
+grape*4
+```
 
 ### Factor
 
-At face value, factors look like strings.  However, because R generates a sort of lookup table.  You can define an order to the categories.  You can quickly rename a category and have it propagate through your data.
+At face value, factors look like strings.  However, R treats factors like categories, generating a sort of lookup table.  You can define an order to the categories.  You can quickly rename a category and have it propagate through your data.
 
 ```R
 univ<-c(0,0,1,0,0,0,1,0,1,0,1,1,1,1,0,0,1,1,1,0)
