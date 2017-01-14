@@ -18,12 +18,12 @@ Let's first create a matrix
 Say that I want to find the means for each column, I could write a `for` loop to iterate across the columns 1 to 4 and run a function on its iteration (in this case, `mean`)
 
 ```R
-> floralmean <- rep(NA, 4)
+> neoMatrixMeans <- rep(NA, 4)
 > for(i in 1:4){
->     floralmean[i] <- mean(iris[,i])
+>     neoMatrixMeans[i] <- mean(neoMatrix[,i])
 > }
-> floralmean
-5.843333 3.057333 3.758000 1.199333
+> neoMatrixMeans
+    7 8 9 10
 ```
 However, one can write this in an `apply` function. Here, all you need to provide is an argument `MARGIN=` which specifies the dimension along which `apply` will work. In this case, `MARGIN = 2` tells `apply` to implement the function (whereas `MARGIN=1` works for rows).
 
