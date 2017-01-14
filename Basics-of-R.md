@@ -37,7 +37,7 @@ There are two ways to run lines of script you've written: using the "run" button
 
 > Your biggest collaborator is you six months ago, and you no longer answer emails.
 
-You will learn the hard way that you can never annotate your code enough.  No matter how much you think you will remember what you did in your code, you will never remember it as well as you did the moment you wrote it - so save yourself some time and leave comments to yourself and others who might be running your code.
+You will learn the hard way that you can never annotate your code enough.  No matter how much you think you will remember what you wrote, you will never remember it as well as you did the moment you wrote it - so save yourself some time and leave comments that make it easier for you and others to reproduce your work.
 
 You can add comments using the `#` symbol.  R does not run anything in a line that comes after at least one pound symbol.
 
