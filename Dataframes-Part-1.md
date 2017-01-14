@@ -91,29 +91,29 @@ By default `read.table` and `read.csv` will interpret strings as factors.  We'll
 
 If the first row of your table contains variable names, use the argument `headers=TRUE`.  It is absolutely critical that your variable names contain no spaces!
 
-Let's try reading in a dataframe together.  Download the SeedProd.csv and SeedProd.txt files from the workshop code tab to the directory you plan to work from.
+Let's try reading in a dataframe together.  Download the seed_production.csv and seed_production.txt files from the workshop code tab to the directory you plan to work from.
 
 ```R
 > setwd("C:/Users/hmkur/Dropbox/Documents/Berkeley/Rworkshop")  
 # Don't forget to set your working directory!
 
-> seeds <- read.table("SeedProd.txt")
+> seeds <- read.table("seed_production.txt")
 > head(seeds)  # take a look at the first few rows
 # Hmm, doesn't look quite right...
 
-> seeds <- read.table("SeedProd.txt", header=T)  
+> seeds <- read.table("seed_production.txt", header=T)  
 # Try again with the header argument.
 > head(seeds)  # Hurrah!
 
-> seeds <- read.table("SeedProd.csv", header=T)  
+> seeds <- read.table("seed_production.csv", header=T)  
 # Does it work for our comma-separated file?
 > head(seeds)  # Yikes!
 
-> seeds <- read.table("SeedProd.csv", sep=",", header=T)  
+> seeds <- read.table("seed_production.csv", sep=",", header=T)  
 # Specify the separator.
 > head(seeds)  # Much better!
 
-> seeds <- read.csv("SeedProd.csv")  # Or just read it as a csv!
+> seeds <- read.csv("seed_production.csv")  # Or just read it as a csv!
 > head(seeds)
 
 > class(seeds)
@@ -173,7 +173,7 @@ Rows and columns can also be assigned names.
 
 The function `attach` allows variables in a dataframe to be called directly by name.  Unfortunately, use of this function can cause serious problems if variable names are duplicated in multiple dataframes.  It is good to know what `attach` does, you'll likely run across it, but avoid using it in your own work.  If you really want to use `attach` you MUST scrupulously `detach` the dataframe when you are finished with it.
 
-Instead, use the `$` operator to refer to variables within dataframes.  For example `jellybeans$colors` will refer to the variable `colors` in the dataframe `jellybeans'.
+Instead, use the `$` operator to refer to variables within dataframes.  For example `jellybeans$colors` will refer to the variable `colors` in the dataframe `jellybeans`.
 
 Many functions also have an argument 'data=' which allows you to specify the dataframe to be used with the function.  We'll see some excellent examples of this in the statistics section on day 3.  You can also use embed your function inside the function `with`.
 
@@ -183,6 +183,13 @@ Many functions also have an argument 'data=' which allows you to specify the dat
 > with(jellybeans, mean(weights))
 ### all return the same answer
 ```
+
+**EXERCISE**:  
+
+1. Find the median of all values of the variable `Length` in the dataframe `seeds`.  HINT:  We haven't learned how to find a maximum yet!  You may need to search for a help file!
+
+2. Find the mean of all entries in the variable `Length` (dataframe `seeds`) are greater than 20.  HINT
+
 
 ## Negative Indexing
 One cool feature of indices in R is that negative indices can be used to remove elements from vectors and rows or columns from matrices and dataframes.
@@ -218,12 +225,28 @@ Once you've loaded or created a dataframe, you'll want to take a look at it.  Yo
 > levels(chickwts$feed)
 > unique(chickwts$feed)
 > range(chickwts$weight)
+
+> chickwts[order(chickwts$weight),]
+> chickwts[rev(order(chickwts$weight)),]
+> chickwts[order(chickwts$feed,chickwts$weight),]
 ```
 
 
-    Order
-    Finding NAs
-    duplicates
+### NAs
+
+Sometimes you may encounter missing values in dataframes.  These are abbreviated NA and they can be a real pain.  Sometimes they might represent values that simply were not collected or calculated and sometimes they might represent errors in data reading, coercing, or calculation.  An example:
+
+```R
+> jelly6 <-c("purple", 12.3, FALSE)
+> new.beans <- rbind(jellybeans, jelly6)
+# What happened here? 
+
+> new.beans
+> class(new.beans)
+> class(jellybeans$colors)
+> class(new.beans$colors)
+> na.omit(new.beans)
+```
 
 
 # Subsetting
@@ -234,4 +257,9 @@ For example, returning to our example dataframe jellybeans, we may want to creat
     > yummybeans <- subset(jellybeans, yummy==T)
 
 
+
+```R
+> plot(women$height,women$weight)
+> plot(chickwts$feed,chickwts$weight)
+```
 
