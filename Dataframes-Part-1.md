@@ -252,9 +252,21 @@ Sometimes you may encounter missing values in dataframes.  These are abbreviated
 # Subsetting
 Frequently you will find yourself wanting to perform operations on parts of dataframes rather than the whole thing.  There are several functions for subsetting, including `subset`, `which`, `match`, and `%in%`.
 
-For example, returning to our example dataframe jellybeans, we may want to create a new dataframe that contains only those rows of jellybean which are yummy.
+For example, returning to our example dataframe jellybeans, we may want to create a new dataframe that contains only those rows of jellybean which are yummy.  We could do this in a few different ways:
 
-    > yummybeans <- subset(jellybeans, yummy==T)
+```R
+> yummybeans <- jellybeans[yummy==T,]
+> yummybeans <- jellybeans[-which(yummy==F),]
+> yummybeans <- subset(jellybeans, yummy==T)
+```
+
+But what if we want to do something a little more complicated? Like pull out all the entries in `chickwts` that match a list of feed types.
+
+```R
+> good.feed <- c("soybean","sunflower")
+> chickwts[which(chickwts$feed %in% good.feed),]
+```
+
 
 
 
