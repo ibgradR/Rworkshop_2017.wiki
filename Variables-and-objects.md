@@ -120,6 +120,17 @@ Logical operators pose a question (ex: is 3 greater than or equal to 10?).  R le
 | == | equals       | != | does not equal |
 | \| | or          | & | and |
 
+```R
+grape > 2
+
+grape >= 2
+
+grape == "red"
+
+grape == "red" | grape == 2
+
+``
+
 ## Organizing objects
 
 ![](http://image.slidesharecdn.com/3-r-tutorial-data-structure-151030161143-lva1-app6892/95/3-r-tutorial-data-structure-2-638.jpg?cb=1446222296)
