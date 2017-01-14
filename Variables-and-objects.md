@@ -78,11 +78,12 @@ Example: "cat", "apple", "A sentence or species name or something"
 ```R
 class(grape)
 
-grapeChar <- as.character(grape)
+grapeChar <- as.character(grape) # convert grape the number into grapeChar the string
 
-class(grape)
+grapeChar
+class(grapeChar)
 
-grape*10
+grapeChar*10
 ```
 
 ### Factor
