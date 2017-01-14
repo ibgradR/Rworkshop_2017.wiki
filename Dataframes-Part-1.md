@@ -234,6 +234,10 @@ Once you've loaded or created a dataframe, you'll want to take a look at it.  Yo
 > chickwts[order(chickwts$feed,chickwts$weight),]
 ```
 
+**EXERCISE**: Take a few minutes to explore our dataset `seeds`.  How many variables does it contain?  What data types are each variable?  
+
+Sort the dataframe `seeds` from the most seeds to the least seeds.  In the sorted data choose a sample of any 5 values of the variable `Length`.
+
 
 ### NAs
 
@@ -277,7 +281,11 @@ But what if we want to do something a little more complicated? Like pull out all
 > chickwts[which(chickwts$feed %in% good.feed),]
 ```
 
+**EXERCISE**: 
 
+1. Assign a variable `
+
+2. 
 
 
 ```R
