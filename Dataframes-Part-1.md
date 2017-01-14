@@ -283,13 +283,30 @@ But what if we want to do something a little more complicated? Like pull out all
 
 **EXERCISE**: 
 
-1. Assign a variable `
+1. Assign to the variable `length20seeds100` the subset of rows in the dataframe `seeds` for which `Chaparral` is greater than 15 and `Seeds` is less than 100.
 
-2. 
+2. Assign to the variable `infl2010` a vector of all `InflNo` values from 2010.  Assign to the variable `infl2011` a vector of all `InflNo` values from 2011.  Use `%in%` to find the subset of `infl2010` values that were also recorded in 2011.
 
+
+
+Most of tomorrow will be spent on graphics and visualization, but to cap off what we've learned about dataframes, let's try out the function `plot()`.
 
 ```R
 > plot(women$height,women$weight)
+
+# What happens when you reverse the order of the arguments?
+
 > plot(chickwts$feed,chickwts$weight)
+
+# What happens when you reverse the order of these arguments?  Why?
 ```
+
+
+**EXERCISE**
+
+1. Using the dataframe `seeds` make a scatterplot with `InflNo` on the x-axis and `Seeds` on the y-axis for the subset of data collected in 2011.
+
+2. Using the dataframe `chickwts` make a boxplot with `feed` on the x-axis and `weight` on the y-axis with only the feeds linseed, soybean, and sunflower.
+
+
 
