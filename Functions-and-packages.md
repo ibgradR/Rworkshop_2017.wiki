@@ -129,7 +129,7 @@ log(10,x=3)
 This section often includes more detailed description of the function's purpose, equations it uses, what each option for an argument means, occasionally opinions.
 
 ### Value
-The output of the function is its _value_.
+The output of the function is its _value_.  This bit of documentation should tell you what type of object is returned.
 
 ### Examples
 Examples are great.  If you still are unsure how to use a function, run through the examples on the help page.  You can also automatically run the examples for a function using `example(`_functionName_`)`
