@@ -64,6 +64,11 @@ As we saw with `grape`, R can do calculations with objects that are numeric.
 
 Examples: 2, 5, 100, 3e6, pi
 
+```R
+grape # this should still be the number 2
+grape*10
+```
+
 ### Character
 
 A string of text, identifiable with the quotation marks.  This is pretty barebones - there isn't a lot that R can do automatically with characters - but great if you need to take words apart and put words together again.
@@ -71,16 +76,13 @@ A string of text, identifiable with the quotation marks.  This is pretty barebon
 Example: "cat", "apple", "A sentence or species name or something"
 
 ```R
-grape <- "2"
-grape*4
+class(grape)
+
+grapeChar <- as.character(grape)
 
 class(grape)
 
-grapeNumber <- as.numeric(grape)
-
-class(grape)
-
-grape*4
+grape*10
 ```
 
 ### Factor
