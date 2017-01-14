@@ -2,7 +2,7 @@
 
 ## What is a variable?
 
-Variables are names you give objects.  They hold information and, just like variables in formulas (ex: the `x` and `y` in `x = 2*y`), they are nicknames for some to-be-determined value. In R, variable names have no meaning until you assign a value to them and can be recognized as words with no quotation marks around them.
+Variables are names you give objects.  Or rather, you *assign* They hold information and, just like variables in formulas (ex: the `x` and `y` in `x = 2*y`), they are nicknames for some to-be-determined value. In R, variable names have no meaning until you assign a value to them and can be recognized as words with no quotation marks around them.
 
 For example, running:
 ```R
@@ -38,15 +38,17 @@ You can manipulate variables.
 > Because certain variables in base R already have meaning assigned to them, you need to be careful what you choose as variable names.  If you are unsure, try printing the object first.
 > Examples include: `c`, `T`, `F`, and `NA`.
 
-## What is an object?
+## Modes and classes
 
-There are a certain number of _objects_ that R recognizes.  Objects are bits of information with certain properties (so, types of data).
+There are a certain number of types of data that R recognizes.  These modes capture Objects are bits of information with certain properties (so, types of data).  Modes:
 * *numeric*: numbers, which R can perform arithmetic on among other things
 * *character*: words, always designated by quotation marks
 * *factor*: categories, which R keeps a sort of lookup table for
 * *logical*: TRUE, FALSE, and NA, these words have special meaning to R and are returned after evaluations of the data
 
 The type of object you are working with affects what functions can be performed on them. `2 + 2` means something to R, but `2 + "2"` does not. You can always use the function `class()` to discover what type of data you are working with.
+
+In the simplest cases, an object's mode is also its class.  Other classes can exist however, like `phylo` which is a phylogenetic tree, which add additional properties on top of the mode.  For now we will stick with the simplest cases and so explore class properties.
 
 Two simple functions will help us explore different classes of objects: `is.xxx()` where xxx is a class and `class()`.
 
@@ -78,7 +80,7 @@ Example: "cat", "apple", "A sentence or species name or something"
 ```R
 class(grape)
 
-grapeChar <- as.character(grape) # convert grape the number into grapeChar the string
+grapeChar <- as.character(grape) # coerce grape the number into a string which we'll store in grapeChar
 
 grapeChar
 class(grapeChar)
@@ -103,7 +105,7 @@ is.factor(univFactor)
 univFactor
 ```
 
-Turn to the person next to you.  What do you think `factor()` is doing?  How would you interpret the `univFactor`?
+Turn to the person next to you.  What do you think `factor()` is actually doing step-by-step?  How would you interpret `univFactor`?
 
 ### Logical
 
@@ -111,9 +113,9 @@ Anytime you ask R to evaluate something, .  You also use this to define argument
 
 **Logical Operators**
 
-Logical operators pose a question (ex: is 3 greater than or equal to 10?).  R lets you know if the statement is TRUE or if it’s FALSE (ex: FALSE). These value can essentially be used to turn on and off elements. Common logical operators include:
+Logical operators pose a question (ex: is 3 greater than or equal to 10?).  R lets you know if the statement is TRUE or if it’s FALSE. Common logical operators include:
 
-|| Logical Operators |||
+|| Common Logical Operators |||
 | --- | --- | --- | --- |
 | < | less than    | <= | less than or equal to |
 | \> | greater than | >= | greater than or equal to |
@@ -128,16 +130,15 @@ grape >= 2
 grape == "red"
 
 grape == "red" | grape == 2
+```
 
-``
-
-## Organizing objects
+## Data structure
 
 ![](http://image.slidesharecdn.com/3-r-tutorial-data-structure-151030161143-lva1-app6892/95/3-r-tutorial-data-structure-2-638.jpg?cb=1446222296)
 
 ### Vectors
 
-Vectors are one-dimensional lists - just a line of values (each one called an element). You can create vectors using the concatenate function `c()`.
+Vectors are one-dimensional collection of objects - just a line of values (each one called an element). You can create vectors using the concatenate function `c()`.
 
 ```R
 > a <- c(3, 6, 15, 20)
