@@ -33,14 +33,11 @@ You can manipulate variables.
 [1] 10
 ```
 
-> Namespace Violations
-
-> Because certain variables in base R already have meaning assigned to them, you need to be careful what you choose as variable names.  If you are unsure, try printing the object first.
-> Examples include: `c`, `T`, `F`, and `NA`.
+**Namespace Violations** Because certain variables in base R already have meaning assigned to them, you need to be careful what you choose as variable names.  If you are unsure, try printing the object first.  Examples include: `c`, `T`, `F`, and `NA`.
 
 ## What is an object?
 
-> The entities that R creates and manipulates are known as objects. These may be variables, arrays of numbers, character strings, functions, or more general structures built from such components
+> The entities that R creates and manipulates are known as objects. These may be variables, arrays of numbers, character strings, functions, or more general structures built from such components.
 
 ## Modes and classes
 
@@ -97,6 +94,7 @@ grapeChar*10
 At face value, factors look like strings.  However, R treats factors like categories, generating a sort of lookup table.  You can define an order to the categories.  You can quickly rename a category and have it propagate through your data.
 
 ```R
+# say we have coded up the public/private status of five universities as 1s and 0s
 univ <- c(0,0,1,0,1)
 
 is.factor(univ)
@@ -109,15 +107,15 @@ is.factor(univFactor)
 univFactor
 ```
 
-Turn to the person next to you.  What do you think `factor()` is actually doing step-by-step?  How would you interpret `univFactor`?
+Turn to the person next to you.  How is `factor()` deciding what categories our five universities are?  What happens if you coerce `univFactor` back to numeric?
 
 ### Logical
 
-Anytime you ask R to evaluate something, .  You also use this to define arguments in functions, which we 
+Anytime you ask R to evaluate something, .  You also use this to define arguments in functions, which we will come back to in the next session.
 
 **Logical Operators**
 
-Logical operators pose a question (ex: is 3 greater than or equal to 10?).  R lets you know if the statement is TRUE or if it’s FALSE. Common logical operators include:
+Logical operators pose a question (e.g. is 3 greater than or equal to 10?).  R lets you know if the statement is TRUE or if it’s FALSE. Common logical operators include:
 
 || Common Logical Operators |||
 | --- | --- | --- | --- |
@@ -159,19 +157,17 @@ You can add new things to vectors.
 > class(a)
 [1] "character"
 ```
-Notice that by adding a different type of data (a word instead of another number), you've changed the class of your vector. In other words, R no longer thinks of 3, 6, 15, and 20 as numbers but as text.
+Notice that by adding a different type of data (a string instead of another numeric), you've changed the class of your vector. In other words, R no longer thinks of 3, 6, 15, and 20 as numbers but as text.
 
 ```R
-> a <- c(3, 6, 15, 20)
-> a + 4.5
-[1]  7.5 10.5 19.5 24.5
-> a*3 
-[1]  9 18 45 60
-> b <- c(a,"seven")
-> b
-[1] "3"     "6"     "15"    "20"    "seven"
-> b*3  
-Error in b * 3 : non-numeric argument to binary operator
+someNumbers <- c(3, 6, 15, 20)
+someNumbers + 4.5
+someNumbers*3 
+
+someNumbersPlus <- c(a,"seven")
+someNumbersPlus
+someNumbersPlus*3  
+# Received this error --- Error in someNumbersPlus * 3 : non-numeric argument to binary operator
 ```
 
 ### Matrices
