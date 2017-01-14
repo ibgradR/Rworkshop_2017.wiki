@@ -76,7 +76,7 @@ grape*10
 
 A string of text, identifiable with the quotation marks.  This is pretty barebones - there isn't a lot that R can do automatically with characters - but great if you need to take words apart and put words together again.
 
-Example: "cat", "apple", "A sentence or species name or something"
+Example: "cat", "apple", "A sentence or something", "U.arctos"
 
 ```R
 class(grape)
