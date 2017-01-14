@@ -153,6 +153,13 @@ Vectors are one-dimensional collection of objects - just a line of values (each 
 > a*3
 [1] 9 18 45 60
 ```
+
+Actions you take on vectors (like multiplying by 3) happen recursively - each element is effected in sequence.
+
+```R
+a > 5
+```
+
 You can add new things to vectors.
 ```R
 > a <- c(a,"thing") # note, we're using a variable to rewrite itself!
@@ -200,16 +207,15 @@ ten[6]
 
 ### `[ , ]`, `[ , , ]` and beyond
 
-Matrices are 2-dimensional - you need two piece of information (what row and what column) to locate an element.  Every row is a vector.  Every column is a vector.
+Matrices are 2-dimensional - you need two pieces of information (what row and what column) to locate an element.  Every row is a vector.  Every column is a vector.
 
-Arrays can have more than 2 dimensions.  All this means
+Arrays can have more than 2 dimensions.
 
 ### `[[ ]]`
 
-Use double brackets for lists the way that you use single brackets for vectors.  You can use
+Use double brackets for lists the way that you use single brackets for vectors.
 
-
-
+### Exercise:
 ```R
 # store in a list called "stuff":
 #   a vector containing the numbers 66 through 101
@@ -217,7 +223,9 @@ Use double brackets for lists the way that you use single brackets for vectors. 
 #   the data frame iris
 
 
-# return in one line of code the 18th element of that first vector
+# what is the 18th element of the numeric vector?
+
+# return a vector of TRUE and FALSE
 
 ```
 
