@@ -198,7 +198,7 @@ One can use the associated plot method for the model object. This produces four 
     > par(mfrow = c(2,2)) # Create a panel with 2 rows and 2 columns
     > plot(mod1)
 
-![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/linearRegressionDiagnostic.jpeg)
+![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/source/stats/linearRegressionDiagnostic.jpeg)
 
 ### Step 4: Reading the summary output
 
