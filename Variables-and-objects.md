@@ -210,8 +210,10 @@ ten <- c(1,2,3,4,5,6,7,8,9,10)
 # another way to do this is
 ten <- c(1:10) ## this is a little shortcut to generate a sequence of numbers
 
-# return the sixth value stored in the vector
+# return the 6th value stored in the vector "ten"
 ten[6]
+
+# try: return both the 8th and 9th values stored in the vector "ten"
 ```
 
 ### `[ , ]`, `[ , , ]` and beyond
