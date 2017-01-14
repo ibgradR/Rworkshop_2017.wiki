@@ -44,8 +44,8 @@ You can manipulate variables.
 There are a certain number of types of data that R recognizes.  These modes capture the fundamental properties of an object.  Common modes:
 * *numeric*: numbers, which R can perform arithmetic on among other things
 * *character*: words, always designated by quotation marks
-* *factor*: categories, which R keeps a sort of lookup table for
-* *logical*: TRUE, FALSE, and NA, these words have special meaning to R and are returned after evaluations of the data
+* *factor*: categories, which R keeps a lookup table for
+* *logical*: `TRUE`, `FALSE`, and `NA`, these words have special meaning to R and are returned after evaluations of the data
 
 In the simplest cases, an object's mode is also its class.  Other classes can exist however, like `phylo` which is a phylogenetic tree, which add additional properties on top of the mode.  For now we will stick with the simplest cases and so explore class properties.
 
@@ -107,11 +107,11 @@ is.factor(univFactor)
 univFactor
 ```
 
-Turn to the person next to you.  How is `factor()` deciding what categories our five universities are?  What happens if you coerce `univFactor` back to numeric?
+Turn to the person next to you to discuss what each line above is doing.  How is `factor()` deciding what categories our five universities are?  What happens if you coerce `univFactor` back to numeric?
 
 ### Logical
 
-Anytime you ask R to evaluate something, .  You also use this to define arguments in functions, which we will come back to in the next session.
+Anytime you ask R to evaluate something, you will get a `TRUE` or `FALSE` back.  You also use this to define arguments in functions, which we will come back to in the next session.  Similarly, `NA` (for "not available") represents missing numbers.
 
 **Logical Operators**
 
@@ -124,7 +124,7 @@ Logical operators pose a question (e.g. is 3 greater than or equal to 10?).  R l
 | == | equals       | != | does not equal |
 | \| | or          | & | and |
 
-Before you run the following, what is each asking?  What do you expect returned to you?
+Before you run the following, what is each line asking?  What do you expect the output to be?
 
 ```R
 grape > 2
@@ -183,6 +183,12 @@ Arrays are matrices in more than 2 dimensions.
 ### Data Frames
 
 Data frames are matrices where the columns can be different data types (a column of strings and a column of numbers together).
+
+```R
+# a few examples data frames that come with base R
+iris
+mtcars
+```
 
 ### Lists
 
