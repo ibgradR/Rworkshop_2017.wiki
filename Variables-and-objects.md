@@ -223,9 +223,9 @@ Use double brackets for lists the way that you use single brackets for vectors.
 #   the data frame iris
 
 
-# what is the 18th element of the numeric vector?
+# 1) what is the 18th element of the numeric vector?
 
-# return a vector of TRUE and FALSE
+# 2) return a vector of TRUE and FALSE corresponding to which numbers in the numeric vector are less than 70 and greater than 80
 
 ```
 
