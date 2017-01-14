@@ -114,7 +114,7 @@ Notice there are more functions there than just the one we looked up (`log()`). 
 ### Arguments
 Lists arguments, what format/data type they should each be.
 
-* Ordering. R picks up the arguments in order. If you are giving a function its arguments out of order or skipping certain arguments, you need to tell it what argument you're filling in.
+* **Ordering**. R picks up the arguments in order. If you are giving a function its arguments out of order or skipping certain arguments, you need to tell it what argument you're filling in.
 
 ```R
 log(x=3,base=10)
@@ -123,7 +123,7 @@ log(10,3)
 log(10,x=3)
 ```
 
-* Defaults.  Notice that some arguments are set ("=") in the definition of the function.  This is the default for that argument.  If you do not redefine it when you run your function, R uses that value.
+* **Defaults**.  Notice that some arguments are set ("=") in the definition of the function.  This is the default for that argument.  If you do not redefine it when you run your function, R uses that value.
 
 ### Details
 This section often includes more detailed description of the function's purpose, equations it uses, what each option for an argument means, occasionally opinions.
@@ -158,13 +158,13 @@ When importing or exporting data into R, it needs to know where to find files on
 # To print your current working directory
 getwd()
 
-# To create a new working directory
-setwd("/Users/KeithBG/R_Functions")
+# To change your working directory
+setwd("/Users/Lucy/RWorkshop2017")
 ```
 
 ### Workspace
 
-Your workspace is the collection of all the variables you've defined.  You can easily see what those are in R Studio's "Environment" window.  You have the option to save all your variables using `save.image()` or specific objects using `save()`.
+Your workspace is the collection of all the variables you've defined.  You can easily see what those are in R Studio's "Environment" window.  You have the option to save all your variables using `save.image()` or specific objects using `save()`.  Remember, unless you tell it otherwise, anything you save will go into your current working directory.
 
 
 ### Exercise
