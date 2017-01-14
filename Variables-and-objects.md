@@ -103,6 +103,8 @@ is.factor(univFactor)
 univFactor
 ```
 
+Turn to the person next to you.  What do you think `factor()` is doing?  How would you interpret the `univFactor`?
+
 ### Logical
 
 Anytime you ask R to evaluate something, .  You also use this to define arguments in functions, which we 
