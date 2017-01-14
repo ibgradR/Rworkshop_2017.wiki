@@ -91,7 +91,7 @@ grapeChar*10
 At face value, factors look like strings.  However, R treats factors like categories, generating a sort of lookup table.  You can define an order to the categories.  You can quickly rename a category and have it propagate through your data.
 
 ```R
-univ<-c(0,0,1,0,0,0,1,0,1,0,1,1,1,1,0,0,1,1,1,0)
+univ <- c(0,0,1,0,1)
 
 is.factor(univ)
 is.numeric(univ)
