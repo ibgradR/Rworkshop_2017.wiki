@@ -38,6 +38,9 @@ Sepal.Length  Sepal.Width Petal.Length  Petal.Width
 
 It turns out that these functions are so useful that functions have been written for the exact same functionality that are equivalent to `apply`. `colSums` and `rowSums` are such functions that use `apply` to perform sums along columns and rows respectively.
 
+### Exercise 1 
+
+
 ## tapply
 If you would like to apply an operation / function on different levels of a factor, `tapply` would be the right apply for you.
 
@@ -56,11 +59,25 @@ This is a multivariate version of `apply`, which allows you to iterate across mu
 ```
 
 ## lapply (Apply a Function over a List or Vector)
+lapply is the most similar to a for loop, as it allows you to apply a function over a vector or list you supply.
 
 ```R
 lapply(X = 1:4, FUN = function(x){x +3}) 
+
+lapply(X = list(1,2,3,4), FUN = function(x){x +3}) 
 ```
 
-### Exercise X:
-Create a 
+In this case, for each value of the vector / list you are supplying,  `lapply` is adding 3 and return them in the form of list (in the same order as the list you supplied)
+
+### Exercise 3:
+Using `lapply`
+1. Create a list of mean `Petal.Length` for each of the species in the dataset "iris".
+2. Create a list of mean `weight` for different feed regimes in the dataset "chickwts"
+
+
+
+
+## Extra information
+
+http://stackoverflow.com/questions/3505701/r-grouping-functions-sapply-vs-lapply-vs-apply-vs-tapply-vs-by-vs-aggrega
 
