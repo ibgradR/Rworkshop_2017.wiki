@@ -99,22 +99,40 @@ lapply(X = list(1,2,3,4), FUN = function(x){x +3})
 ```
 Notice how `lapply` produces a list where each element contains the results for each iteration? This can be quite useful if  you would like to keep each result that is produced separate, (for example, they might be in different formats and so cannot be combined). However, in some cases, you might want your apply function to aggregate your data into a common object.
 
-## sapply (The simplifier apply)
-`sapply` is a wrapper function of `lapply` that will simplify the results into a vector, matrix or
-
+Because `lapply` operates over vectors, one can also iterate over vectors that consist of characters / strings. In this case, we can use the different species names to subset a dataframe
 ```R
-sapply(X = 1:4, FUN = function(x){x +3}) 
+> head(fakeData)
+  Species  Phenotype
+1       A  1.3805012
+2       B -0.7156619
+3       C  0.4115467
+4       A  1.8574053
+5       B  0.2817729
+6       C  1.8950119
+
+lapply(X = c("A", "B", "C"), FUN = function(x){subset(fakeData, Species == x})
 ```
 
-
-
-
 ### Exercise 3:
-Using `lapply` and `sapply`
+Using only `lapply`:
 
-1. Create a list of mean `Petal.Length` for each of the species in the dataset "iris".
+1. Create a list of mean `Petal.Length` for each of the species in the dataset "iris". (Hint: What should you be iterating over)
 
 2. Create a list of mean `weight` for different feed regimes in the dataset "chickwts"
+
+
+## sapply (The simplifier apply)
+`sapply` is a wrapper function of `lapply` that will simplify the results into a vector, matrix or array.
+
+```R
+> sapply(X = 1:4, FUN = function(x){x +3}) 
+ 4 5 6 7
+
+> sapply(X = 1:4, FUN = function(x){matrix(c(x, x+3), nrow = 1)}) 
+     [,1] [,2] [,3] [,4]
+[1,]    1    2    3    4
+[2,]    4    5    6    7
+```
 
 
 
