@@ -228,7 +228,7 @@ RowMeans(TestFrame) # We now test our function on our 1st TestFrame, which is th
                     # we want it to work with
                     # We see that is does!
 
-IndividualMeans <- RowMeans(TestFrame) # If we wanted to save these means as an onbject, this is how to do it
+IndividualMeans <- RowMeans(TestFrame) # If we wanted to save these means as an object, this is how to do it
 
 RowMeans(TestFrame2) # We see that our test frame with characters gives us the correct error
 
