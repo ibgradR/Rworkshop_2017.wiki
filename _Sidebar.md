@@ -16,3 +16,4 @@
   * Vanilla plots
 * Day 3
   * [Basic statistics](https://github.com/ibgradR/Rworkshop_2017/wiki/Basic-statistics)
+* [Resources](https://github.com/ibgradR/Rworkshop_2017/wiki/Resources)
