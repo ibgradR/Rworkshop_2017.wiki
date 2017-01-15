@@ -6,7 +6,7 @@ As a challenge from the first session of the day, try and have a go at Main Exer
 
 _Create a function which takes a dataframe of mixed numeric and character data columns, and returns only the columns which have numeric data_
 
-Look over the examples we wen't through in class, including on day one where we looked at subseting data frames.
+Look over the examples we went through in class, including on day one where we looked at subseting data frames.
 
 **Tips and Steps**
 * Your first step should be to create one or two test dataframes to use your function on
