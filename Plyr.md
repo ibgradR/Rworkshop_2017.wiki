@@ -63,7 +63,7 @@ Using the "bear" dataset, run a ddply function for each of the following tasks
 
 1. For each unique species of bear, generate a data frame containing the maximum, mean and minimum latitude and longitude, and the number of states it occurs in.
 
-2. Generate a data frame containing the mean number of Bears species for each state. Use ONLY specimen-level observations (not fossil or photo).
+2. Generate a data frame containing the number of Bears species for each state. Use ONLY specimen-level observations (not fossil or photo).
 
 ### Nested iterations using more complicated `.variables` argument
 However, let's say one would like to iterate over a data set using combinations of more than 1 variable. One way would be  to write a nested for loop, but plyr makes things very easy
