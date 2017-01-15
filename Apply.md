@@ -28,7 +28,7 @@ Say that I want to find the means for each column, I could write a `for` loop to
 However, one can write this in an `apply` function. Here, all you need to provide is an argument `MARGIN=` which specifies the dimension along which `apply` will work. In this case, `MARGIN = 2` tells `apply` to implement the function (whereas `MARGIN=1` works for rows).
 
 ```R
-> floralmean <- apply(iris[,1:4], MARGIN = 2, FUN = mean) # we do this for the first 4 columns as the last column is Species name
+> nem <- apply(neoMatrix, MARGIN = 2, FUN = mean) # we do this for the first 4 columns as the last column is Species name
 > floralmean
 Sepal.Length  Sepal.Width Petal.Length  Petal.Width 
     5.843333     3.057333     3.758000     1.199333 
