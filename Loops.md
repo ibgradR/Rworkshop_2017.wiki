@@ -4,20 +4,20 @@ Loops are a useful way to repeat a sequence of code under certain conditions, es
 To demonstrate a 'for loop', we will first consider a scenario where we want to repeat some bit of code with minor changes to each iteration.
 
 ```R
-> print(paste("I am",2,"years old"))
+print(paste("I am",2,"years old"))
 [1] "I am 2 years old"
-> print(paste("I am",3,"years old"))
+print(paste("I am",3,"years old"))
 [1] "I am 3 years old"
-> print(paste("I am",4,"years old"))
+print(paste("I am",4,"years old"))
 [1] "I am 4 years old"
-> print(paste("I am",5,"years old"))
+print(paste("I am",5,"years old"))
 [1] "I am 5 years old"
 ```
 Instead of writing out the code for each line, we can use `for` to repeat or loop the code and change the necessary components.
 ```R
-> for(age in 2:5){
-+ print(paste("I am",age,"years old"))
-+ }
+for(age in 2:5){
+print(paste("I am",age,"years old"))
+}
 [1] "I am 2 years old"
 [1] "I am 3 years old"
 [1] "I am 4 years old"
@@ -30,10 +30,10 @@ Here, we are assigning the object `age` a different value (from 2 to 5) in each 
 The function `while` will execute code in sequential order based on whether a variable satisfies some logical criteria. Once the variable does not meet the criteria (i.e. it is evaluated to `FALSE`) the loop ends. An initial value must be specified. For example:
 
 ```R
-> i = 1 #initial value of i
-> while(i < 30){
-+ print(i)
-+ i = i*3} #i increases three-fold for the next iteration of loop
+i = 1 #initial value of i
+while(i < 30){
+print(i)
+i = i*3} #i increases three-fold for the next iteration of loop
 [1] 1
 [1] 3
 [1] 9
@@ -44,21 +44,21 @@ The loop ends once `i` is greater than 30.
 #if else
 A useful function within loops is the `if else` function. Within an `if` function we can specify a logical operator, and then give instructions for what to do when the statements evaluate to TRUE.
 ```R
-> a = 10
-> if(a<=10){print("hooray")}
+a = 10
+if(a<=10){print("hooray")}
 [1] "hooray"
 ```
 If the statement evaluates to TRUE and we have not specified instructions for what to do (i.e. we have not included an `else` statement), we will not get anything returned. With an `else` statement, we can specify what R should do in the situation where are statement evaluates to FALSE.
 ```R
-> a = 20
-> if(a<=10){print("hooray")}else{"booooo"}
+a = 20
+if(a<=10){print("hooray")}else{"booooo"}
 [1] "booooo"
 ```
 It is also possible to nest if else functions within other if else functions.
 ```R
-> a = 2
-> if(a <= 10){if(a > 3){print("intermediate")}else{print("small")}
-+ } else{print("large")}
+a = 2
+if(a <= 10){if(a > 3){print("intermediate")}else{print("small")}
+} else{print("large")}
 [1] "small"
 ```
 
@@ -143,7 +143,7 @@ Output should look similar to:
 
 Now we can establish a new, empty data frame to be filled during our loop
 ```R
-> df.new = data.frame() #set up a new, empty data frame
+df.new = data.frame() #set up a new, empty data frame
 ```
 And lastly, we can use the for loop from the previous example, but incorporate a new line with the `rbind()` function to fill our data frame 'df.new' during each iteration of the loop
 ```R
