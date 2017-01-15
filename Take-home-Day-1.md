@@ -1,0 +1,24 @@
+For practice tonight, start by playing with the dataset in quadrats.csv
+
+Read it in.
+
+Use the many functions we discussed to "check out" this dataframe.
+
+* How many variables are in this dataframe?
+* Are any of them factors?
+* How many levels are in the factors?
+* Are any of the variables numeric?
+* What are their ranges?
+
+Then, try to answer some questions:
+
+1. What is the mean of the variable Plantago for all rows that have the `Rectangle` for the variable `QuadShape`?
+
+2. What is the median value of the variable 'NoSpecies` for the five observations that have the largest values of `Plantago`? 
+
+3. What is the sum of `Plantago` for all observations where `RandHap` is "Rand" and `QuadShape` is "Square"?
+
+
+One operator that we did not discuss today is `%%`.  Use a help query to figure out what it does.  Google as widely as necessary.  The variable `Plantago` is a count of Plantago plants observed.  Use the operator `&&` to determine if the total number of Plantago plants observed in the data set is a multiple of 5.  Is it?
+
+
