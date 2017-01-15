@@ -19,7 +19,7 @@ Then, try to answer some questions:
 3. What is the sum of `Plantago` for all observations where `RandHap` is "Rand" and `QuadShape` is "Square"?
 
 
-One operator that we did not discuss today is `%%`.  Use a help query to figure out what it does.  Google as widely as necessary.  The variable `Plantago` is a count of Plantago plants observed.  Use the operator `&&` to determine if the total number of Plantago plants observed in the data set is a multiple of 5.  Is it?
+One operator that we did not discuss today is `%%`.  Use a help query to figure out what it does.  Google as widely as necessary.  The variable `Plantago` is a count of Plantago plants observed.  Use the operator `%%` to determine if the total number of Plantago plants observed in the data set is a multiple of 5.  Is it?
 
 
 Finally, use a loop to walk through the `quadrats` dataset line by line and fill a vector.  For observations where `QuadShape` is "Square" the vector should receive that observation's value for `Plantago`. Otherwise, the vector should receive the value for `NoSpecies`.  What is the mean of this vector?
