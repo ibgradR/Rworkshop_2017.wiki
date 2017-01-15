@@ -36,8 +36,8 @@ Say that I want to find the means for each column, I could write a `for` loop to
 However, one can write this in an `apply` function. Here, all you need to provide is an argument `MARGIN=` which specifies the dimension along which `apply` will work. In this case, `MARGIN = 2` tells `apply` to implement the function (whereas `MARGIN=1` works for rows).
 
 ```R
+> neoRowMeans2 <- apply(neo, MARGIN = 1, FUN = mean)
 > neoColMeans2 <- apply(neo, MARGIN = 2, FUN = mean)
-> neoRowMeans2 <- apply(neo, MARGIN = 2, FUN = mean)
 > neoColMeans2
     7 8 9 10
 > neoRowMeans2
@@ -45,7 +45,7 @@ However, one can write this in an `apply` function. Here, all you need to provid
 ```
 
 ### Exercise 1: Apply 
-1. Using `apply` and the "iris" dataset, find the column means, max and mins for each of the four floral traits. Create a dataframe where the columns represent the different summary statistics (e.g., maxPetalLength).
+1. Using `apply` and the "iris" dataset, find the column means, max and mins for each of the four floral traits.
 
 It turns out that these functions are so useful that functions have been written for the exact same functionality that are equivalent to `apply`. `colSums` and `rowSums` are such functions that use `apply` to perform sums along columns and rows respectively.
 
