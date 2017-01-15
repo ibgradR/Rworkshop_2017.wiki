@@ -11,7 +11,7 @@
 * Day 2
   * [Writing your own functions](https://github.com/ibgradR/Rworkshop_2017/wiki/Writing-Functions)
   * [Apply](https://github.com/ibgradR/Rworkshop_2017/wiki/Apply)
-  * Plyr
+  * [Plyr](https://github.com/ibgradR/Rworkshop_2017/wiki/Plyr)
   * [Reshape and ggplot2](https://github.com/ibgradR/Rworkshop_2017/wiki/reshape-and-ggplot2)
   * Vanilla plots
 * Day 3
