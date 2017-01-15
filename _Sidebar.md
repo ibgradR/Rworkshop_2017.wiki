@@ -14,6 +14,7 @@
   * [Plyr](https://github.com/ibgradR/Rworkshop_2017/wiki/Plyr)
   * [Reshape and ggplot2](https://github.com/ibgradR/Rworkshop_2017/wiki/reshape-and-ggplot2)
   * Vanilla plots
+  * [Take Home Day 2](https://github.com/ibgradR/Rworkshop_2017/wiki/Homework-for-Day-2)
 * Day 3
   * [Basic statistics](https://github.com/ibgradR/Rworkshop_2017/wiki/Basic-statistics)
 * [Extra Resources](https://github.com/ibgradR/Rworkshop_2017/wiki/Resources)
