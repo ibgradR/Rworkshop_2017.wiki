@@ -19,26 +19,38 @@ aaply
 
 As you have probably guessed, despite the extraordinary diversity in plyr functions, they only differ in the way the input and output objects are manipulated and generated. For that reason, we will only be focusing on one example - `ddply`
 
-## ddply 
+## Anatomy of a `plyr` function
 To get a sense of the syntax in the `plyr` package, let's look at the documentation for the `ddply`
 
 ```R
 ?ddply
 ```
-
-A plyr function has 
+The basic arguments of a plyr function are:
 * .data = the data (in this case a data frame)
-* .variables
-* .parallel = this option allows multiple if the sequence of iteration
+* .variables = the variables that define how to iterate through the data frame you provide
+* .fun = the function to apply to each iteration
 
+But there are some other cool arguments such as
+* ... = if there are additional arguments you would like to pass onto your function specified in `.fun`
+* .parallel = this option allows multiple if the sequence of iteration
+* .progress = provides a progress bar!
 
 ### Simple iteration
 
 
-### Nested iterations using the `.variables` argument
-
-
 
 ### Exercise 1
+Using the bear dataset
 
-For each species, calculate
+1. For each unique species of bear, use `ddply` to calculate and return a data frame containing the maximum, mean and minimum latitude and longitude for each species
+
+2. Generate a data frame containing the mean number of Bears species for each state. Use ONLY specimen-level observations (not fossil or photo).
+
+### Nested iterations using more complicated `.variables` argument
+However, let's say
+
+
+### Exercise 2
+Using the bear dataset,
+1. For each state and bear, use `ddply` to calculate and return a data frame containing the maximum, mean and minimum latitude and longitude for each species
+
