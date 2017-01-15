@@ -14,7 +14,7 @@ Then, try to answer some questions:
 
 1. What is the mean of the variable Plantago for all rows that have the `Rectangle` for the variable `QuadShape`?
 
-2. What is the median value of the variable 'NoSpecies` for the five observations that have the largest values of `Plantago`? 
+2. What is the median value of the variable `NoSpecies` for the five observations that have the largest values of `Plantago`? 
 
 3. What is the sum of `Plantago` for all observations where `RandHap` is "Rand" and `QuadShape` is "Square"?
 
