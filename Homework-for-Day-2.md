@@ -16,7 +16,7 @@ Look over the examples we went through in class, including on day one where we l
 * From there, break the problem down into small steps.
  * Functions dont store all their intermediary steps so feel free to create as many temporary objects as you need
 * Try and run each line individually on toy data if you're having trouble
- * **The best way to make functions can be to make each line work alone, and then paste them all in order into the function curly braces ```{}``` **
+ * *The best way to make functions can be to make each line work alone, and then paste them all in order into the function curly braces* ```{}``` 
 
 
 ## ggplot2 and Data Visulation
