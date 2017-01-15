@@ -59,7 +59,7 @@ floralsummary <- ddply(.data = iris, .fun = meanEverything, .variable = .(Specie
 ddply automatically combines the results from all iterations AND provides the variable columns by which the iteration was performed (in this case "Species")
 
 ### Exercise 1
-Using the "bear" dataset:
+Using the "bear" dataset, write a for loop, and run a ddply function for each of the following tasks
 
 1. For each unique species of bear, generate a data frame containing the maximum, mean and minimum latitude and longitude, and the number of states it occurs in.
 
