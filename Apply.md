@@ -35,8 +35,8 @@ Sepal.Length  Sepal.Width Petal.Length  Petal.Width
 ```
 
 ### Exercise 1 
-1. Create a 4x4 matrix and fill it with numeric values of 1 to 16 by row
-2. Using apply, find the row sums and column means of this matrix
+
+1. Using apply and the "iris" dataset, find the column means for each of the four floral traits
 
 It turns out that these functions are so useful that functions have been written for the exact same functionality that are equivalent to `apply`. `colSums` and `rowSums` are such functions that use `apply` to perform sums along columns and rows respectively.
 
@@ -44,11 +44,11 @@ It turns out that these functions are so useful that functions have been written
 If you would like to apply an operation / function on different levels of a factor, `tapply` would be the right apply for you.
 
 ```R
-> floralmeans.tapply <- tapply(X = iris$Petal.Length, INDEX = iris$Species, FUN = mean)
-> floralmeans.tapply
-    setosa versicolor  virginica 
-     1.462      4.260      5.552 
+> <- data.frame()
 ```
+
+
+
 
 ## lapply (Apply a Function over a List or Vector)
 lapply is the most similar to a for loop, as it allows you to apply a function over a vector or list you supply.
