@@ -6,8 +6,8 @@ There are many different versions of flavours of `apply` such as `apply`, `tappl
 
 Let's first create a matrix
 ```R
-> neoMatrix <- matrix(1:16, byrow = TRUE, nrow = 4)
-> neoMatrix
+> neo <- matrix(1:16, byrow = TRUE, nrow = 4)
+> neo
      [,1] [,2] [,3] [,4]
 [1,]    1    2    3    4
 [2,]    5    6    7    8
@@ -18,35 +18,50 @@ Let's first create a matrix
 Say that I want to find the means for each column, I could write a `for` loop to iterate across the columns 1 to 4 and run a function on its iteration (in this case, `mean`)
 
 ```R
-> neoMatrixMeans <- rep(NA, 4)
+> neoColMeans <- rep(NA, 4)
 > for(i in 1:4){
->     neoMatrixMeans[i] <- mean(neoMatrix[,i])
+>     neoColMeans[i] <- mean(neo[,i])
 > }
-> neoMatrixMeans
+> neoColMeans
     7 8 9 10
+> neoRowMeans <- rep(NA, 4)
+> for(i in 1:4){
+>     neoRowMeans[i] <- mean(neo[i,]
+> }
+> neoRowMeans
+    2.5  6.5 10.5 14.5
 ```
 However, one can write this in an `apply` function. Here, all you need to provide is an argument `MARGIN=` which specifies the dimension along which `apply` will work. In this case, `MARGIN = 2` tells `apply` to implement the function (whereas `MARGIN=1` works for rows).
 
 ```R
-> nem <- apply(neoMatrix, MARGIN = 2, FUN = mean) # we do this for the first 4 columns as the last column is Species name
-> floralmean
-Sepal.Length  Sepal.Width Petal.Length  Petal.Width 
-    5.843333     3.057333     3.758000     1.199333 
+> neoColMeans2 <- apply(neo, MARGIN = 2, FUN = mean)
+> neoRowMeans2 <- apply(neo, MARGIN = 2, FUN = mean)
+> neoColMeans2
+    7 8 9 10
+> neoRowMeans2
+    2.5  6.5 10.5 14.5
 ```
 
-### Exercise 1 
-
-1. Using apply and the "iris" dataset, find the column means for each of the four floral traits
+### Exercise 1: Apply 
+1. Using apply and the "iris" dataset, find the column means, max and mins for each of the four floral traits, and put them in the same data frame.
 
 It turns out that these functions are so useful that functions have been written for the exact same functionality that are equivalent to `apply`. `colSums` and `rowSums` are such functions that use `apply` to perform sums along columns and rows respectively.
 
-## tapply
-If you would like to apply an operation / function on different levels of a factor, `tapply` would be the right apply for you.
-
 ```R
-> <- data.frame()
+colSums(neo)
+rowSums(neo)
+colMeans(neo)
 ```
 
+## tapply
+If you would like to apply an operation / function on different levels of a factor (rather than rows or columns of a ), `tapply` would be the right apply for you.
+
+Let's simulate a data set
+```R
+fakeData <- data.frame(Species = rep(c("A", "B", "C"), 8),
+                       Phenotype = rnorm(24))
+```
+Say I would like to find the mean or max value for phenotype for each of the species
 
 
 
