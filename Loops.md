@@ -26,47 +26,6 @@ Instead of writing out the code for each line, we can use `for` to repeat or loo
 ```
 Here, we are assigning the object `age` a different value (from 2 to 5) in each iteration of the loop and applying that value to the function within the loop. When all specified values of `age` have been used, the loop will stop.
 
-
-# Nesting loops
-If we have a matrix, we can nest loops within loops. 
-
-As an example, let's set up a data frame with four columns of numeric data
-```R
-> a = rep(seq(1:10),10)
-> b = runif(100,1,100)
-> d = runif(100,1,100)
-> f = runif(100,1,100)
-> da = data.frame(a,b,d,f)
-> head(da)
-```
-Note: `runif()` returns random numbers, so the data frame generated on your computer will probably not be the same as on another person's computer. Use `hist()` to see a histogram of each object, a, b,d,f.
-
-The first column is a sequence of 1 through 10 that is repeated. We can set up a loop that will help us calculate the column-averages for columns 2 through 4, separated by the values of column 1.
-
-```R
-> for(i in 1:10){
-+ db = subset(da,da[,1]==i) #we take a subset of data frame da based on the criteria that column 1 = i
-+ print(paste("Stats for loop",i)) #print which iteration of the initial loop we are on
-+ 
-+ for(j in 2:4){ #our nested for loop
-+ avg = mean(db[,j])
-+ print(paste("Average of column",j,"=",avg)) #average of column j
-+ 
-+ }
-+ }
-```
-The output will look similar to:
-```R
-[1] "Stats for loop 1"
-[1] "Average of column 2 = 57.9"
-[1] "Average of column 3 = 39.2"
-[1] "Average of column 4 = 44.5"
-[1] "Stats for loop 2"
-[1] "Average of column 2 = 65.3"
-[1] "Average of column 3 = 42.9"
-[1] "Average of column 4 = 53.9"
-```
-
 #While loops
 The function `while` will execute code in sequential order based on whether a variable satisfies some logical criteria. Once the variable does not meet the criteria (i.e. it is evaluated to `FALSE`) the loop ends. An initial value must be specified. For example:
 
@@ -108,67 +67,98 @@ It is also possible to nest if else functions within other if else functions.
 Similar to `while()` the `repeat` function repeats a set of instructions until a criterion is met.
 For example:
 ```R
-> age = 5 #we set the initial condition to 5
-> repeat{
-+ print(paste("I'm only",age,"years old.",50-age,"to go!"))
-+ age = age+5 #we advance the age by 5 for the next iteration
-+ if(age >= 50){print(paste("I made it to",50))
-+ break} #once the if() condition evaluates to TRUE then the loop will stop ("break")
-+ }
+age = 5 #we set the initial condition to 5
+repeat{
+print(paste("I'm only",age,"years old.",50-age,"to go!"))
+age = age+5 #we advance the age by 5 for the next iteration
+if(age >= 50){print(paste("I made it to",50))
+break} #once the if() condition evaluates to TRUE then the loop will stop ("break")
+}
+```
+Output will look like:
+```R
 [1] "I'm only 30 years old. 20 to go!"
 [1] "I'm only 35 years old. 15 to go!"
 [1] "I'm only 40 years old. 10 to go!"
 [1] "I'm only 45 years old. 5 to go!"
 [1] "I made it to 50"
-
 ```
 
-#Building a dataframe from a loop
-When necessary you can use a loop to populate a data frame.
+# Nesting loops
+In some situations, we may need to have loops within loops. 
+
+As an example, let's set up a data frame with 1 column of factors ("red","green","blue") and two columns of numbers as our measurements for some parameter.
 ```R
-> a = round(runif(100000,1,75),0) #object with random numbers
-> b = runif(10000,1,1000) #object with random numbers
-> dd = data.frame(a,b)
+colors = c("red","green","blue","red","green","blue") #three colors, each repeated twice
+value1 = sample(100,6) #choose 6 random numbers
+value2 = sample(100,6) #choose another 6 random numbers
+
+df = data.frame(colors, value1, value2) #make data frame with colors and values 1 & 2
+head(df) #verify the data frame looks good
 ```
-We have now set up our source data as a two-column data frame with random numbers. 
+In our data frame we have multiple measurements of value1 for color, and multiple measurements of value2 for each color. We can set up a loop that will calculate the mean value of value1 and mean value of value2 for each color.
+
 ```R
-> df = data.frame() #set up an empty dataframe
+for(i in c("red","blue","green")){   #instead of specifying a numeric sequence, we can tell the loop to run through this array of factors
+
+db = subset(df,df[,1]==i) #make a data frame 'db' that is a subset of data frame 'df', which selects only the rows where the color factor is equal to i
+print(paste("Stats for",i)) #print a statement to let us know which color the loop is using
+
+		for(j in 2:3){       #our nested loop, uses variable 'j' in a numeric sequence from 2 to 3
+			avg = mean(db[,j]) #each iteration of nested loop calculates the mean value of the 'j' column of data frame 'db'
+			print(paste("Average value of",j-1,"=",avg)) #prints the "Average of value 'j-1' = ... "
+				} #closing bracket for second loop
+				} #closing bracket for first loop
 ```
-Now we can execute a loop to calculate the mean value of dd's column 2 for each value of column 1.
+The output will look similar to:
 ```R
-> for(i in 1:100){
-+ dat = subset(dd,dd[,1]==i) #take a subset of original data where column 1 is equal to i
-+ L = length(dat[,1]) #find the length (number of rows) of our subset data
-+ if(L > 0){    #if there is actually data for our subset, then we can calculate various things (below)
-+ avg = mean(dat[,2])
-+ stdev = sd(dat[,2])
-+ df = rbind(df,c(i,avg,stdev)) #in each iteration of the loop, we add a new row with the values of avg, stdev, rang that were calculated for this value of i.
-+ }
-+ else{next} #if there are no data where column 1 is equal to i, then we skip ("next") to the next value of i in the loop
-+ }
-```
-You can plot your new dataframe
-```R
-> plot(df[,1:2],xlab="a",ylab="Mean")
+[1] "Stats for red"
+[1] "Average of value 1 = 33.5"
+[1] "Average of value 2 = 88.5"
+[1] "Stats for blue"
+[1] "Average of value 1 = 52.5"
+[1] "Average of value 2 = 91.5"
+[1] "Stats for green"
+[1] "Average of value 1 = 44.5"
+[1] "Average of value 2 = 37"
 ```
 
-#Additional example of nested loops with if else that build data frame
-Let's imagine we have some creature that is in an arena, moving about randomly. We can simulate the distance that creature moves over time, varying parameters that control how random the movement is, etc. 
+#Building a data frame from a loop
+We can also build a data frame from a loop (especially useful in the case used for in the "nesting loops" example above.
+
+As an example, we will use the data frame 'df' from the previous example. 
 ```R
-> df1 = data.frame() #set up empty data frame 1
-> > for(d.max in 1:100){ #start loop, where each iteration of the loop will change our step length (d.max) from up to 100 units
-+ + x = 0; y = 0 #enter the initial starting position of the creature in its area (0,0 is the center)
-+ df2 = data.frame() # set up data frame 2 - this will be where we are simulating each "excursion" of the creature
-+ for(t in 1:1000){ # start our nested loop, simulating time as our creature moves about (time steps 1 to 1000)
-+ df2 = rbind(df2,c(t,x,y)) #in each iteration of our nested loop, we will log the time t, and the position (x,y) of the creature
-+ x = x + runif(1,-d.max,d.max) #after logging position, we use the runif() function to determine a random movement in the x direction. The first argument says we want 1 random number whose maximum range is determined by our step length (d.max)
-+ y = y + runif(1,-d.max,d.max) #runif() function to determinre random movement in the y direction
-+ + }
-+ plot(df2[,2:3],type="l") #we plot the trajectory of our organism after its exercusion
-+ dist.end = sqrt(x^2+y^2) #we calculate the final distance of our creature with x and y referencing the last value they were given from our nested loop
-+ if(dist.end <= 1000){fate = 0}else{fate = 1} #use if else to see if our creature was able to move more than 1000 units from the origin. If it moved less than 1000 units, it is "dead" and if it moves more than 1000, it survives. We assign it the corresponding 0 or 1
-+ df1 = rbind(df1,c(d.max,dist.end,fate)) #after each iteration of our primary loop, we log the results in data frame 1
-+ }
-> plot(df1[,1:2],col=as.factor(df1[,3]),xlab="Step length",ylab="Final distance")#plot the results of data frame, color coded for whether or not the creature "escaped" or "survived"
+head(df) #verify df looks the same as before
 ```
-Try varying the lengths of each of the loops to get a sense for the speed of running nested loops of different lengths. Also attempt calculating new metrics for each of the creature's excursions and incorporate them into the data frames
+Output should look similar to:
+```R
+  colors value1 value2
+1    red     16     83
+2  green     65     11
+3   blue     53     98
+4    red     51     94
+5  green     24     63
+6   blue     52     85
+```
+
+Now we can establish a new, empty data frame to be filled during our loop
+```R
+> df.new = data.frame() #set up a new, empty data frame
+```
+And lastly, we can use the for loop from the previous example, but incorporate a new line with the `rbind()` function to fill our data frame 'df.new' during each iteration of the loop
+```R
+color = c("red","blue","green") #an array that specifies the order of the colors we want to loop
+
+for(i in color){   # initiate for loop
+
+db = subset(df,df[,1]==i) #subset of df for rows that belong to color[i]
+
+avg.value1 = mean(db[,2]) #mean of value1 column for db
+avg.value2 = mean(db[,3]) #mean of value2 column for db
+
+df.new = rbind(df.new,c(avg.value1,avg.value2))} #each iteration of the loop binds the recently calculated avg.value1 and avg.value2 to the version of df.new from the previous iteration of the loop
+
+df.new = data.frame(color,df.new) #once the loop is finished we can combine our color sequence with the data frame 'df.new'
+
+head(df.new) #values should be the same as the previous "nested loops" example.
+```
