@@ -10,6 +10,9 @@ https://www.rstudio.com/resources/cheatsheets/
 Official R Reference Card  
 ftp://cran.r-project.org/pub/R/doc/contrib/Short-refcard.pdf
 
+ggplot2 Documentation  
+http://docs.ggplot2.org/  
+(includes lots of examples)
 
 # Exit Survey
 
