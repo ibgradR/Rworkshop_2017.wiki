@@ -533,7 +533,7 @@ We want to know if the means for this trait differ between the two populations.
 **From now on, we're hoping you can produce outputs without example code - so have a go at applying what you have learned so far**
 
 Load the [dataset](https://github.com/ibgradR/Rworkshop_2017/blob/master/Bootstrapping%20Exercise%20Data.RData) and check it as you expect from the above description. The data is uninformatively called 'Data'.
-(Try the ``` head() ``` function here).
+(Try the ``` head() ``` and ```str()``` functions here).
 
 Let's start by trying a quick t-test to see if our quantitative trait differs across populations.
 
