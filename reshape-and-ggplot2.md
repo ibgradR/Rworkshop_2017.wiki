@@ -1,1 +1,1 @@
-see **plotting_module.pdf** file in code tab for overview of this module
+see **Rworkshop_ggplot2.pdf** and **Rworkshop_ggplot2.Rmd** files in code tab for notes on
