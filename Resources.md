@@ -12,7 +12,7 @@ ftp://cran.r-project.org/pub/R/doc/contrib/Short-refcard.pdf
 
 ggplot2 Documentation  
 http://docs.ggplot2.org/  
-(includes lots of examples)
+(includes lots of example usage)
 
 # Exit Survey
 
