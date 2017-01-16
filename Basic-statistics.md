@@ -471,12 +471,11 @@ Adding the sample data points makes it a little easier to relate boxplots to his
 ## Don't worry too much about the content of this code - we're running it to illustrate a point using the graphs
 ## as examples. We've taught you ggplot2 instead, so don't worry about understanding this! Feel free to run it directly
 ## into the console rather than keeping it in your script.
-
 par(mfrow=c(3,1))
 
 SL1 <- iris$Sepal.Length[which(iris$Species=='setosa')]
- 
-h <- hist(SL1, xlab='Sepal Length', main='Distribution for species: setosa')
+
+h1 <- hist(SL1, xlab='Sepal Length', main='Distribution for species: setosa')
 xfit<-seq(min(SL1),max(SL1),length=40) 
 yfit<-dnorm(xfit,mean=mean(SL1),sd=sd(SL1)) 
 yfit <- yfit*diff(h1$mids[1:2])*length(SL1) 
@@ -499,6 +498,7 @@ yfit <- yfit*diff(h3$mids[1:2])*length(SL3)
 lines(xfit, yfit, col="black", lwd=2)
 
 par(mfrow=c(1,1))
+
 ```
 Showing the following three-panel graph
 ![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/Bootstrapping/Iris Histograms.png)
