@@ -517,7 +517,7 @@ Rather than assuming our populations have similar variances, or similar distribu
 
 **We construct a distribution which describes the likelihood of the mean value for each population**
 
-We do this by **sampling our sample** (with replacement), to create 1000s of iterations of that sample, which capture the variation of the data. From these 1000s of samples, we calculate a mean from each one. These 1000s of means (10,000 is a common standard) represent the likelihood distribution of the true mean of the population.
+We do this by **sampling our sample** (with replacement), to create 1000s of iterations of that sample, which capture the variation of the data. From these 1000s of samples, we calculate a mean from each one. These 1000s of means (10,000 is a common standard, but feel free to go higher) represent the likelihood distribution of the true mean of the population.
 
 The constructed distributions may differ considerably, or may appear quite similar. **Crucially, we make no assumptions about their shape**
 
@@ -570,9 +570,9 @@ We're going to put to use our bootstrapping approach to get around the obvious p
 
 **Try and use the knowledge you have acquired over this course to follow these steps**
 
-1. Create either two vectors, a 2-column matrix or data frame, with 10,000 rows to store the means which will make up your distributions
+1. Create either two vectors, a 2-column matrix or data frame, with 50,000 rows to store the means which will make up your distributions
 
-2. Use a for() loop to fill these columns with your 10,000 means for each of the 2 samples.
+2. Use a for() loop to fill these columns with your 50,000 means for each of the 2 samples.
  * Each mean will be taken from a new sample the same size as the original (80 measurements)
  * Try looking up the ``` sample() ``` function for help with this
 
