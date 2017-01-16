@@ -440,7 +440,9 @@ For example, let's look at the 'iris' data set we introduced earlier, and compar
 ```R
 data("iris")
 
-boxplot(iris$Sepal.Length ~ iris$Species, ylab='Sepal Length', xlab='Species', main='Iris sepal length by species')
+boxplot(iris$Sepal.Length ~ iris$Species, 
+        ylab='Sepal Length', xlab='Species', 
+        main='Iris sepal length by species')
 ```
 Showing you the following
 ![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/Bootstrapping/Iris Boxplots1.png)
@@ -457,7 +459,9 @@ We can visualise this in the Iris data set.
 
 Let's add the data points to our box plot using the follow line:
 ```R
-stripchart(iris$Sepal.Length ~ iris$Species, vertical = TRUE, method = "jitter",jitter=0.02, add = TRUE, pch = 20, col = 'red1')
+stripchart(iris$Sepal.Length ~ iris$Species, 
+           vertical = TRUE, method = "jitter", jitter=0.02, 
+           add = TRUE, pch = 20, col = 'red1')
 ```
 Which should show the following
 ![](https://github.com/ibgradR/Rworkshop_2017/blob/master/docs/Bootstrapping/Iris Boxplots2.png)
