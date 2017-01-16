@@ -464,6 +464,10 @@ Which should show the following
 
 Adding the sample data points makes it a little easier to relate boxplots to histograms. We can plot three histograms with distributions drawn over them describing the same data points
 ```R
+## Don't worry too much about the content of this code - we're running it to illustrate a point using the graphs
+## as examples. We've taught you ggplot2 instead, so don't worry about understanding this! Feel free to run it directly
+## into the console rather than keeping it in your script.
+
 par(mfrow=c(3,1))
 
 SL1 <- iris$Sepal.Length[which(iris$Species=='setosa')]
