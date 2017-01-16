@@ -1,1 +1,1 @@
-see **Rworkshop_ggplot2.pdf** and **Rworkshop_ggplot2.Rmd** files in code tab for notes on
+see **Rworkshop_ggplot2.pdf** and **Rworkshop_ggplot2.Rmd** files in code tab for notes on this module
