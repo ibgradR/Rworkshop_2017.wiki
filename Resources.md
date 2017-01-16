@@ -14,6 +14,10 @@ ggplot2 Documentation
 http://docs.ggplot2.org/  
 (includes lots of example usage)
 
+Stats in R Kinda  
+http://www.ats.ucla.edu/stat/mult_pkg/whatstat/
+
+
 # Exit Survey
 
 ### https://goo.gl/forms/3AWrrbccSSrS0emz1
