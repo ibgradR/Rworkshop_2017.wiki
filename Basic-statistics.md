@@ -419,13 +419,6 @@ So if I have multiple models, how do I decide which model is best? There is a lo
 
 But as long as you have explored your data, tested that the model is adequate (i.e., it’s not a bad model, and the model assumptions are not violated) and its performance against other candidates, I think you’ll be fine.
 
-## Principal component analysis
-TBD
-
-
-
-Exercise 3
-Import a dataframe, then convert into matrix, and then let them try out different ordination techniques and plot it in ggplot2
 
 ## Bootstrapping
 ###Disclaimer
