@@ -18,6 +18,8 @@ Look over the examples we went through in class, including on day one where we l
 * Try and run each line individually on toy data if you're having trouble
  * *The best way to make functions can be to make each line work alone, and then paste them all in order into the function curly braces* ```{}``` 
 
+You can find a worked example solution to this exercise [here](https://github.com/ibgradR/Rworkshop_2017/wiki/Creating-Functions-Worked-Example-1)
+
 
 ## ggplot2 and Data Visulation
 
