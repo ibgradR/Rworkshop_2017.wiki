@@ -586,6 +586,107 @@ We would like to reiterate that while bootstrapping seems like an easy way to av
 (If you can't think why we say this, ask!)
 
 
+The commented solution code for this example is now below:
+
+```R
+
+## Here we load the data downloadable from the wiki using the 'file.choose()' function, which opens a sandard operating-system style
+## document window
+##'.RData' files are entire R environments which can be saved - think of them as 'pick up where you left off'.
+load(file.choose())
+
+## We (foolishly) assume that measuring a quantitative trait in two comparable populations, with the same sample size (60), allows us to jump in and do a t-test
+t.test(Data$Population1, Data$Population2, alternative="two.sided", paired=F)
+
+##There is a big difference between the means, and good degrees of freedom, but the p-value is quite high given those two things - why?
+
+## Plot a boxplot of the two population to check what's going on
+boxplot(Data, ylab='Trait')
+
+## We can see population 2 has much higher variance than population 1. This is a real problem as it violates some of the assumptions
+## we make when undertakinga  t-test
+
+## Here we use histograms to look at the two samples in more detail
+## we use the 'par(mfrow=c(x,y)) to arrange the graphs in a grid of x rows and y columns (in this case, 1 row 2 columns, so side-by-side)
+par(mfrow=c(1,2))
+hist(Data$Population1)
+hist(Data$Population2)
+par(mfrow=c(1,1))
+
+## We can see that whilst the distribution of population 1 looks as we expect, population 2 is an atypical distribution.
+
+## We have fairly thorough sampling and are trying to compare the means of two very different distributions - this is a good
+## candidate for boostrapping
+
+
+
+## We decide on using a bootsrap replication of 50,000, which the kind of order of magnitude gnerally accepted
+## This means we'll be gatheringa  total of 100,000 mean values - 50,000 for each population
+## We create a data frane to store these means in
+## Here I do that by creating a matrix full of NA values, with 50,000 rows and 2 columns
+## I coerce that into a dataframe and call it 'BootData' all in one line
+## I then name the columns in 'BootData' as 'Population1' and 'Population2'
+BootData <- as.data.frame(matrix(NA, ncol=2, nrow=50000))
+colnames(BootData) <- c('Population1','Population2')
+
+## We now need to calculate our 50,000 means for each population.
+## We do this using a for() loop
+## We set the loop to run over the values 1 to 50,000; storing the value as 'x' each time
+for(x in 1:50000){
+  
+  ## We select a cell in our 'BootData' dataframe. In this case, we use the xth row
+  ## meaning the 1st for loop run, where x=1, will first the first row, and the last
+  ## for loop run, where x= 50,000, will fill the last row
+  ## We replace the NA values in BootData with a mean. That mean is taken from a sample of the
+  ## original data, where we sample the original data 60 times with replacement
+  ## we use 'size=60' because that is our original sample size
+  
+  ## This line fills the xth row in the 'Population1' column of 'BootData', and samples form the 'Population1' column of our original data
+  BootData$Population1[x] <- mean(sample(Data$Population1, size=60, replace=TRUE))
+  ## This does the same for 'Population2'
+  BootData$Population2[x] <- mean(sample(Data$Population2, size=60, replace=TRUE))
+  
+}
+
+## You now might want to check what the 'BootData' dataframe looks like.
+## Try either head(BootData) or View(BootData)
+## A good thing to check for here is that all the values are NOT the same.
+## If you missed out the [x] row subsets above, each column would have only the very final mean value calculated for it filling the whole column
+
+## If you want to check that all the NA values have been replaced, we use the following line:
+sum(is.na(BootData))
+## This returns a TRUE or FALSE value for every element (cell) in the 'BootData' dataframe. R treats TRUE and == 1 and FALSE as == 0, so the number the sum()
+## function spits out is how many NAs are in the dataframe.
+## If it spits out a 0, we know our original 100,000 NA values have all been replaced with means
+
+
+## If all of the above looks promising, the final good check to do it a distribution of two mean likelihood distributions we have approximated
+## We can use histograms fo this
+hist(BootData$Population1)
+hist(BootData$Population2)
+
+
+## These look much more pleasant! The final task is taking the lower and upper limits from these likelihood distributions
+## which we compare to see if they overlap
+## For this we use the quantile() function. Have a look at the help file to try and understand this function
+## (In essence, it calulates the value for which that proportion of the sample is under and over)
+
+## In this case, we want the limiits correponding to the bottom 2.5% and top 97.5% of each distribution
+## This corresponds to a significance threhold of p < 0.05. These values are our confidence interval bounds.
+## If that doesn't seem super clear, revise the details of how a t-test works
+## It should hopefully clear up what the quantile function is doing
+## (The difference is we have made our own distributions for the uncertainity attached to our mean values, rather than use a t distribution)
+Pop1 <- quantile(BootData$Population1, c(0.025,0.975))
+Pop2 <- quantile(BootData$Population2, c(0.025,0.975))
+
+## Type 'Pop1' and 'Pop2' into the console to see the lower and upper limits for the 95% confidence intervals of each distributions.
+## We can see that the upper limit of Pop1 and lower limit of Pop2 overlap, showing that we cannot reject our null hypothesis
+## and cannot say that the mean values for this trait are different between Population1 and Population2
+
+
+```
+
+
 
 
 ##Summary
